@@ -124,7 +124,6 @@
      (the mantra) always fits on one line inside the reserved padding */
   .page-head h2{font-family:"Galada",cursive;font-weight:400;color:var(--gold-pale);
     font-size:clamp(1.12rem,calc(var(--u)*5.6),1.75rem);line-height:1.45;text-wrap:balance}
-  .page-head .head-orn{color:var(--marigold);font-size:1.25rem;line-height:1.3}
   .page-body{
     flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;
     display:flex;flex-direction:column;
@@ -140,53 +139,80 @@
   .page-inner>*{max-width:100%}
 
   /* letter — justified like the printed card, salutation left, sign right */
-  .letter{width:100%;text-align:justify;font-size:clamp(.95rem,calc(var(--u)*4.35),1.08rem);line-height:1.92}
-  .letter p{margin-bottom:.85em;text-wrap:pretty}
+  .letter{width:100%;text-align:justify;font-size:clamp(.92rem,calc(var(--u)*4.2),1.04rem);line-height:1.74}
+  .letter p{margin-bottom:.6em;text-wrap:pretty}
   .letter p:last-child{margin-bottom:0}
   .letter .salut{text-align:left;font-family:"Noto Serif Bengali",serif;font-weight:600;color:var(--maroon)}
   .letter b{font-family:"Noto Serif Bengali",serif;color:var(--maroon);font-weight:700}
-  .sign{align-self:flex-end;text-align:center;line-height:1.75;margin-top:14px;padding-right:6px}
+  .sign{align-self:flex-end;text-align:center;line-height:1.7;margin-top:9px;padding-right:6px}
   .sign .name{font-family:"Galada",cursive;font-size:clamp(1.3rem,calc(var(--u)*6),1.5rem);color:var(--maroon);line-height:1.45}
 
-  /* porichiti + smaraklipi */
-  .figure-ring{width:108px;height:108px;border-radius:50%;padding:4px;margin:2px 0 12px;
-    background:conic-gradient(from 210deg,#8a5a14,#f3dd9f 22%,#b8862b 45%,#fff3c4 62%,#b8862b 82%,#8a5a14);
-    box-shadow:0 18px 30px rgba(77,14,27,.35),inset 0 2px 3px rgba(255,255,255,.8),inset 0 -3px 6px rgba(90,50,5,.55)}
-  .figure-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 12%;
-    border:2px solid var(--cream);box-shadow:inset 0 0 0 1px rgba(184,134,43,.6)}
+  /* ---- 2D graphics: flat SVG motifs, transform/opacity only ---- */
+  .art{display:block;line-height:0}
+  .art svg{width:100%;height:auto;display:block}
+  .flip{transform:scaleX(-1)}
+  .bfly{position:absolute;width:40px;pointer-events:none;z-index:3;
+    animation:flutter 3.2s ease-in-out infinite;transform-origin:50% 90%}
+  .bfly.b2{animation-delay:1.4s;animation-duration:3.8s}
+  @keyframes flutter{0%,100%{transform:translate3d(0,0,0) rotate(-6deg)}
+    50%{transform:translate3d(0,-7px,0) rotate(7deg)}}
+  .bfly.flip{animation-name:flutterFlip}
+  @keyframes flutterFlip{0%,100%{transform:scaleX(-1) translate3d(0,0,0) rotate(-6deg)}
+    50%{transform:scaleX(-1) translate3d(0,-7px,0) rotate(7deg)}}
+  .diya-flame{transform-box:fill-box;transform-origin:50% 100%;
+    animation:flame 1.5s ease-in-out infinite alternate}
+  @keyframes flame{from{transform:scaleY(.88) rotate(-2deg)}to{transform:scaleY(1.08) rotate(2deg)}}
+  .corner{position:absolute;width:66px;height:66px;pointer-events:none;opacity:.55;z-index:1}
+  .corner.bl{left:5px;bottom:5px}
+  .corner.br{right:5px;bottom:5px;transform:scaleX(-1)}
+
+  /* porichiti only — no smaraklipi / venue / directions on this page */
+  .figure-wrap{position:relative;width:min(238px,calc(var(--u)*62));aspect-ratio:280/332;
+    margin:0 auto 4px;flex-shrink:0}
+  .figure-wrap .arch-photo{position:absolute;left:50%;top:11.5%;width:70%;height:75%;
+    transform:translateX(-50%);object-fit:cover;object-position:50% 8%;
+    border-radius:999px 999px 16px 16px;border:2.5px solid var(--gold2);
+    outline:1px solid rgba(184,134,43,.55);outline-offset:4px;
+    box-shadow:0 16px 30px rgba(77,14,27,.32)}
+  .figure-wrap .arch-art{position:absolute;inset:0;width:100%;height:100%}
+  .figure-wrap .bfly{top:2%;left:-4%}
+  .figure-wrap .bfly.b2{left:auto;right:-4%;top:9%}
   .pair{position:relative;display:grid;grid-template-columns:1fr 1fr;
-    grid-template-rows:auto auto auto 1fr;column-gap:clamp(36px,calc(var(--u)*10),44px);
-    width:100%;margin-top:2px}
-  .pair::before{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:1px;
-    background:linear-gradient(180deg,transparent,var(--gold2),transparent)}
-  .pair .join{position:absolute;left:50%;top:clamp(24px,calc(var(--u)*6.5),30px);
-    transform:translate(-50%,-50%);z-index:1;
-    width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(180deg,#7d1a2c,var(--maroon2));border:1.5px solid var(--gold2);
-    color:var(--gold-pale);font-family:"Galada",cursive;font-size:1.05rem;line-height:1;padding-bottom:3px}
-  /* subgrid keeps role / name / details on shared rows, so the two
+    grid-template-rows:auto auto auto 1fr;column-gap:clamp(26px,calc(var(--u)*8),38px);
+    width:100%;margin-top:8px}
+  .pair .join{position:absolute;left:50%;top:52px;
+    transform:translate(-50%,-50%);z-index:2;
+    width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 35% 30%,#9c2438,var(--maroon2) 72%);
+    border:1.5px solid var(--gold2);
+    box-shadow:0 0 0 4px var(--cream),0 0 0 6px rgba(184,134,43,.65),0 8px 16px rgba(77,14,27,.35);
+    color:var(--gold-pale);font-family:"Galada",cursive;font-size:1.12rem;line-height:1;padding-bottom:3px}
+  /* subgrid keeps name / details on shared rows, so the two
      columns line up with each other at every width */
-  .person{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:3px;padding:2px 2px;text-align:center}
-  .person .pname{font-family:"Galada",cursive;font-size:clamp(.98rem,calc(var(--u)*4.5),1.32rem);
-    color:var(--maroon);line-height:1.65;padding:.04em .12em;margin:0 0 6px;text-wrap:balance;
-    display:flex;align-items:center;justify-content:center}
+  .person{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:3px;
+    padding:10px 10px 13px;text-align:center;border-radius:18px;
+    background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(253,240,210,.55));
+    border:1.5px solid rgba(184,134,43,.6);
+    box-shadow:0 10px 22px rgba(77,14,27,.14),inset 0 1px 0 rgba(255,255,255,.9)}
+  .person .pname{font-family:"Galada",cursive;font-size:clamp(.98rem,calc(var(--u)*4.45),1.28rem);
+    color:var(--maroon);line-height:1.6;padding:.02em .1em 8px;margin:0 0 8px;text-wrap:balance;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;
+    border-bottom:1.5px dotted rgba(184,134,43,.7)}
+  .person .pname .crown{height:36px;width:46px}
+  .person .pname .crown.topor-crown{width:34px}
   /* display:contents puts each detail row on the shared subgrid rows,
      so পিতা / মাতা / নিবাস start at the same height in both columns */
-  .person .details{display:contents;font-size:clamp(.83rem,calc(var(--u)*3.95),.94rem);line-height:1.8}
-  .person .d{font-size:clamp(.83rem,calc(var(--u)*3.95),.94rem);line-height:1.8;text-wrap:balance}
-  .person .lbl{color:var(--muted)}
-  .memo{width:100%;margin-top:18px}
-  .memo h3{font-family:"Galada",cursive;font-weight:400;color:var(--maroon);
-    font-size:clamp(1.25rem,calc(var(--u)*5.8),1.7rem);line-height:1.4}
-  .memo-rows{margin-top:8px;text-align:left}
-  .memo-row{display:grid;grid-template-columns:minmax(80px,26%) 1fr;
-    column-gap:clamp(10px,calc(var(--u)*4),18px);align-items:baseline;
-    padding:8px 2px;border-bottom:1px dotted rgba(184,134,43,.65)}
-  .memo-row:last-child{border-bottom:0}
-  .memo-row .k{font-family:"Noto Serif Bengali",serif;font-weight:800;color:var(--green-deep);
-    font-size:clamp(.88rem,calc(var(--u)*4.1),.96rem);line-height:1.6;text-align:right}
-  .memo-row .v{font-size:clamp(.92rem,calc(var(--u)*4.3),1rem);line-height:1.65;text-wrap:pretty}
-  .memo-row .v b{font-family:"Noto Serif Bengali",serif;color:var(--maroon2)}
+  .person .details{display:contents}
+  .person .d{font-size:clamp(.86rem,calc(var(--u)*4.05),.97rem);line-height:1.76;text-wrap:balance}
+  .person .lbl{font-family:"Noto Serif Bengali",serif;font-weight:700;color:var(--green-deep)}
+  .palki-art{width:min(256px,calc(var(--u)*68));margin-top:10px;flex-shrink:0}
+  .letter-art{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin-top:8px}
+  .letter-art .palki-art{width:min(168px,calc(var(--u)*48));margin-top:0}
+  .letter-art .bfly{position:static;width:30px;margin-bottom:26px}
+  .en-with-row{display:flex;align-items:center;justify-content:center;gap:16px}
+  .en-with-row .tabla{width:56px;flex-shrink:0}
+  .divider .diya-art{width:42px;flex-shrink:0}
+  .page-head .head-diya{width:40px;margin:0 auto;display:block}
 
   /* english */
   .en{font-family:"Cormorant Garamond",serif}
@@ -276,34 +302,27 @@
     .page-body{padding-top:10px;padding-bottom:14px}
     .letter{line-height:1.78}
     .sign{margin-top:9px}
-    .memo{margin-top:12px}
-    .memo-row{padding:6px 2px}
+    .letter-art{margin-top:7px}
+    .letter-art .palki-art{width:min(178px,calc(var(--u)*48))}
+    .letter-art .bfly{width:28px;margin-bottom:24px}
     .en-ceremony{margin-top:5px}
     .en-held{margin-top:7px}
     .en-venue-label{margin-top:8px}
     .dark-photo{width:74px;height:74px}
     .count-title{margin-top:7px}
     .count .box{padding:9px 4px 8px}
-    .figure-ring{width:84px;height:84px;margin-bottom:8px}
+    .figure-wrap{width:min(164px,calc(var(--u)*48))}
+    .person{padding:9px 8px 11px}
+    .person .pname{padding-bottom:6px;margin-bottom:6px}
+    .person .pname .crown{height:28px;width:36px}
+    .person .pname .crown.topor-crown{width:27px}
+    .person .d{line-height:1.68}
+    .pair .join{top:43px;width:34px;height:34px}
+    .palki-art{width:min(198px,calc(var(--u)*56));margin-top:7px}
+    .en-with-row .tabla{width:46px}
     .gate-text{padding-top:10px}
     .open-btn{margin-top:13px;min-height:52px}
   }
-  /* 3D finger swipe hint: transform/opacity only, gone after first page change */
-  .finger-hint{position:absolute;right:20px;bottom:calc(84px + var(--bottom));z-index:7;
-    width:56px;height:64px;pointer-events:none;opacity:0;transition:opacity .4s ease;
-    filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
-  .finger-hint.show{opacity:1}
-  .finger-hint .hand{animation:fingerSwipe 1.7s ease-in-out infinite;transform-origin:50% 20%}
-  .finger-hint .ripple{position:absolute;left:50%;top:2px;width:34px;height:34px;margin-left:-17px;
-    border-radius:50%;border:2px solid rgba(247,201,94,.9);animation:fingerRipple 1.7s ease-out infinite}
-  .finger-hint .trail{position:absolute;top:15px;right:44px;display:flex;gap:5px}
-  .finger-hint .trail i{width:6px;height:6px;border-radius:50%;background:rgba(247,201,94,.85);
-    animation:fingerTrail 1.7s ease-in-out infinite}
-  .finger-hint .trail i:nth-child(2){animation-delay:.12s;opacity:.65}
-  .finger-hint .trail i:nth-child(3){animation-delay:.24s;opacity:.4}
-  @keyframes fingerSwipe{0%,100%{transform:translate3d(14px,0,0) rotate(5deg)}50%{transform:translate3d(-16px,-3px,0) rotate(-6deg)}}
-  @keyframes fingerRipple{0%{transform:scale(.35);opacity:.95}70%,100%{transform:scale(1.25);opacity:0}}
-  @keyframes fingerTrail{0%,100%{transform:translate3d(10px,0,0);opacity:.25}50%{transform:translate3d(-8px,0,0);opacity:1}}
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important}
   }
@@ -366,6 +385,136 @@
     <use href="#mg" x="623" y="-4" width="34" height="34"/>
     <use href="#leaf" x="626" y="16" width="18" height="28" transform="rotate(-24 635 16)"/>
   </g>
+
+  <!-- flat 2D motifs drawn from the printed card: butterfly, diya,
+       bride's mukut, groom's topor, tabla, palki, alpana corner -->
+  <symbol id="bfly" viewBox="-36 -28 72 56">
+    <g id="bfly-wing">
+      <path d="M-3 -5 C-19 -24 -36 -19 -32 -4 C-29 7 -15 7 -4 2 Z" fill="#8c1d30"/>
+      <path d="M-4 4 C-18 1 -29 7 -25 17 C-21 26 -8 21 -3 10 Z" fill="#e8760a"/>
+      <circle cx="-20" cy="-7" r="4" fill="#f3dd9f"/>
+      <circle cx="-13" cy="11" r="2.8" fill="#fff3c4"/>
+    </g>
+    <use href="#bfly-wing" transform="scale(-1 1)"/>
+    <path d="M-2 -14 C-7 -21 -12 -24 -17 -25 M2 -14 C7 -21 12 -24 17 -25"
+          fill="none" stroke="#4d0e1b" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="-17" cy="-25" r="2.4" fill="#b8862b"/><circle cx="17" cy="-25" r="2.4" fill="#b8862b"/>
+    <ellipse cx="0" cy="1" rx="3.2" ry="14" fill="#4d0e1b"/>
+    <circle cx="0" cy="-14" r="4.4" fill="#4d0e1b"/>
+  </symbol>
+
+  <symbol id="diya" viewBox="-36 -38 72 62">
+    <g class="diya-flame">
+      <path d="M0 -36 C8 -23 9 -14 0 -6 C-9 -14 -8 -23 0 -36 Z" fill="#f5a30b"/>
+      <path d="M0 -25 C4.5 -17 4.5 -12 0 -8 C-4.5 -12 -4.5 -17 0 -25 Z" fill="#ffefc2"/>
+    </g>
+    <ellipse cx="0" cy="-5" rx="31" ry="5.5" fill="#d9b45c"/>
+    <ellipse cx="0" cy="-5.5" rx="24" ry="3.6" fill="#7d1a2c"/>
+    <path d="M-31 -4 H31 C27 9 15 16 0 16 C-15 16 -27 9 -31 -4 Z" fill="#6d1424"/>
+    <path d="M-24 6 Q0 13 24 6" fill="none" stroke="#d9b45c" stroke-width="2"/>
+    <path d="M-12 16 H12 L8 22 H-8 Z" fill="#b8862b"/>
+  </symbol>
+
+  <symbol id="mukut" viewBox="-38 -42 76 60">
+    <path d="M-31 12 C-29 -8 -19 -17 -13 -31 C-9 -19 -4 -25 0 -39 C4 -25 9 -19 13 -31 C19 -17 29 -8 31 12 C19 19 -19 19 -31 12 Z"
+          fill="#fff8ea" stroke="#b8862b" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M-22 10 C-20 -4 -14 -11 -9 -20 M22 10 C20 -4 14 -11 9 -20 M0 -30 V8"
+          fill="none" stroke="#d9b45c" stroke-width="1.8"/>
+    <circle cx="0" cy="-9" r="5.5" fill="#a31f36" stroke="#d9b45c" stroke-width="1.6"/>
+    <circle cx="-16" cy="1" r="3.2" fill="#e8760a"/><circle cx="16" cy="1" r="3.2" fill="#e8760a"/>
+    <rect x="-32" y="11" width="64" height="7.5" rx="3.75" fill="#d9b45c" stroke="#b8862b"/>
+    <circle cx="-18" cy="14.75" r="2" fill="#6d1424"/><circle cx="0" cy="14.75" r="2" fill="#6d1424"/>
+    <circle cx="18" cy="14.75" r="2" fill="#6d1424"/>
+  </symbol>
+
+  <symbol id="topor" viewBox="-32 -50 64 68">
+    <circle cx="0" cy="-46" r="4" fill="#d9b45c" stroke="#b8862b"/>
+    <path d="M0 -43 C8 -31 14 -17 17 9 L-17 9 C-14 -17 -8 -31 0 -43 Z"
+          fill="#fff8ea" stroke="#b8862b" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M-9.5 -28 Q0 -24 9.5 -28 M-13 -14 Q0 -10 13 -14 M-15.5 0 Q0 4 15.5 0"
+          fill="none" stroke="#d9b45c" stroke-width="2.4"/>
+    <circle cx="0" cy="-20" r="3" fill="#a31f36"/><circle cx="0" cy="-6" r="3" fill="#e8760a"/>
+    <rect x="-21" y="9" width="42" height="7.5" rx="3.75" fill="#d9b45c" stroke="#b8862b"/>
+    <circle cx="-11" cy="12.75" r="2" fill="#6d1424"/><circle cx="0" cy="12.75" r="2" fill="#6d1424"/>
+    <circle cx="11" cy="12.75" r="2" fill="#6d1424"/>
+  </symbol>
+
+  <symbol id="tabla" viewBox="-38 -26 76 52">
+    <path d="M-33 -13 H-7 C-5 2 -9 15 -20 19 C-31 15 -35 2 -33 -13 Z" fill="#7d1a2c"/>
+    <path d="M7 -15 H31 L27 19 H11 Z" fill="#c98a3d"/>
+    <path d="M-31 -6 L-12 15 M-9 -6 L-28 15 M10 -7 L24 16 M28 -7 L14 16"
+          stroke="#f3dd9f" stroke-width="1.7" fill="none" opacity=".85"/>
+    <ellipse cx="-20" cy="-13" rx="13" ry="4.5" fill="#fff3d6" stroke="#b8862b"/>
+    <ellipse cx="19" cy="-15" rx="12" ry="4.5" fill="#fff3d6" stroke="#b8862b"/>
+    <circle cx="-20" cy="-13" r="4.6" fill="#33241a"/><circle cx="19" cy="-15" r="4.2" fill="#33241a"/>
+    <line x1="-30" y1="-24" x2="-14" y2="-12" stroke="#8a5a14" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="-31" cy="-24.5" r="3.4" fill="#6d1424"/>
+  </symbol>
+
+  <symbol id="palki" viewBox="-122 -60 244 118">
+    <ellipse cx="0" cy="54" rx="106" ry="5" fill="#6d1424" opacity=".13"/>
+    <rect x="-117" y="-9" width="234" height="5.5" rx="2.75" fill="#8a5a14"/>
+    <circle cx="-117" cy="-6.25" r="4.5" fill="#d9b45c"/><circle cx="117" cy="-6.25" r="4.5" fill="#d9b45c"/>
+    <g id="bearer">
+      <path d="M4 14 L19 -5" stroke="#c98a5a" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+      <path d="M-5 15 L-13 27" stroke="#c98a5a" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M-8 10 H8 L10 32 H-10 Z" fill="#17573a"/>
+      <path d="M-8 12 L9 30" stroke="#f5a30b" stroke-width="4"/>
+      <path d="M-9 32 L-16 52 H-6 L0 38 L8 52 H18 L10 32 Z" fill="#fff6df" stroke="#d9b45c" stroke-width="1.4"/>
+      <ellipse cx="-13" cy="53.5" rx="6" ry="2.4" fill="#8a4b2a"/>
+      <ellipse cx="15" cy="53.5" rx="6" ry="2.4" fill="#8a4b2a"/>
+      <circle cx="0" cy="1" r="8.5" fill="#c98a5a"/>
+      <path d="M-8.5 0 A8.5 8.5 0 0 1 8.5 0 L8.5 -2.5 A8.5 8.5 0 0 0 -8.5 -2.5 Z" fill="#2e1a12"/>
+      <path d="M-9 -3 Q0 -11 9 -3 L9 -6 Q0 -13 -9 -6 Z" fill="#e8760a"/>
+    </g>
+    <use href="#bearer" transform="translate(-93 0)"/>
+    <use href="#bearer" transform="translate(93 0) scale(-1 1)"/>
+    <circle cx="0" cy="-55" r="4.2" fill="#d9b45c" stroke="#b8862b"/>
+    <path d="M-43 -19 C-41 -43 -21 -53 0 -53 C21 -53 41 -43 43 -19 Z" fill="#6d1424"/>
+    <path d="M-28 -21 C-26 -38 -14 -47 0 -47 C14 -47 26 -38 28 -21 M0 -52 V-20"
+          fill="none" stroke="#d9b45c" stroke-width="1.8"/>
+    <g fill="#f5a30b">
+      <circle cx="-36" cy="-17" r="3.4"/><circle cx="-24" cy="-15.5" r="3.4"/><circle cx="-12" cy="-15" r="3.4"/>
+      <circle cx="0" cy="-15" r="3.4"/><circle cx="12" cy="-15" r="3.4"/><circle cx="24" cy="-15.5" r="3.4"/>
+      <circle cx="36" cy="-17" r="3.4"/>
+    </g>
+    <rect x="-47" y="-14" width="94" height="43" rx="8" fill="#7d1a2c" stroke="#d9b45c" stroke-width="2"/>
+    <path d="M-19 25 V1 C-19 -8 -10 -13 0 -13 C10 -13 19 -8 19 1 V25 Z" fill="#fff3d6"/>
+    <path d="M-19 -4 C-13 2 -13 14 -16 25 H-19 Z M19 -4 C13 2 13 14 16 25 H19 Z" fill="#e8760a"/>
+    <path d="M-8 -3 L0 -12 L8 -3 L5 -1 L0 -6 L-5 -1 Z" fill="#fff8ea" stroke="#b8862b"/>
+    <circle cx="0" cy="2" r="6" fill="#c98a5a"/>
+    <path d="M-6 1 A6 6 0 0 1 6 1 L6 -1 A6 6 0 0 0 -6 -1 Z" fill="#2e1a12"/>
+    <path d="M-11 25 C-9 12 -4 8 0 8 C4 8 9 12 11 25 Z" fill="#a31f36"/>
+    <path d="M-11 25 C-6 19 6 19 11 25" fill="none" stroke="#d9b45c" stroke-width="2"/>
+    <g fill="#d9b45c">
+      <path d="M-33 -4 L-28 3 L-33 10 L-38 3 Z"/><path d="M33 -4 L38 3 L33 10 L28 3 Z"/>
+      <circle cx="-33" cy="19" r="2.6"/><circle cx="33" cy="19" r="2.6"/>
+    </g>
+    <rect x="-51" y="29" width="102" height="7" rx="3.5" fill="#d9b45c" stroke="#b8862b"/>
+    <g stroke="#b8862b" stroke-width="1.6">
+      <line x1="-38" y1="36" x2="-38" y2="43"/><line x1="-19" y1="36" x2="-19" y2="45"/>
+      <line x1="0" y1="36" x2="0" y2="46"/><line x1="19" y1="36" x2="19" y2="45"/>
+      <line x1="38" y1="36" x2="38" y2="43"/>
+    </g>
+    <g fill="#e8760a">
+      <circle cx="-38" cy="45" r="3"/><circle cx="-19" cy="47" r="3"/><circle cx="0" cy="48" r="3.2"/>
+      <circle cx="19" cy="47" r="3"/><circle cx="38" cy="45" r="3"/>
+    </g>
+  </symbol>
+
+  <symbol id="alpana" viewBox="0 0 84 84">
+    <g fill="none" stroke="#b8862b" stroke-width="2">
+      <path d="M2 82 A80 80 0 0 1 82 2"/>
+      <path d="M14 82 A68 68 0 0 1 82 14" stroke-dasharray="1 7" stroke-linecap="round"/>
+      <path d="M26 82 A56 56 0 0 1 82 26"/>
+    </g>
+    <path d="M8 74 C20 62 34 62 40 72 C44 79 38 84 32 82 C27 80 28 73 33 72"
+          fill="none" stroke="#a31f36" stroke-width="2.2" stroke-linecap="round"/>
+    <g fill="#e8760a">
+      <circle cx="16" cy="52" r="3"/><circle cx="30" cy="38" r="3"/><circle cx="48" cy="27" r="3"/>
+      <circle cx="66" cy="20" r="3"/>
+    </g>
+  </symbol>
 </defs></svg>
 
 <!-- ================= COVER ================= -->
@@ -412,21 +561,71 @@
           <div>বিনীত</div>
           <div class="name">শ্রী গণেশ দেবনাথ</div>
         </div>
+        <div class="letter-art" aria-hidden="true">
+          <svg class="bfly" viewBox="-36 -28 72 56"><use href="#bfly" x="-36" y="-28" width="72" height="56"/></svg>
+          <div class="art palki-art"><svg viewBox="-122 -60 244 118"><use href="#palki" x="-122" y="-60" width="244" height="118"/></svg></div>
+          <svg class="bfly flip b2" viewBox="-36 -28 72 56"><use href="#bfly" x="-36" y="-28" width="72" height="56"/></svg>
+        </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= PORICHITI + SMARAKLIPI ================= -->
-    <section class="slide" aria-label="পরিচিতি ও স্মারকলিপি">
+    <!-- ================= PORICHITI ONLY ================= -->
+    <section class="slide" aria-label="পরিচিতি">
+      <svg class="corner bl" viewBox="0 0 84 84" aria-hidden="true"><use href="#alpana" x="0" y="0" width="84" height="84"/></svg>
+      <svg class="corner br" viewBox="0 0 84 84" aria-hidden="true"><use href="#alpana" x="0" y="0" width="84" height="84"/></svg>
       <div class="page-head"><h2>॥ পরিচিতি ॥</h2></div>
       <div class="page-body">
         <div class="page-inner">
-        <div class="figure-ring"><img src="assets/couple.webp" width="720" height="900" loading="lazy" decoding="async"
-             alt="লাল বেনারসীতে কনে ও ধুতি-পাঞ্জাবিতে বরের ঐতিহ্যবাহী বাঙালি বিয়ের ছবি"></div>
+
+        <div class="figure-wrap">
+          <img class="arch-photo" src="assets/couple.webp" width="720" height="900" loading="lazy" decoding="async"
+               alt="লাল বেনারসীতে কনে ও ধুতি-পাঞ্জাবিতে বরের ঐতিহ্যবাহী বাঙালি বিয়ের ছবি">
+          <svg class="arch-art" viewBox="0 0 280 332" aria-hidden="true">
+            <path d="M36 286 V136 A104 104 0 0 1 244 136 V286" fill="none" stroke="#17573a" stroke-width="3"/>
+            <g stroke="#17573a" stroke-width="1.8">
+              <line x1="57" y1="88" x2="57" y2="148"/><line x1="223" y1="88" x2="223" y2="148"/>
+            </g>
+            <g fill="#fff6df">
+              <circle cx="57" cy="104" r="4"/><circle cx="57" cy="120" r="4"/><circle cx="57" cy="136" r="4"/>
+              <circle cx="223" cy="104" r="4"/><circle cx="223" cy="120" r="4"/><circle cx="223" cy="136" r="4"/>
+            </g>
+            <use href="#mg" x="44" y="146" width="26" height="26"/>
+            <use href="#mg" x="210" y="146" width="26" height="26" style="--petal:#f5a30b;--petal2:#ffc93e;--core:#e8760a"/>
+            <use href="#leaf" x="48" y="170" width="18" height="28"/>
+            <use href="#leaf" x="214" y="170" width="18" height="28"/>
+            <use href="#mg" x="122" y="14" width="36" height="36"/>
+            <use href="#mg" x="83" y="22" width="36" height="36" style="--petal:#f5a30b;--petal2:#ffc93e;--core:#e8760a"/>
+            <use href="#mg" x="161" y="22" width="36" height="36" style="--petal:#f5a30b;--petal2:#ffc93e;--core:#e8760a"/>
+            <use href="#mg" x="50" y="43" width="36" height="36"/>
+            <use href="#mg" x="194" y="43" width="36" height="36"/>
+            <use href="#mg" x="27" y="76" width="36" height="36" style="--petal:#f5a30b;--petal2:#ffc93e;--core:#e8760a"/>
+            <use href="#mg" x="217" y="76" width="36" height="36" style="--petal:#f5a30b;--petal2:#ffc93e;--core:#e8760a"/>
+            <use href="#mg" x="18" y="118" width="36" height="36"/>
+            <use href="#mg" x="226" y="118" width="36" height="36"/>
+            <use href="#mg" x="18" y="160" width="36" height="36" style="--petal:#f5a30b;--petal2:#ffc93e;--core:#e8760a"/>
+            <use href="#mg" x="226" y="160" width="36" height="36" style="--petal:#f5a30b;--petal2:#ffc93e;--core:#e8760a"/>
+            <use href="#mg" x="18" y="202" width="36" height="36"/>
+            <use href="#mg" x="226" y="202" width="36" height="36"/>
+            <use href="#mg" x="22" y="244" width="36" height="36" style="--petal:#f5a30b;--petal2:#ffc93e;--core:#e8760a"/>
+            <use href="#mg" x="222" y="244" width="36" height="36" style="--petal:#f5a30b;--petal2:#ffc93e;--core:#e8760a"/>
+            <use href="#leaf" x="2" y="262" width="30" height="47" transform="rotate(28 17 262)"/>
+            <use href="#leaf" x="248" y="262" width="30" height="47" transform="rotate(-28 263 262)"/>
+            <use href="#diya" x="8" y="282" width="58" height="50"/>
+            <use href="#diya" x="214" y="282" width="58" height="50"/>
+            <use href="#mg" x="121" y="288" width="38" height="38"/>
+          </svg>
+          <svg class="bfly" viewBox="-36 -28 72 56" aria-hidden="true"><use href="#bfly" x="-36" y="-28" width="72" height="56"/></svg>
+          <svg class="bfly flip b2" viewBox="-36 -28 72 56" aria-hidden="true"><use href="#bfly" x="-36" y="-28" width="72" height="56"/></svg>
+        </div>
+
         <div class="pair">
           <span class="join" aria-hidden="true">ও</span>
           <div class="person">
-            <div class="pname">কল্যাণীয়া মৌসুমী</div>
+            <div class="pname">
+              <svg class="crown" viewBox="-38 -42 76 60" aria-hidden="true"><use href="#mukut" x="-38" y="-42" width="76" height="60"/></svg>
+              কল্যাণীয়া মৌসুমী
+            </div>
             <div class="details">
               <div class="d"><span class="lbl">পিতা :</span> শ্রী গণেশ দেবনাথ</div>
               <div class="d"><span class="lbl">মাতা :</span> শ্রীমতী রেখা দেবনাথ</div>
@@ -434,7 +633,10 @@
             </div>
           </div>
           <div class="person">
-            <div class="pname">কল্যাণীয় অভিজিৎ</div>
+            <div class="pname">
+              <svg class="crown topor-crown" viewBox="-32 -50 64 68" aria-hidden="true"><use href="#topor" x="-32" y="-50" width="64" height="68"/></svg>
+              কল্যাণীয় অভিজিৎ
+            </div>
             <div class="details">
               <div class="d"><span class="lbl">পিতা :</span> শ্রী সনৎ মন্ডল</div>
               <div class="d"><span class="lbl">মাতা :</span> শ্রীমতী অর্চনা মন্ডল</div>
@@ -443,21 +645,13 @@
           </div>
         </div>
 
-        <div class="memo">
-          <h3>॥ স্মারকলিপি ॥</h3>
-          <div class="memo-rows">
-            <div class="memo-row"><span class="k">শুভবিবাহ</span><span class="v"><b>৩রা মাঘ, ১৪৩৩</b> (ইং ১৮ই জানুয়ারী, ২০২৭) সোমবার</span></div>
-            <div class="memo-row"><span class="k">বিবাহলগ্ন</span><span class="v">সন্ধ্যা <b>৫টা ৪৪ মিনিট</b></span></div>
-            <div class="memo-row"><span class="k">পথনির্দেশ</span><span class="v">রিষড়া স্টেশন নেমে পূর্ব পাড়ের অটো কিংবা টোটো ধরে জি.টি. রোড বাগখাল।</span></div>
-          </div>
-        </div>
         </div>
       </div>
     </section>
 
     <!-- ================= ENGLISH ================= -->
     <section class="slide en" lang="en" aria-label="Wedding Ceremony">
-      <div class="page-head"><div class="head-orn" aria-hidden="true">❀</div></div>
+      <div class="page-head"><svg class="head-diya" viewBox="-36 -38 72 62" aria-hidden="true"><use href="#diya" x="-36" y="-38" width="72" height="62"/></svg></div>
       <div class="page-body">
         <div class="page-inner">
         <p class="en-parents">Mr. Ganesh Debnath &amp; Mrs. Rekha Debnath</p>
@@ -465,7 +659,11 @@
         <h2 class="en-ceremony">Wedding Ceremony</h2>
         <p class="en-daughter">of their daughter</p>
         <p class="en-name">Mousumi</p>
-        <p class="en-with">with</p>
+        <div class="en-with-row">
+          <svg class="tabla" viewBox="-38 -26 76 52" aria-hidden="true"><use href="#tabla" x="-38" y="-26" width="76" height="52"/></svg>
+          <p class="en-with">with</p>
+          <svg class="tabla flip" viewBox="-38 -26 76 52" aria-hidden="true"><use href="#tabla" x="-38" y="-26" width="76" height="52"/></svg>
+        </div>
         <p class="en-name">Abhijit</p>
         <p class="en-son">(Only son of Mr. Sanat Mondal &amp; Mrs. Archana Mondal)</p>
         <p class="en-held">to be held on</p>
@@ -493,7 +691,7 @@
         </div>
         <p class="count-date">১৮ই জানুয়ারী, ২০২৭, সোমবার · সন্ধ্যা ৫টা ৪৪ মিনিট</p>
 
-        <div class="divider"><span>❀</span></div>
+        <div class="divider"><svg class="diya-art" viewBox="-36 -38 72 62" aria-hidden="true"><use href="#diya" x="-36" y="-38" width="72" height="62"/></svg></div>
 
         <p class="venue-kicker">বিবাহবাসর</p>
         <div class="venue-en">
@@ -511,27 +709,6 @@
     </section>
   </div>
 
-  <div class="finger-hint" id="fingerHint" aria-hidden="true">
-    <span class="ripple"></span>
-    <span class="trail"><i></i><i></i><i></i></span>
-    <svg class="hand" viewBox="0 0 64 72" width="56" height="64">
-      <defs>
-        <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#ffe3c2"/><stop offset=".55" stop-color="#f2b57e"/><stop offset="1" stop-color="#d98a4e"/>
-        </linearGradient>
-      </defs>
-      <g fill="url(#skin)" stroke="#8a4b2a" stroke-width="2" stroke-linejoin="round">
-        <path d="M27 34 V13 a5.5 5.5 0 0 1 11 0 V32"/>
-        <path d="M16 44 q-6-3-4.5-9 q1.2-5 6.5-4.5 L24 32 v12 Z"/>
-        <path d="M15 40 h34 a5 5 0 0 1 5 5 v7 q0 15-15 15 H30 q-15 0-15-15 Z"/>
-        <rect x="38" y="31" width="10" height="13" rx="5"/>
-        <rect x="27.5" y="33" width="10" height="12" rx="5"/>
-        <rect x="17" y="33" width="10" height="12" rx="5"/>
-      </g>
-      <ellipse cx="32.5" cy="13.5" rx="3" ry="4.2" fill="#fff1de" stroke="#c47a45" stroke-width="1.2"/>
-      <path d="M21 52 q11 5 22 0" fill="none" stroke="#b96f3c" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
-    </svg>
-  </div>
 
   <nav class="nav" aria-label="পাতা বদলান">
     <button class="arrow" id="prev" type="button" aria-label="আগের পাতা">‹</button>
@@ -566,11 +743,8 @@
   });
   var dots = Array.prototype.slice.call(dotsWrap.children);
 
-  var fingerHint = document.getElementById('fingerHint');
-  function hideFinger(){ if (fingerHint) fingerHint.classList.remove('show'); }
   function go(i, instant){
     var target = Math.max(0, Math.min(slides.length - 1, i));
-    if (opened && target !== cur) hideFinger();
     var fromLeft = target < cur;
     cur = target;
     slides.forEach(function(s, j){
@@ -598,7 +772,7 @@
     if (e.key === 'ArrowLeft') go(cur - 1);
   });
 
-  /* swipe with finger-follow, transform only */
+  /* swipe-follow, transform only */
   var stage = document.getElementById('stage');
   var slidesEl = document.getElementById('slides');
   var drag = null, snapping = false, suppressClickUntil = 0;
@@ -730,10 +904,6 @@
   function openInvitation(){
     if (opened) return;
     opened = true;
-    if (fingerHint){
-      fingerHint.classList.add('show');
-      setTimeout(hideFinger, 8000);
-    }
     playSong();
     gate.classList.add('gone');
     setTimeout(function(){ gate.style.display = 'none'; }, 380);
