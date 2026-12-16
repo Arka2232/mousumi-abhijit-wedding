@@ -139,8 +139,8 @@
   .page-inner>*{max-width:100%}
 
   /* letter — justified like the printed card, salutation left, sign right */
-  .letter{width:100%;text-align:justify;font-size:clamp(.92rem,calc(var(--u)*4.2),1.04rem);line-height:1.74}
-  .letter p{margin-bottom:.6em;text-wrap:pretty}
+  .letter{width:100%;text-align:justify;font-size:clamp(.96rem,calc(var(--u)*4.45),1.09rem);line-height:1.92}
+  .letter p{margin-bottom:.75em;text-wrap:pretty}
   .letter p:last-child{margin-bottom:0}
   .letter .salut{text-align:left;font-family:"Noto Serif Bengali",serif;font-weight:600;color:var(--maroon)}
   .letter b{font-family:"Noto Serif Bengali",serif;color:var(--maroon);font-weight:700}
@@ -167,7 +167,7 @@
   .corner.br{right:5px;bottom:5px;transform:scaleX(-1)}
 
   /* porichiti only — no smaraklipi / venue / directions on this page */
-  .figure-wrap{position:relative;width:min(238px,calc(var(--u)*62));aspect-ratio:280/332;
+  .figure-wrap{position:relative;width:min(150px,calc(var(--u)*41));aspect-ratio:280/332;
     margin:0 auto 4px;flex-shrink:0}
   .figure-wrap .arch-photo{position:absolute;left:50%;top:11.5%;width:70%;height:75%;
     transform:translateX(-50%);object-fit:cover;object-position:50% 8%;
@@ -177,34 +177,34 @@
   .figure-wrap .arch-art{position:absolute;inset:0;width:100%;height:100%}
   .figure-wrap .bfly{top:2%;left:-4%}
   .figure-wrap .bfly.b2{left:auto;right:-4%;top:9%}
-  .pair{position:relative;display:grid;grid-template-columns:1fr 1fr;
-    grid-template-rows:auto auto auto 1fr;column-gap:clamp(26px,calc(var(--u)*8),38px);
-    width:100%;margin-top:8px}
-  .pair .join{position:absolute;left:50%;top:52px;
-    transform:translate(-50%,-50%);z-index:2;
-    width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  /* stacked, open layout — full-width centred text like a printed card,
+     no boxes, so nothing wraps awkwardly or sits unevenly */
+  .pair{display:flex;flex-direction:column;align-items:center;width:100%;margin-top:2px}
+  .person{text-align:center;width:100%}
+  .person .pname{display:flex;flex-direction:column;align-items:center;gap:0}
+  .person .pname .crown{height:25px;width:32px;margin-bottom:1px}
+  .person .pname .crown.topor-crown{width:23px}
+  .person .honor{display:flex;align-items:center;gap:10px;
+    font-family:"Noto Serif Bengali",serif;font-weight:600;
+    font-size:.86rem;color:var(--gold);line-height:1.6}
+  .person .honor::before,.person .honor::after{content:"";width:26px;height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold2))}
+  .person .honor::after{background:linear-gradient(90deg,var(--gold2),transparent)}
+  .person .big{font-family:"Galada",cursive;color:var(--maroon);
+    font-size:clamp(1.55rem,calc(var(--u)*7),2rem);line-height:1.45;padding:.02em .2em}
+  .person .details{margin-top:2px}
+  .person .d{font-size:clamp(.95rem,calc(var(--u)*4.35),1.05rem);line-height:1.62;text-wrap:balance}
+  .person .lbl{font-family:"Noto Serif Bengali",serif;font-weight:700;color:var(--green-deep)}
+  .pair .join{display:flex;align-items:center;gap:12px;width:min(78%,300px);margin:9px 0 8px}
+  .pair .join::before,.pair .join::after{content:"";flex:1;height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold2))}
+  .pair .join::after{background:linear-gradient(90deg,var(--gold2),transparent)}
+  .pair .join i{font-style:normal;flex-shrink:0;
+    width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;
     background:radial-gradient(circle at 35% 30%,#9c2438,var(--maroon2) 72%);
     border:1.5px solid var(--gold2);
-    box-shadow:0 0 0 4px var(--cream),0 0 0 6px rgba(184,134,43,.65),0 8px 16px rgba(77,14,27,.35);
-    color:var(--gold-pale);font-family:"Galada",cursive;font-size:1.12rem;line-height:1;padding-bottom:3px}
-  /* subgrid keeps name / details on shared rows, so the two
-     columns line up with each other at every width */
-  .person{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:3px;
-    padding:10px 10px 13px;text-align:center;border-radius:18px;
-    background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(253,240,210,.55));
-    border:1.5px solid rgba(184,134,43,.6);
-    box-shadow:0 10px 22px rgba(77,14,27,.14),inset 0 1px 0 rgba(255,255,255,.9)}
-  .person .pname{font-family:"Galada",cursive;font-size:clamp(.98rem,calc(var(--u)*4.45),1.28rem);
-    color:var(--maroon);line-height:1.6;padding:.02em .1em 8px;margin:0 0 8px;text-wrap:balance;
-    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;
-    border-bottom:1.5px dotted rgba(184,134,43,.7)}
-  .person .pname .crown{height:36px;width:46px}
-  .person .pname .crown.topor-crown{width:34px}
-  /* display:contents puts each detail row on the shared subgrid rows,
-     so পিতা / মাতা / নিবাস start at the same height in both columns */
-  .person .details{display:contents}
-  .person .d{font-size:clamp(.86rem,calc(var(--u)*4.05),.97rem);line-height:1.76;text-wrap:balance}
-  .person .lbl{font-family:"Noto Serif Bengali",serif;font-weight:700;color:var(--green-deep)}
+    box-shadow:0 0 0 4px var(--cream),0 0 0 5.5px rgba(184,134,43,.6),0 8px 16px rgba(77,14,27,.3);
+    color:var(--gold-pale);font-family:"Galada",cursive;font-size:1.18rem;line-height:1;padding-bottom:3px}
   .palki-art{width:min(256px,calc(var(--u)*68));margin-top:10px;flex-shrink:0}
   .letter-art{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin-top:8px}
   .letter-art .palki-art{width:min(168px,calc(var(--u)*48));margin-top:0}
@@ -311,13 +311,13 @@
     .dark-photo{width:74px;height:74px}
     .count-title{margin-top:7px}
     .count .box{padding:9px 4px 8px}
-    .figure-wrap{width:min(164px,calc(var(--u)*48))}
-    .person{padding:9px 8px 11px}
-    .person .pname{padding-bottom:6px;margin-bottom:6px}
-    .person .pname .crown{height:28px;width:36px}
-    .person .pname .crown.topor-crown{width:27px}
-    .person .d{line-height:1.68}
-    .pair .join{top:43px;width:34px;height:34px}
+    .figure-wrap{width:min(138px,calc(var(--u)*38))}
+    .person .pname .crown{height:24px;width:30px}
+    .person .pname .crown.topor-crown{width:22px}
+    .person .big{font-size:clamp(1.45rem,calc(var(--u)*6.8),1.9rem)}
+    .person .d{line-height:1.6}
+    .pair .join{margin:9px 0 8px}
+    .pair .join i{width:34px;height:34px}
     .palki-art{width:min(198px,calc(var(--u)*56));margin-top:7px}
     .en-with-row .tabla{width:46px}
     .gate-text{padding-top:10px}
@@ -572,8 +572,6 @@
 
     <!-- ================= PORICHITI ONLY ================= -->
     <section class="slide" aria-label="পরিচিতি">
-      <svg class="corner bl" viewBox="0 0 84 84" aria-hidden="true"><use href="#alpana" x="0" y="0" width="84" height="84"/></svg>
-      <svg class="corner br" viewBox="0 0 84 84" aria-hidden="true"><use href="#alpana" x="0" y="0" width="84" height="84"/></svg>
       <div class="page-head"><h2>॥ পরিচিতি ॥</h2></div>
       <div class="page-body">
         <div class="page-inner">
@@ -620,11 +618,11 @@
         </div>
 
         <div class="pair">
-          <span class="join" aria-hidden="true">ও</span>
           <div class="person">
             <div class="pname">
               <svg class="crown" viewBox="-38 -42 76 60" aria-hidden="true"><use href="#mukut" x="-38" y="-42" width="76" height="60"/></svg>
-              কল্যাণীয়া মৌসুমী
+              <span class="honor">কল্যাণীয়া</span>
+              <span class="big">মৌসুমী</span>
             </div>
             <div class="details">
               <div class="d"><span class="lbl">পিতা :</span> শ্রী গণেশ দেবনাথ</div>
@@ -632,10 +630,12 @@
               <div class="d"><span class="lbl">নিবাস :</span> বারুজীবি কলোনী, রিষড়া, মোড়পুকুর, হুগলী - ৭১২২৫০</div>
             </div>
           </div>
+          <div class="join" aria-hidden="true"><i>ও</i></div>
           <div class="person">
             <div class="pname">
               <svg class="crown topor-crown" viewBox="-32 -50 64 68" aria-hidden="true"><use href="#topor" x="-32" y="-50" width="64" height="68"/></svg>
-              কল্যাণীয় অভিজিৎ
+              <span class="honor">কল্যাণীয়</span>
+              <span class="big">অভিজিৎ</span>
             </div>
             <div class="details">
               <div class="d"><span class="lbl">পিতা :</span> শ্রী সনৎ মন্ডল</div>
