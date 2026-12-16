@@ -9,7 +9,7 @@
 <meta name="description" content="মৌসুমী ও অভিজিৎ-এর শুভবিবাহ — ১৮ই জানুয়ারী, ২০২৭, সোমবার। সাহাস রিভারসাইড ব্যাঙ্কোয়েট হল, রিষড়া, হুগলী।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Galada&family=Tiro+Bangla&family=Noto+Serif+Bengali:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=Tiro+Bangla&family=Noto+Serif+Bengali:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   :root{
@@ -168,38 +168,29 @@
   .corner.bl{left:5px;bottom:5px}
   .corner.br{right:5px;bottom:5px;transform:scaleX(-1)}
 
-  /* porichiti only — no smaraklipi / venue / directions on this page */
-  /* sized by screen height too, so it grows on tall phones and
-     shrinks on short ones; the fit script is the final guarantee */
-  .figure-wrap{position:relative;width:min(146px,calc(var(--u)*40),calc(var(--app-h)*.19));
-    aspect-ratio:280/332;margin:0 auto 2px;flex-shrink:0}
-  .figure-wrap .arch-photo{position:absolute;left:50%;top:11.5%;width:70%;height:75%;
-    transform:translateX(-50%);object-fit:cover;object-position:50% 8%;
-    border-radius:999px 999px 16px 16px;border:2.5px solid var(--gold2);
-    outline:1px solid rgba(184,134,43,.55);outline-offset:4px;
-    box-shadow:0 16px 30px rgba(77,14,27,.32)}
-  .figure-wrap .arch-art{position:absolute;inset:0;width:100%;height:100%}
-  .figure-wrap .bfly{top:2%;left:-4%}
-  .figure-wrap .bfly.b2{left:auto;right:-4%;top:9%}
-  /* stacked, open layout — full-width centred text like a printed card,
-     no boxes, so nothing wraps awkwardly or sits unevenly */
-  .pair{display:flex;flex-direction:column;align-items:center;width:100%;margin-top:2px}
-  .person{text-align:center;width:100%}
-  .person .pname{display:flex;flex-direction:column;align-items:center;gap:0}
-  .person .pname .crown{height:20px;width:26px;margin-bottom:0}
-  .person .pname .crown.topor-crown{width:19px}
+  /* porichiti only — no smaraklipi / venue / directions on this page.
+     No graphic on top: the bride graphic sits beside the bride and
+     the groom graphic beside the groom, outer sides, text inner. */
+  .pair{display:flex;flex-direction:column;align-items:center;width:100%}
+  .person{display:flex;align-items:center;width:100%;text-align:left;
+    gap:clamp(10px,calc(var(--u)*3.5),20px)}
+  .person.groom{flex-direction:row-reverse;text-align:right}
+  .person-fig{width:min(166px,calc(var(--u)*40),calc(var(--app-h)*.265));
+    height:auto;flex-shrink:0}
+  .ptext{flex:1;min-width:0}
   .person .honor{display:flex;align-items:center;gap:10px;
     font-family:"Noto Serif Bengali",serif;font-weight:600;
-    font-size:.82rem;color:var(--gold);line-height:1.5}
-  .person .honor::before,.person .honor::after{content:"";width:26px;height:1px;
-    background:linear-gradient(90deg,transparent,var(--gold2))}
-  .person .honor::after{background:linear-gradient(90deg,var(--gold2),transparent)}
-  .person .big{font-family:"Galada",cursive;color:var(--maroon);
-    font-size:clamp(1.42rem,calc(var(--u)*6.6),1.85rem);line-height:1.38;padding:.02em .2em}
-  .person .details{margin-top:1px}
-  .person .d{font-size:clamp(.92rem,calc(var(--u)*4.2),1.02rem);line-height:1.55;text-wrap:balance}
+    font-size:.84rem;color:var(--gold);line-height:1.5}
+  .person .honor::after{content:"";flex:1;max-width:46px;height:1px;
+    background:linear-gradient(90deg,var(--gold2),transparent)}
+  .person.groom .honor{flex-direction:row-reverse}
+  .person.groom .honor::after{background:linear-gradient(90deg,transparent,var(--gold2))}
+  .person .big{display:block;font-family:"Galada",cursive;color:var(--maroon);
+    font-size:clamp(1.6rem,calc(var(--u)*7.2),2.05rem);line-height:1.35;padding:.02em 0}
+  .person .details{margin-top:2px}
+  .person .d{font-size:clamp(.9rem,calc(var(--u)*4.35),1.05rem);line-height:1.62;text-wrap:balance}
   .person .lbl{font-family:"Noto Serif Bengali",serif;font-weight:700;color:var(--green-deep)}
-  .pair .join{display:flex;align-items:center;gap:12px;width:min(78%,300px);margin:6px 0 5px}
+  .pair .join{display:flex;align-items:center;gap:12px;width:min(78%,300px);margin:8px 0 7px}
   .pair .join::before,.pair .join::after{content:"";flex:1;height:1px;
     background:linear-gradient(90deg,transparent,var(--gold2))}
   .pair .join::after{background:linear-gradient(90deg,var(--gold2),transparent)}
@@ -213,29 +204,7 @@
   .letter-art{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin-top:8px}
   .letter-art .palki-art{width:min(168px,calc(var(--u)*48));margin-top:0}
   .letter-art .bfly{position:static;width:30px;margin-bottom:26px}
-  .en-with-row{display:flex;align-items:center;justify-content:center;gap:14px;margin:-2px 0}
-  .en-with-row .tabla{width:50px;flex-shrink:0}
   .divider .diya-art{width:42px;flex-shrink:0}
-  .page-head .head-diya{width:36px;margin:0 auto;display:block}
-
-  /* english — same line structure as the printed card: parents on one
-     line, request in three even lines, names with the tabla between,
-     date and venue each on one line, so the whole page fits at once */
-  .en{font-family:"Cormorant Garamond",serif}
-  .en .page-head{padding:14px 56px 18px}
-  .en-parents{font-size:clamp(.84rem,calc(var(--u)*4.35),1.14rem);font-weight:700;font-style:italic;color:var(--maroon);line-height:1.4;white-space:nowrap}
-  .en-request{font-size:clamp(.94rem,calc(var(--u)*4.55),1.12rem);font-style:italic;font-weight:600;line-height:1.52;margin-top:6px;text-wrap:balance}
-  .en-ceremony{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(1.6rem,calc(var(--u)*7.6),2.15rem);color:var(--maroon);line-height:1.42;margin-top:6px;padding:.03em .25em;white-space:nowrap}
-  .en-daughter{font-size:clamp(.96rem,calc(var(--u)*4.55),1.08rem);font-style:italic;font-weight:600;line-height:1.45}
-  .en-name{font-family:"Great Vibes",cursive;font-size:clamp(2rem,calc(var(--u)*10.2),2.95rem);color:var(--maroon2);line-height:1.38;padding:.03em .3em;white-space:nowrap}
-  .en-with{font-size:clamp(.96rem,calc(var(--u)*4.55),1.08rem);font-style:italic;font-weight:600;line-height:1.45}
-  .en-son{font-size:clamp(.9rem,calc(var(--u)*4.35),1.06rem);font-style:italic;font-weight:600;line-height:1.5;margin-top:4px;text-wrap:balance}
-  .en-held{font-size:clamp(.96rem,calc(var(--u)*4.55),1.08rem);font-style:italic;font-weight:600;line-height:1.45;margin-top:9px}
-  .en-date{font-size:clamp(.8rem,calc(var(--u)*4.15),1.12rem);font-weight:700;letter-spacing:.015em;color:var(--maroon);margin-top:3px;line-height:1.45;white-space:nowrap}
-  .en-date sup{font-size:.58em;letter-spacing:0}
-  .en-venue-label{font-size:clamp(.96rem,calc(var(--u)*4.55),1.08rem);font-style:italic;font-weight:600;line-height:1.45;margin-top:10px}
-  .en-venue-name{font-size:clamp(.92rem,calc(var(--u)*4.9),1.38rem);font-weight:700;letter-spacing:.025em;color:var(--maroon);line-height:1.38;margin-top:3px;white-space:nowrap}
-  .en-addr{font-size:clamp(.96rem,calc(var(--u)*4.7),1.14rem);font-style:italic;font-weight:600;color:var(--muted);line-height:1.52;margin-top:2px;text-wrap:balance}
 
   /* countdown / venue — dark closing page */
   .slide.dark{
@@ -324,31 +293,26 @@
     .letter-art{margin-top:7px}
     .letter-art .palki-art{width:min(178px,calc(var(--u)*48))}
     .letter-art .bfly{width:28px;margin-bottom:24px}
-    .en-ceremony{margin-top:5px}
-    .en-held{margin-top:7px}
-    .en-venue-label{margin-top:8px}
     .dark-photo{width:74px;height:74px}
     .count-title{margin-top:7px}
     .count .box{padding:9px 4px 8px}
-    .person .pname .crown{height:19px;width:25px}
-    .person .pname .crown.topor-crown{width:18px}
-    .person .big{font-size:clamp(1.36rem,calc(var(--u)*6.4),1.75rem)}
+    .person-fig{width:min(140px,calc(var(--u)*37),calc(var(--app-h)*.24))}
+    .person .big{font-size:clamp(1.44rem,calc(var(--u)*6.6),1.85rem)}
     .person .d{line-height:1.52}
     .pair .join{margin:5px 0 4px}
     .pair .join i{width:31px;height:31px}
     .palki-art{width:min(198px,calc(var(--u)*56));margin-top:7px}
-    .en-with-row .tabla{width:46px}
     .gate-text{padding-top:10px}
     .open-btn{margin-top:13px;min-height:52px}
   }
   /* very short screens: tighten further before the auto-fit scale kicks in */
   @media (max-height:660px){
     .page-head{padding:10px 56px 14px}
-    .en .page-head{padding:10px 56px 13px}
     .page-body{padding-top:8px;padding-bottom:10px}
     .letter{line-height:1.68}
     .letter-art .palki-art{width:min(148px,calc(var(--u)*42))}
-    .person .big{font-size:clamp(1.26rem,calc(var(--u)*6),1.6rem)}
+    .person-fig{width:min(120px,calc(var(--u)*34),calc(var(--app-h)*.215))}
+    .person .big{font-size:clamp(1.32rem,calc(var(--u)*6.2),1.7rem)}
     .pair .join{margin:4px 0}
     .dark-photo{width:60px;height:60px}
     .count-title{margin-top:5px}
@@ -357,8 +321,6 @@
     .btn{margin-top:11px;min-height:46px}
     .contact{margin-top:12px}
     .call-btn{min-height:48px}
-    .en-held{margin-top:6px}
-    .en-venue-label{margin-top:7px}
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important}
@@ -474,18 +436,6 @@
     <rect x="-21" y="9" width="42" height="7.5" rx="3.75" fill="#d9b45c" stroke="#b8862b"/>
     <circle cx="-11" cy="12.75" r="2" fill="#6d1424"/><circle cx="0" cy="12.75" r="2" fill="#6d1424"/>
     <circle cx="11" cy="12.75" r="2" fill="#6d1424"/>
-  </symbol>
-
-  <symbol id="tabla" viewBox="-38 -26 76 52">
-    <path d="M-33 -13 H-7 C-5 2 -9 15 -20 19 C-31 15 -35 2 -33 -13 Z" fill="#7d1a2c"/>
-    <path d="M7 -15 H31 L27 19 H11 Z" fill="#c98a3d"/>
-    <path d="M-31 -6 L-12 15 M-9 -6 L-28 15 M10 -7 L24 16 M28 -7 L14 16"
-          stroke="#f3dd9f" stroke-width="1.7" fill="none" opacity=".85"/>
-    <ellipse cx="-20" cy="-13" rx="13" ry="4.5" fill="#fff3d6" stroke="#b8862b"/>
-    <ellipse cx="19" cy="-15" rx="12" ry="4.5" fill="#fff3d6" stroke="#b8862b"/>
-    <circle cx="-20" cy="-13" r="4.6" fill="#33241a"/><circle cx="19" cy="-15" r="4.2" fill="#33241a"/>
-    <line x1="-30" y1="-24" x2="-14" y2="-12" stroke="#8a5a14" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="-31" cy="-24.5" r="3.4" fill="#6d1424"/>
   </symbol>
 
   <symbol id="palki" viewBox="-122 -60 244 118">
@@ -613,101 +563,118 @@
       <div class="page-body">
         <div class="page-inner">
 
-        <div class="figure-wrap">
-          <img class="arch-photo" src="assets/couple.webp" width="720" height="900" loading="lazy" decoding="async"
-               alt="লাল বেনারসীতে কনে ও ধুতি-পাঞ্জাবিতে বরের ঐতিহ্যবাহী বাঙালি বিয়ের ছবি">
-          <svg class="arch-art" viewBox="0 0 280 332" aria-hidden="true">
-            <path d="M36 286 V136 A104 104 0 0 1 244 136 V286" fill="none" stroke="#17573a" stroke-width="3"/>
-            <g stroke="#17573a" stroke-width="1.8">
-              <line x1="57" y1="88" x2="57" y2="148"/><line x1="223" y1="88" x2="223" y2="148"/>
-            </g>
-            <g fill="#fff6df">
-              <circle cx="57" cy="104" r="4"/><circle cx="57" cy="120" r="4"/><circle cx="57" cy="136" r="4"/>
-              <circle cx="223" cy="104" r="4"/><circle cx="223" cy="120" r="4"/><circle cx="223" cy="136" r="4"/>
-            </g>
-            <use href="#mg" x="44" y="146" width="26" height="26"/>
-            <use href="#mg" x="210" y="146" width="26" height="26" style="--petal:#f5a30b;--petal2:#ffc93e;--core:#e8760a"/>
-            <use href="#leaf" x="48" y="170" width="18" height="28"/>
-            <use href="#leaf" x="214" y="170" width="18" height="28"/>
-            <use href="#mg" x="122" y="14" width="36" height="36"/>
-            <use href="#mg" x="83" y="22" width="36" height="36" style="--petal:#f5a30b;--petal2:#ffc93e;--core:#e8760a"/>
-            <use href="#mg" x="161" y="22" width="36" height="36" style="--petal:#f5a30b;--petal2:#ffc93e;--core:#e8760a"/>
-            <use href="#mg" x="50" y="43" width="36" height="36"/>
-            <use href="#mg" x="194" y="43" width="36" height="36"/>
-            <use href="#mg" x="27" y="76" width="36" height="36" style="--petal:#f5a30b;--petal2:#ffc93e;--core:#e8760a"/>
-            <use href="#mg" x="217" y="76" width="36" height="36" style="--petal:#f5a30b;--petal2:#ffc93e;--core:#e8760a"/>
-            <use href="#mg" x="18" y="118" width="36" height="36"/>
-            <use href="#mg" x="226" y="118" width="36" height="36"/>
-            <use href="#mg" x="18" y="160" width="36" height="36" style="--petal:#f5a30b;--petal2:#ffc93e;--core:#e8760a"/>
-            <use href="#mg" x="226" y="160" width="36" height="36" style="--petal:#f5a30b;--petal2:#ffc93e;--core:#e8760a"/>
-            <use href="#mg" x="18" y="202" width="36" height="36"/>
-            <use href="#mg" x="226" y="202" width="36" height="36"/>
-            <use href="#mg" x="22" y="244" width="36" height="36" style="--petal:#f5a30b;--petal2:#ffc93e;--core:#e8760a"/>
-            <use href="#mg" x="222" y="244" width="36" height="36" style="--petal:#f5a30b;--petal2:#ffc93e;--core:#e8760a"/>
-            <use href="#leaf" x="2" y="262" width="30" height="47" transform="rotate(28 17 262)"/>
-            <use href="#leaf" x="248" y="262" width="30" height="47" transform="rotate(-28 263 262)"/>
-            <use href="#diya" x="8" y="282" width="58" height="50"/>
-            <use href="#diya" x="214" y="282" width="58" height="50"/>
-            <use href="#mg" x="121" y="288" width="38" height="38"/>
-          </svg>
-          <svg class="bfly" viewBox="-36 -28 72 56" aria-hidden="true"><use href="#bfly" x="-36" y="-28" width="72" height="56"/></svg>
-          <svg class="bfly flip b2" viewBox="-36 -28 72 56" aria-hidden="true"><use href="#bfly" x="-36" y="-28" width="72" height="56"/></svg>
-        </div>
-
         <div class="pair">
-          <div class="person">
-            <div class="pname">
-              <svg class="crown" viewBox="-38 -42 76 60" aria-hidden="true"><use href="#mukut" x="-38" y="-42" width="76" height="60"/></svg>
+          <div class="person bride">
+          <svg class="person-fig" viewBox="0 -4 130 192" aria-hidden="true">
+            <ellipse cx="65" cy="180" rx="47" ry="6" fill="#6d1424" opacity=".13"/>
+            <circle cx="65" cy="57" r="22" fill="#2e1a12"/>
+            <path d="M42 96 C34 122 27 150 23 176 L107 176 C103 150 96 122 88 96 C76 104 54 104 42 96 Z" fill="#a31f36"/>
+            <g fill="#d9b45c" opacity=".75">
+              <path d="M45 126 l4 6 -4 6 -4 -6 Z"/><path d="M65 138 l4 6 -4 6 -4 -6 Z"/>
+              <path d="M85 126 l4 6 -4 6 -4 -6 Z"/><path d="M35 148 l3.4 5 -3.4 5 -3.4 -5 Z"/>
+              <path d="M95 148 l3.4 5 -3.4 5 -3.4 -5 Z"/>
+            </g>
+            <path d="M24.5 162 Q65 170 105.5 162 L107 176 L23 176 Z" fill="#d9b45c"/>
+            <path d="M24.8 166 Q65 174 105.2 166" fill="none" stroke="#8c1d30" stroke-width="1.6"/>
+            <rect x="59" y="69" width="12" height="13" rx="4" fill="#c98a5a"/>
+            <path d="M44 82 C52 76 78 76 86 82 L90 101 C78 109 52 109 40 101 Z" fill="#8c1d30"/>
+            <path d="M46 78 L58 75 L93 109 L89 121 L42 90 Z" fill="#b8862b"/>
+            <path d="M49 79 L57 77 L89 108 L87 115 L46 87 Z" fill="#c22a44"/>
+            <path d="M44 82 C34 88 30 100 33 112 L45 110 C43 100 44 90 48 84 Z" fill="#7d1a2c"/>
+            <path d="M86 82 C96 88 100 100 97 112 L85 110 C87 100 86 90 82 84 Z" fill="#7d1a2c"/>
+            <path d="M33 108 L45 106 L45.6 112 L33.6 114 Z M85 106 L97 108 L96.4 114 L84.4 112 Z" fill="#d9b45c"/>
+            <path d="M35 112 C40 121 48 128 58 131 L61 122 C53 119 47 114 44 109 Z" fill="#e2a576"/>
+            <path d="M95 112 C90 121 82 128 72 131 L69 122 C77 119 83 114 86 109 Z" fill="#e2a576"/>
+            <ellipse cx="65" cy="130" rx="9.5" ry="6" fill="#e2a576"/>
+            <circle cx="56" cy="124" r="4.6" fill="none" stroke="#d9b45c" stroke-width="2"/>
+            <circle cx="74" cy="124" r="4.6" fill="none" stroke="#d9b45c" stroke-width="2"/>
+            <path d="M52 79 Q65 91 78 79" fill="none" stroke="#d9b45c" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="65" cy="89" r="3.4" fill="#d9b45c" stroke="#b8862b"/>
+            <g stroke="#b8862b" stroke-width=".8">
+              <circle cx="47" cy="84" r="4.3" fill="#fff6df"/><circle cx="83" cy="84" r="4.3" fill="#fff6df"/>
+              <circle cx="51" cy="96" r="4.3" fill="#f5a30b"/><circle cx="79" cy="96" r="4.3" fill="#f5a30b"/>
+              <circle cx="55" cy="108" r="4.3" fill="#fff6df"/><circle cx="75" cy="108" r="4.3" fill="#fff6df"/>
+              <circle cx="59" cy="119" r="4.3" fill="#f5a30b"/><circle cx="71" cy="119" r="4.3" fill="#f5a30b"/>
+              <circle cx="65" cy="126" r="4.6" fill="#e8760a"/>
+            </g>
+            <circle cx="48" cy="60" r="4.5" fill="#e2a576"/><circle cx="82" cy="60" r="4.5" fill="#e2a576"/>
+            <circle cx="47" cy="67" r="2.6" fill="#d9b45c"/><circle cx="83" cy="67" r="2.6" fill="#d9b45c"/>
+            <path d="M44.5 69 L47 76 L49.5 69 Z M80.5 69 L83 76 L85.5 69 Z" fill="#d9b45c"/>
+            <ellipse cx="65" cy="58" rx="16.5" ry="18.5" fill="#e2a576"/>
+            <path d="M48.5 54 C49 40 58 34 65 34 C72 34 81 40 81.5 54 C76 45 71 42 65 42 C59 42 54 45 48.5 54 Z" fill="#2e1a12"/>
+            <line x1="65" y1="42" x2="65" y2="48" stroke="#c21807" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="65" cy="53" r="2.2" fill="#a31f36"/>
+            <path d="M53 56.5 Q57.5 54 62 56.5 M68 56.5 Q72.5 54 77 56.5" fill="none" stroke="#2e1a12" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M54 60.5 Q58 58 62 60.5 Q58 63 54 60.5 Z M68 60.5 Q72 58 76 60.5 Q72 63 68 60.5 Z" fill="#2e1a12"/>
+            <path d="M65 61 L63.8 66 Q65 67.6 66.8 66.6" fill="none" stroke="#b97a4e" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="56.5" cy="67.5" r="3" fill="none" stroke="#d9b45c" stroke-width="1.4"/>
+            <path d="M60 71.5 Q65 69.2 70 71.5 Q65 75.5 60 71.5 Z" fill="#b91c3a"/>
+            <ellipse cx="54" cy="67" rx="3.4" ry="2" fill="#e8760a" opacity=".32"/>
+            <ellipse cx="76" cy="67" rx="3.4" ry="2" fill="#e8760a" opacity=".32"/>
+            <use href="#mukut" x="35" y="-2" width="60" height="47"/>
+          </svg>
+            <div class="ptext">
               <span class="honor">কল্যাণীয়া</span>
               <span class="big">মৌসুমী</span>
-            </div>
-            <div class="details">
-              <div class="d"><span class="lbl">পিতা :</span> শ্রী গণেশ দেবনাথ</div>
-              <div class="d"><span class="lbl">মাতা :</span> শ্রীমতী রেখা দেবনাথ</div>
-              <div class="d"><span class="lbl">নিবাস :</span> বারুজীবি কলোনী, রিষড়া, মোড়পুকুর, হুগলী - ৭১২২৫০</div>
+              <div class="details">
+                <div class="d"><span class="lbl">পিতা :</span> শ্রী গণেশ দেবনাথ</div>
+                <div class="d"><span class="lbl">মাতা :</span> শ্রীমতী রেখা দেবনাথ</div>
+                <div class="d"><span class="lbl">নিবাস :</span> বারুজীবি কলোনী, রিষড়া, মোড়পুকুর, হুগলী - ৭১২২৫০</div>
+              </div>
             </div>
           </div>
           <div class="join" aria-hidden="true"><i>ও</i></div>
-          <div class="person">
-            <div class="pname">
-              <svg class="crown topor-crown" viewBox="-32 -50 64 68" aria-hidden="true"><use href="#topor" x="-32" y="-50" width="64" height="68"/></svg>
+          <div class="person groom">
+          <svg class="person-fig" viewBox="0 -4 130 192" aria-hidden="true">
+            <ellipse cx="65" cy="180" rx="47" ry="6" fill="#6d1424" opacity=".13"/>
+            <circle cx="65" cy="57" r="21" fill="#2e1a12"/>
+            <path d="M42 124 L88 124 L92 170 L70 170 L65 142 L60 170 L38 170 Z" fill="#fffaf0" stroke="#e3c98a" stroke-width="1.6"/>
+            <path d="M52 130 L50 166 M78 130 L80 166" stroke="#ecd9a8" stroke-width="2" fill="none"/>
+            <path d="M39.6 161 L59.4 161 M70.6 161 L90.4 161" stroke="#d9b45c" stroke-width="3.4"/>
+            <path d="M38 170 L60 170 C62 176 58 179.5 50 179.5 L35 179.5 C33.5 175.5 35 171.5 38 170 Z" fill="#8a4b2a"/>
+            <path d="M70 170 L92 170 C95 171.5 96.5 175.5 95 179.5 L80 179.5 C72 179.5 68 176 70 170 Z" fill="#8a4b2a"/>
+            <path d="M36 176 Q33 171 36.5 168.5 Q37 173 39 175 Z M94 176 Q97 171 93.5 168.5 Q93 173 91 175 Z" fill="#d9b45c"/>
+            <rect x="59" y="69" width="12" height="13" rx="4" fill="#c98a5a"/>
+            <path d="M43 80 C52 75 78 75 87 80 L90 128 L40 128 Z" fill="#fff3d6" stroke="#e3c98a" stroke-width="1.6"/>
+            <path d="M46 77 L57 74.5 L90 117 L90 128 L79 128 L43.5 86 Z" fill="#a31f36"/>
+            <path d="M46 77 L43.5 86 L79 128 L74 128 L42 88 Z" fill="#d9b45c"/>
+            <path d="M56 77 L65 90 L74 77" fill="none" stroke="#b8862b" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M43 80 C33 86 29 102 31 118 L43 118 C42 104 43 90 47 83 Z" fill="#ffedb8" stroke="#e3c98a" stroke-width="1.4"/>
+            <path d="M87 80 C97 86 101 102 99 118 L87 118 C88 104 87 90 83 83 Z" fill="#ffedb8" stroke="#e3c98a" stroke-width="1.4"/>
+            <path d="M31 112 L43 112 L43.2 118 L31.2 118 Z M87 112 L99 112 L98.8 118 L86.8 118 Z" fill="#d9b45c"/>
+            <ellipse cx="37" cy="125" rx="5.6" ry="7.4" fill="#e2a576"/>
+            <ellipse cx="93" cy="125" rx="5.6" ry="7.4" fill="#e2a576"/>
+            <g stroke="#b8862b" stroke-width=".8">
+              <circle cx="47" cy="84" r="4.3" fill="#fff6df"/><circle cx="83" cy="84" r="4.3" fill="#fff6df"/>
+              <circle cx="51" cy="96" r="4.3" fill="#f5a30b"/><circle cx="79" cy="96" r="4.3" fill="#f5a30b"/>
+              <circle cx="55" cy="108" r="4.3" fill="#fff6df"/><circle cx="75" cy="108" r="4.3" fill="#fff6df"/>
+              <circle cx="59" cy="119" r="4.3" fill="#f5a30b"/><circle cx="71" cy="119" r="4.3" fill="#f5a30b"/>
+              <circle cx="65" cy="126" r="4.6" fill="#e8760a"/>
+            </g>
+            <circle cx="48" cy="60" r="4.5" fill="#e2a576"/><circle cx="82" cy="60" r="4.5" fill="#e2a576"/>
+            <ellipse cx="65" cy="58" rx="16.5" ry="18.5" fill="#e2a576"/>
+            <path d="M49 52 C50 40 57 35 65 35 C73 35 80 40 81 52 C75 44 70 42 65 42 C60 42 55 44 49 52 Z" fill="#2e1a12"/>
+            <g fill="#fffaf0"><circle cx="59" cy="49" r="1.7"/><circle cx="65" cy="47.4" r="1.7"/><circle cx="71" cy="49" r="1.7"/></g>
+            <path d="M53 56.5 Q57.5 54 62 56.5 M68 56.5 Q72.5 54 77 56.5" fill="none" stroke="#2e1a12" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M54 60.5 Q58 58 62 60.5 Q58 63 54 60.5 Z M68 60.5 Q72 58 76 60.5 Q72 63 68 60.5 Z" fill="#2e1a12"/>
+            <path d="M65 61 L63.8 66 Q65 67.6 66.8 66.6" fill="none" stroke="#b97a4e" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M59.5 71 Q65 74.6 70.5 71" fill="none" stroke="#8a4b2a" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="54" cy="67" rx="3.4" ry="2" fill="#e8760a" opacity=".25"/>
+            <ellipse cx="76" cy="67" rx="3.4" ry="2" fill="#e8760a" opacity=".25"/>
+            <use href="#topor" x="44" y="-5" width="42" height="56" preserveAspectRatio="none"/>
+          </svg>
+            <div class="ptext">
               <span class="honor">কল্যাণীয়</span>
               <span class="big">অভিজিৎ</span>
-            </div>
-            <div class="details">
-              <div class="d"><span class="lbl">পিতা :</span> শ্রী সনৎ মন্ডল</div>
-              <div class="d"><span class="lbl">মাতা :</span> শ্রীমতী অর্চনা মন্ডল</div>
-              <div class="d"><span class="lbl">নিবাস :</span> দক্ষিণ নৈটী, গোয়াবাগান পাড়া, চণ্ডীতলা, হুগলী - ৭১২৭০২</div>
+              <div class="details">
+                <div class="d"><span class="lbl">পিতা :</span> শ্রী সনৎ মন্ডল</div>
+                <div class="d"><span class="lbl">মাতা :</span> শ্রীমতী অর্চনা মন্ডল</div>
+                <div class="d"><span class="lbl">নিবাস :</span> দক্ষিণ নৈটী, গোয়াবাগান পাড়া, চণ্ডীতলা, হুগলী - ৭১২৭০২</div>
+              </div>
             </div>
           </div>
         </div>
 
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= ENGLISH ================= -->
-    <section class="slide en" lang="en" aria-label="Wedding Ceremony">
-      <div class="page-head"><svg class="head-diya" viewBox="-36 -38 72 62" aria-hidden="true"><use href="#diya" x="-36" y="-38" width="72" height="62"/></svg></div>
-      <div class="page-body">
-        <div class="page-inner">
-        <p class="en-parents">Mr. Ganesh Debnath &amp; Mrs. Rekha Debnath</p>
-        <p class="en-request">cordially request the pleasure of<br>your gracious presence and blessings<br>on the auspicious occasion of the</p>
-        <h2 class="en-ceremony">Wedding Ceremony</h2>
-        <p class="en-daughter">of their daughter</p>
-        <p class="en-name">Mousumi</p>
-        <div class="en-with-row">
-          <svg class="tabla" viewBox="-38 -26 76 52" aria-hidden="true"><use href="#tabla" x="-38" y="-26" width="76" height="52"/></svg>
-          <p class="en-with">with</p>
-          <svg class="tabla flip" viewBox="-38 -26 76 52" aria-hidden="true"><use href="#tabla" x="-38" y="-26" width="76" height="52"/></svg>
-        </div>
-        <p class="en-name">Abhijit</p>
-        <p class="en-son">(Only son of Mr. Sanat Mondal<br>&amp; Mrs. Archana Mondal)</p>
-        <p class="en-held">to be held on</p>
-        <p class="en-date">18<sup>th</sup> JANUARY, 2027, MONDAY EVENING</p>
-        <p class="en-venue-label">:: Venue ::</p>
-        <p class="en-venue-name">SAHA'S RIVER SIDE BANQUET</p>
-        <p class="en-addr">100 GT Road Bagkhal<br>Rishra Hooghly 712248</p>
         </div>
       </div>
     </section>
@@ -760,7 +727,7 @@
     <button class="arrow" id="prev" type="button" aria-label="আগের পাতা">‹</button>
     <div class="nav-center">
       <div class="dots" id="dots"></div>
-      <span class="pageno" id="pageno">১ / ৪</span>
+      <span class="pageno" id="pageno">১ / ৩</span>
     </div>
     <button class="arrow" id="next" type="button" aria-label="পরের পাতা">›</button>
   </nav>
