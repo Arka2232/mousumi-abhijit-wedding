@@ -125,13 +125,12 @@
   .page-head h2{font-family:"Galada",cursive;font-weight:400;color:var(--gold-pale);
     font-size:clamp(1.12rem,calc(var(--u)*5.6),1.75rem);line-height:1.45;text-wrap:balance}
   .page-body{
-    flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;
+    flex:1;min-height:0;overflow:hidden;overscroll-behavior:none;
     display:flex;flex-direction:column;
     padding:14px clamp(18px,calc(var(--u)*6),34px) 20px;
   }
-  .page-body::-webkit-scrollbar{display:none}
-  /* content block centres itself when there is spare height and
-     scrolls cleanly from the top when there is not */
+  /* content block centres itself in the card; the fit script scales
+     it down on short screens so it never needs scrolling */
   .page-inner{
     width:100%;margin-block:auto;flex-shrink:0;
     display:flex;flex-direction:column;align-items:center;
@@ -209,26 +208,29 @@
   .letter-art{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin-top:8px}
   .letter-art .palki-art{width:min(168px,calc(var(--u)*48));margin-top:0}
   .letter-art .bfly{position:static;width:30px;margin-bottom:26px}
-  .en-with-row{display:flex;align-items:center;justify-content:center;gap:16px}
-  .en-with-row .tabla{width:56px;flex-shrink:0}
+  .en-with-row{display:flex;align-items:center;justify-content:center;gap:14px;margin:-2px 0}
+  .en-with-row .tabla{width:50px;flex-shrink:0}
   .divider .diya-art{width:42px;flex-shrink:0}
-  .page-head .head-diya{width:40px;margin:0 auto;display:block}
+  .page-head .head-diya{width:36px;margin:0 auto;display:block}
 
-  /* english */
+  /* english — same line structure as the printed card: parents on one
+     line, request in three even lines, names with the tabla between,
+     date and venue each on one line, so the whole page fits at once */
   .en{font-family:"Cormorant Garamond",serif}
-  .en-parents{font-size:clamp(.92rem,calc(var(--u)*4.7),1.2rem);font-weight:700;font-style:italic;color:var(--maroon);line-height:1.45;text-wrap:balance}
-  .en-request{font-size:clamp(.98rem,calc(var(--u)*4.7),1.16rem);font-style:italic;font-weight:600;line-height:1.6;margin-top:7px;max-width:34ch;text-wrap:balance}
-  .en-ceremony{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(1.65rem,calc(var(--u)*7.9),2.25rem);color:var(--maroon);line-height:1.55;margin-top:7px;padding:.04em .25em;text-wrap:balance}
-  .en-daughter{font-size:clamp(1rem,calc(var(--u)*4.7),1.1rem);font-style:italic;font-weight:600;line-height:1.55}
-  .en-name{font-family:"Great Vibes",cursive;font-size:clamp(2.05rem,calc(var(--u)*10.8),3.1rem);color:var(--maroon2);line-height:1.55;padding:.04em .3em;text-wrap:balance}
-  .en-with{font-size:clamp(1rem,calc(var(--u)*4.7),1.1rem);font-style:italic;font-weight:600;line-height:1.55}
-  .en-son{font-size:clamp(.94rem,calc(var(--u)*4.5),1.1rem);font-style:italic;font-weight:600;line-height:1.55;margin-top:5px;max-width:38ch;text-wrap:balance}
-  .en-held{font-size:clamp(1rem,calc(var(--u)*4.7),1.1rem);font-style:italic;font-weight:600;line-height:1.55;margin-top:11px}
-  .en-date{font-size:clamp(.92rem,calc(var(--u)*4.8),1.24rem);font-weight:700;letter-spacing:.02em;color:var(--maroon);margin-top:4px;line-height:1.5;text-wrap:balance}
+  .en .page-head{padding:14px 56px 18px}
+  .en-parents{font-size:clamp(.84rem,calc(var(--u)*4.35),1.14rem);font-weight:700;font-style:italic;color:var(--maroon);line-height:1.4;white-space:nowrap}
+  .en-request{font-size:clamp(.94rem,calc(var(--u)*4.55),1.12rem);font-style:italic;font-weight:600;line-height:1.52;margin-top:6px;text-wrap:balance}
+  .en-ceremony{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(1.6rem,calc(var(--u)*7.6),2.15rem);color:var(--maroon);line-height:1.42;margin-top:6px;padding:.03em .25em;white-space:nowrap}
+  .en-daughter{font-size:clamp(.96rem,calc(var(--u)*4.55),1.08rem);font-style:italic;font-weight:600;line-height:1.45}
+  .en-name{font-family:"Great Vibes",cursive;font-size:clamp(2rem,calc(var(--u)*10.2),2.95rem);color:var(--maroon2);line-height:1.38;padding:.03em .3em;white-space:nowrap}
+  .en-with{font-size:clamp(.96rem,calc(var(--u)*4.55),1.08rem);font-style:italic;font-weight:600;line-height:1.45}
+  .en-son{font-size:clamp(.9rem,calc(var(--u)*4.35),1.06rem);font-style:italic;font-weight:600;line-height:1.5;margin-top:4px;text-wrap:balance}
+  .en-held{font-size:clamp(.96rem,calc(var(--u)*4.55),1.08rem);font-style:italic;font-weight:600;line-height:1.45;margin-top:9px}
+  .en-date{font-size:clamp(.8rem,calc(var(--u)*4.15),1.12rem);font-weight:700;letter-spacing:.015em;color:var(--maroon);margin-top:3px;line-height:1.45;white-space:nowrap}
   .en-date sup{font-size:.58em;letter-spacing:0}
-  .en-venue-label{font-size:clamp(1rem,calc(var(--u)*4.7),1.1rem);font-style:italic;font-weight:600;line-height:1.55;margin-top:13px}
-  .en-venue-name{font-size:clamp(1.02rem,calc(var(--u)*5.2),1.45rem);font-weight:700;letter-spacing:.03em;color:var(--maroon);line-height:1.42;margin-top:4px;text-wrap:balance}
-  .en-addr{font-size:clamp(1rem,calc(var(--u)*4.9),1.2rem);font-style:italic;font-weight:600;color:var(--muted);line-height:1.6;margin-top:3px;text-wrap:balance}
+  .en-venue-label{font-size:clamp(.96rem,calc(var(--u)*4.55),1.08rem);font-style:italic;font-weight:600;line-height:1.45;margin-top:10px}
+  .en-venue-name{font-size:clamp(.92rem,calc(var(--u)*4.9),1.38rem);font-weight:700;letter-spacing:.025em;color:var(--maroon);line-height:1.38;margin-top:3px;white-space:nowrap}
+  .en-addr{font-size:clamp(.96rem,calc(var(--u)*4.7),1.14rem);font-style:italic;font-weight:600;color:var(--muted);line-height:1.52;margin-top:2px;text-wrap:balance}
 
   /* countdown / venue — dark closing page */
   .slide.dark{
@@ -260,8 +262,20 @@
     color:#4a1408;background:linear-gradient(180deg,#fff0bc,#f3d27a 45%,#d9a83e);
     border:1.5px solid #ffeec0;box-shadow:0 12px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.9)}
   .btn:active{transform:scale(.98)}
-  .final-names{font-family:"Galada",cursive;font-size:clamp(1.5rem,calc(var(--u)*7.2),2.1rem);
-    line-height:1.65;margin-top:18px;padding:.05em .22em .1em;white-space:nowrap;filter:drop-shadow(0 2px 5px rgba(0,0,0,.5))}
+  /* contact on the last page — tap the number to call directly */
+  .contact{margin-top:18px;display:flex;flex-direction:column;align-items:center}
+  .contact-label{font-family:"Noto Serif Bengali",serif;font-size:.92rem;font-weight:700;color:#f7c95e;line-height:1.6}
+  .call-btn{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:54px;
+    padding:11px 30px;margin-top:7px;border-radius:999px;text-decoration:none;
+    font-family:"Noto Serif Bengali",serif;font-size:clamp(1.14rem,calc(var(--u)*5.4),1.34rem);font-weight:800;
+    letter-spacing:.04em;color:var(--gold-pale);
+    background:rgba(255,250,240,.07);border:1.5px solid var(--gold2);
+    box-shadow:inset 0 1px 0 rgba(255,239,194,.22),0 12px 26px rgba(0,0,0,.4)}
+  .call-btn:active{transform:scale(.98)}
+  .call-btn .call-ico{flex-shrink:0;width:34px;height:34px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;color:#4a1408;
+    background:linear-gradient(180deg,#fff0bc,#f3d27a 45%,#d9a83e)}
+  .contact-name{margin-top:8px;font-size:.98rem;color:rgba(255,239,194,.88);line-height:1.6}
 
   /* nav + music */
   .nav{position:relative;z-index:3;display:grid;grid-template-columns:47px 1fr 47px;align-items:center;
@@ -322,6 +336,26 @@
     .en-with-row .tabla{width:46px}
     .gate-text{padding-top:10px}
     .open-btn{margin-top:13px;min-height:52px}
+  }
+  /* very short screens: tighten further before the auto-fit scale kicks in */
+  @media (max-height:660px){
+    .page-head{padding:10px 56px 14px}
+    .en .page-head{padding:10px 56px 13px}
+    .page-body{padding-top:8px;padding-bottom:10px}
+    .letter{line-height:1.68}
+    .letter-art .palki-art{width:min(148px,calc(var(--u)*42))}
+    .figure-wrap{width:min(112px,calc(var(--u)*32))}
+    .person .big{font-size:clamp(1.3rem,calc(var(--u)*6.2),1.7rem)}
+    .pair .join{margin:6px 0}
+    .dark-photo{width:60px;height:60px}
+    .count-title{margin-top:5px}
+    .count{margin:7px 0 6px}
+    .divider{margin:6px auto}
+    .btn{margin-top:11px;min-height:46px}
+    .contact{margin-top:12px}
+    .call-btn{min-height:48px}
+    .en-held{margin-top:6px}
+    .en-venue-label{margin-top:7px}
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important}
@@ -655,7 +689,7 @@
       <div class="page-body">
         <div class="page-inner">
         <p class="en-parents">Mr. Ganesh Debnath &amp; Mrs. Rekha Debnath</p>
-        <p class="en-request">cordially request the pleasure of your gracious presence and blessings on the auspicious occasion of the</p>
+        <p class="en-request">cordially request the pleasure of<br>your gracious presence and blessings<br>on the auspicious occasion of the</p>
         <h2 class="en-ceremony">Wedding Ceremony</h2>
         <p class="en-daughter">of their daughter</p>
         <p class="en-name">Mousumi</p>
@@ -665,7 +699,7 @@
           <svg class="tabla flip" viewBox="-38 -26 76 52" aria-hidden="true"><use href="#tabla" x="-38" y="-26" width="76" height="52"/></svg>
         </div>
         <p class="en-name">Abhijit</p>
-        <p class="en-son">(Only son of Mr. Sanat Mondal &amp; Mrs. Archana Mondal)</p>
+        <p class="en-son">(Only son of Mr. Sanat Mondal<br>&amp; Mrs. Archana Mondal)</p>
         <p class="en-held">to be held on</p>
         <p class="en-date">18<sup>th</sup> JANUARY, 2027, MONDAY EVENING</p>
         <p class="en-venue-label">:: Venue ::</p>
@@ -703,7 +737,16 @@
           Maps Location
         </a>
 
-        <p class="final-names foil">মৌসুমী ও অভিজিৎ</p>
+        <div class="contact">
+          <p class="contact-label">যোগাযোগ</p>
+          <a class="call-btn" href="tel:+917278629944" aria-label="কল করুন: ৭২৭৮৬২৯৯৪৪">
+            <span class="call-ico" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <span>৭২৭৮৬২৯৯৪৪</span>
+          </a>
+          <p class="contact-name">শ্রী গণেশ দেবনাথ</p>
+        </div>
         </div>
       </div>
     </section>
@@ -743,6 +786,33 @@
   });
   var dots = Array.prototype.slice.call(dotsWrap.children);
 
+  /* no page ever needs scrolling: if a page's content is taller (or a
+     one-line heading wider) than the card on a short/narrow screen,
+     scale the whole block down just enough to fit */
+  function fitSlide(slide){
+    var body = slide.querySelector('.page-body');
+    var inner = slide.querySelector('.page-inner');
+    if (!body || !inner) return;
+    inner.style.transform = '';
+    var cs = getComputedStyle(body);
+    var availH = body.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    var availW = body.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if (availH <= 0 || availW <= 0) return;
+    var needH = inner.offsetHeight, needW = 0;
+    for (var k = 0; k < inner.children.length; k++){
+      needW = Math.max(needW, inner.children[k].offsetWidth);
+    }
+    var scale = Math.min(1, availH / needH, needW > 0 ? availW / needW : 1);
+    if (scale < 0.995){
+      inner.style.transformOrigin = 'center center';
+      inner.style.transform = 'scale(' + scale.toFixed(4) + ')';
+    }
+  }
+  function fitCurrent(){ fitSlide(slides[cur]); }
+  window.addEventListener('resize', fitCurrent);
+  window.addEventListener('orientationchange', function(){ setTimeout(fitCurrent, 60); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCurrent);
+
   function go(i, instant){
     var target = Math.max(0, Math.min(slides.length - 1, i));
     var fromLeft = target < cur;
@@ -756,6 +826,7 @@
         if (body) body.scrollTop = 0;
       }
     });
+    fitSlide(slides[cur]);
     dots.forEach(function(d, j){ d.classList.toggle('on', j === cur); });
     prev.disabled = cur === 0;
     next.disabled = cur === slides.length - 1;
@@ -833,6 +904,7 @@
         var b = slides[drag.neighbour].querySelector('.page-body');
         if (b) b.scrollTop = 0;
         slides[drag.neighbour].classList.add('peek', 'dragging');
+        fitSlide(slides[drag.neighbour]);
       }
     }
     drag.dx = dx;
