@@ -9,245 +9,280 @@
 <meta name="description" content="মৌসুমী ও অভিজিৎ-এর শুভবিবাহ — ১৮ই জানুয়ারী ২০২৭, সোমবার। সাহাস রিভারসাইড ব্যাঙ্কোয়েট হল, রিষড়া, হুগলী।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Galada&family=Tiro+Bangla:ital@0;1&family=Noto+Serif+Bengali:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/couple.webp">
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=Tiro+Bangla:ital@0;1&family=Noto+Serif+Bengali:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   :root{
-    --cream:#fff9ec; --cream2:#fdf0d3;
-    --maroon:#7a1f2b; --maroon2:#5c1420;
-    --gold:#b8862b; --gold2:#d4af5a; --gold3:#f0d9a0;
-    --turmeric:#e8a317; --ink:#4a2c1a; --muted:#7c5a3a;
-    --bottom: max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
-    --paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.72 0 0 0 0 0.53 0 0 0 0 0.17 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)'/%3E%3C/svg%3E");
+    --maroon:#6d1424; --maroon2:#57101e; --maroon-deep:#380a14; --maroon-ink:#4a0d1a;
+    --gold:#b8862b; --gold2:#d9b45c; --gold3:#f3dd9f; --gold-pale:#ffefc2;
+    --cream:#fffaf0; --cream2:#fdf0d2; --ink:#4a2410; --muted:#85603c;
+    --green:#17573a; --green-deep:#0d3d28;
+    --marigold:#f5a30b; --marigold-deep:#e8760a;
+    --bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    --jaali:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'%3E%3Cg fill='none' stroke='%23d9b45c' stroke-opacity='.11'%3E%3Cpath d='M23 3 L43 23 L23 43 L3 23 Z'/%3E%3Ccircle cx='23' cy='23' r='3.2'/%3E%3Cpath d='M23 12 L34 23 L23 34 L12 23 Z' stroke-opacity='.09'/%3E%3C/g%3E%3Ccircle cx='0' cy='0' r='1.6' fill='%23d9b45c' fill-opacity='.2'/%3E%3Ccircle cx='46' cy='0' r='1.6' fill='%23d9b45c' fill-opacity='.2'/%3E%3Ccircle cx='0' cy='46' r='1.6' fill='%23d9b45c' fill-opacity='.2'/%3E%3Ccircle cx='46' cy='46' r='1.6' fill='%23d9b45c' fill-opacity='.2'/%3E%3C/svg%3E");
+    --paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cg fill='none' stroke='%23b8862b' stroke-opacity='.10'%3E%3Cpath d='M13 2 L24 13 L13 24 L2 13 Z'/%3E%3C/g%3E%3Ccircle cx='13' cy='13' r='1.1' fill='%23b8862b' fill-opacity='.13'/%3E%3C/svg%3E");
   }
   html,body{height:100%}
   body{
     font-family:"Tiro Bangla","Noto Serif Bengali",serif; color:var(--ink);
     background:
-      radial-gradient(ellipse 110% 60% at 50% -8%, rgba(247,201,72,.28) 0%, transparent 55%),
-      radial-gradient(ellipse 90% 55% at 50% 112%, rgba(232,163,23,.20) 0%, transparent 60%),
-      linear-gradient(45deg, rgba(212,175,90,.055) 25%, transparent 25%, transparent 75%, rgba(212,175,90,.055) 75%),
-      linear-gradient(-45deg, rgba(212,175,90,.055) 25%, transparent 25%, transparent 75%, rgba(212,175,90,.055) 75%),
-      linear-gradient(180deg,#5c1420 0%,#47101c 52%,#330a13 100%);
-    background-size:auto,auto,28px 28px,28px 28px,auto;
+      radial-gradient(ellipse 115% 58% at 50% -10%, rgba(245,163,11,.30) 0%, transparent 55%),
+      radial-gradient(ellipse 95% 55% at 50% 114%, rgba(23,87,58,.35) 0%, transparent 62%),
+      var(--jaali),
+      linear-gradient(180deg,#57101e 0%,#430c18 48%,#2c0710 100%);
     overflow:hidden;
   }
   .stage{
-    position:relative; max-width:540px; margin:0 auto;
+    position:relative; max-width:540px; margin:0 auto; z-index:2;
     height:calc(100dvh - var(--bottom));
     display:flex; flex-direction:column;
     padding:10px 12px 0; overflow:hidden;
   }
-  .petal{position:absolute; top:-24px; z-index:1; pointer-events:none;
-    background:radial-gradient(ellipse at 50% 30%, #ffd66e, #f0a51f 75%);
-    border-radius:80% 4px 80% 4px; opacity:.7; animation:fall linear infinite;}
-  @keyframes fall{0%{transform:translate3d(0,0,0) rotate(0deg)}100%{transform:translate3d(-24px,105dvh,0) rotate(340deg)}}
-
-  .garland{height:32px; pointer-events:none;
-    background:
-      radial-gradient(circle at 50% 40%, #ffe08a 0 4px, #ffb020 5px 9px, #f07d0a 10px 13px, transparent 14px),
-      radial-gradient(circle at 50% 62%, #ffd23e 0 4px, #f59e0b 5px 9px, #d96a06 10px 13px, transparent 14px),
-      radial-gradient(ellipse 8px 4px at 50% 90%, #3f7d2c 0 62%, transparent 72%);
-    background-size:36px 32px,36px 32px,36px 32px;
-    background-position:0 0,18px 2px,9px 0;
-    background-repeat:repeat-x;
-    filter:drop-shadow(0 3px 3px rgba(61,10,20,.35));
+  .side-orn{display:none}
+  @media (min-width:920px){
+    .side-orn{display:block; position:fixed; top:50%; width:430px; height:430px; z-index:1;
+      color:var(--gold2); opacity:.13; pointer-events:none}
+    .side-orn.left{left:-150px; transform:translateY(-50%)}
+    .side-orn.right{right:-150px; transform:translateY(-50%)}
+    .side-orn svg{width:100%;height:100%;animation:slowspin 110s linear infinite}
+    .side-orn.right svg{animation-direction:reverse}
   }
+  @keyframes slowspin{to{transform:rotate(360deg)}}
+
+  .petal{position:absolute; top:-22px; z-index:1; pointer-events:none;
+    background:radial-gradient(ellipse at 50% 28%, #ffd66e, #f59e0b 62%, #e8760a 100%);
+    border-radius:82% 3px 82% 3px; opacity:.55; animation:fall linear infinite;}
+  @keyframes fall{0%{transform:translate3d(0,0,0) rotate(0deg)}100%{transform:translate3d(-26px,106dvh,0) rotate(330deg)}}
+
+  .toran{pointer-events:none; line-height:0}
+  .toran svg{width:100%; height:auto; display:block; filter:drop-shadow(0 4px 5px rgba(20,2,6,.35))}
 
   .foil,.foil-deep{
     -webkit-background-clip:text; background-clip:text; color:transparent;
-    background-size:220% 100%; animation:foil 7s ease-in-out infinite;
+    -webkit-text-fill-color:transparent;
+    background-size:230% 100%; animation:foil 8s ease-in-out infinite;
   }
-  .foil{background-image:linear-gradient(100deg,#9a6a1c 0%,#d4af5a 22%,#fff0bc 40%,#e8c877 55%,#fff7d6 68%,#c9973f 85%,#9a6a1c 100%)}
-  .foil-deep{background-image:linear-gradient(100deg,#6d140f 0%,#93303f 26%,#c9973f 48%,#8c2737 66%,#5c1420 100%)}
+  .foil{background-image:linear-gradient(100deg,#a9761f 0%,#e3c26e 24%,#fff3c4 42%,#f0d488 56%,#fff9de 70%,#d9b45c 86%,#a9761f 100%);
+    filter:drop-shadow(0 2px 3px rgba(20,2,6,.45))}
+  .foil-deep{background-image:linear-gradient(100deg,#57101e 0%,#8c2737 26%,#c9973f 47%,#a9761f 58%,#7a1f2b 76%,#4a0d1a 100%)}
   @keyframes foil{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 
+  .medallion{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:min(118%,470px); aspect-ratio:1; color:var(--gold); opacity:.16;
+    pointer-events:none; z-index:0}
+  .medallion svg{width:100%;height:100%;animation:slowspin 130s linear infinite}
+  .medallion.on-dark{color:var(--gold3); opacity:.15}
+
+  /* ---------- gate ---------- */
   .gate{
     position:fixed; inset:0; z-index:20; display:flex; justify-content:center;
     background:
-      radial-gradient(ellipse 110% 60% at 50% -8%, rgba(247,201,72,.30) 0%, transparent 55%),
-      radial-gradient(ellipse 90% 55% at 50% 112%, rgba(232,163,23,.22) 0%, transparent 60%),
-      linear-gradient(45deg, rgba(212,175,90,.06) 25%, transparent 25%, transparent 75%, rgba(212,175,90,.06) 75%),
-      linear-gradient(-45deg, rgba(212,175,90,.06) 25%, transparent 25%, transparent 75%, rgba(212,175,90,.06) 75%),
-      linear-gradient(180deg,#5c1420 0%,#47101c 52%,#330a13 100%);
-    background-size:auto,auto,28px 28px,28px 28px,auto;
-    transition:opacity .65s ease, transform .65s ease;
+      radial-gradient(ellipse 115% 58% at 50% -10%, rgba(245,163,11,.32) 0%, transparent 55%),
+      radial-gradient(ellipse 95% 55% at 50% 114%, rgba(23,87,58,.38) 0%, transparent 62%),
+      var(--jaali),
+      linear-gradient(180deg,#57101e 0%,#430c18 48%,#2c0710 100%);
+    transition:opacity .6s ease, transform .6s ease;
   }
-  .gate.gone{opacity:0; transform:scale(1.04); pointer-events:none}
+  .gate.gone{opacity:0; transform:scale(1.035); pointer-events:none}
   .gate-inner{
     width:min(540px,100%); height:calc(100dvh - var(--bottom));
     display:flex; flex-direction:column; align-items:center; text-align:center;
-    padding:14px 22px calc(18px + var(--bottom)); overflow-y:auto; scrollbar-width:none;
+    padding:8px 14px calc(14px + var(--bottom)); overflow-y:auto; scrollbar-width:none;
   }
   .gate-inner::-webkit-scrollbar{display:none}
   .gate-inner > *{flex-shrink:0}
-  .gate .garland{align-self:stretch}
+  .gate .toran{align-self:stretch; margin:0 -2px}
   .gate-frame{
-    margin-top:12px; width:100%; flex:1; min-height:0;
+    position:relative; margin-top:2px; width:100%; flex:1; min-height:0;
     display:flex; flex-direction:column; align-items:center; justify-content:center;
-    border:1.5px solid rgba(212,175,90,.75); border-radius:18px;
-    outline:1px solid rgba(212,175,90,.4); outline-offset:-9px;
-    padding:clamp(16px,4vw,28px) clamp(16px,5vw,32px);
-    background:radial-gradient(ellipse 90% 70% at 50% 30%, rgba(255,233,176,.10), transparent 65%);
+    border:1.5px solid rgba(217,180,92,.8); border-radius:20px;
+    outline:1px solid rgba(217,180,92,.42); outline-offset:-9px;
+    padding:clamp(18px,4.5vw,30px) clamp(16px,5vw,34px);
+    background:radial-gradient(ellipse 92% 68% at 50% 26%, rgba(255,233,176,.12), transparent 66%);
+    overflow:hidden;
   }
-  .gate-mantra{color:var(--gold3); font-size:.95rem; letter-spacing:.06em}
-  .gate-top{font-family:"Galada",cursive; font-size:clamp(1.7rem,7vw,2.3rem); color:#ffeec4; line-height:1.4; margin-top:4px}
-  .gate-names{font-family:"Galada",cursive; font-size:clamp(2.5rem,11.5vw,3.8rem); line-height:1.35}
-  .gate-names .o{font-size:.5em; vertical-align:.34em; padding:0 .08em;
-    background:none; -webkit-text-fill-color:var(--turmeric); color:var(--turmeric)}
-  .gate-img{width:min(72%,270px); max-height:25dvh; object-fit:cover; object-position:50% 16%;
-    border-radius:130px 130px 14px 14px; border:2px solid var(--gold2);
-    box-shadow:0 14px 34px rgba(0,0,0,.45), 0 0 0 5px rgba(212,175,90,.16); margin:10px 0 12px}
-  .gate-date{color:#ffeec4; font-family:"Noto Serif Bengali",serif; font-weight:700;
-    font-size:clamp(1.05rem,4.8vw,1.3rem)}
-  .gate-venue{color:rgba(255,238,196,.82); font-size:.95rem; margin-top:3px; line-height:1.6}
+  .gate-frame > *:not(.medallion){position:relative; z-index:1}
+  .gate-mantra{color:var(--gold3); font-size:.98rem}
+  .gate-top{font-family:"Galada",cursive; font-size:clamp(1.75rem,7.2vw,2.4rem); color:var(--gold-pale); line-height:1.45; margin-top:2px}
+  .gate-names{font-family:"Galada",cursive; font-size:clamp(2.6rem,12vw,4rem); line-height:1.38; padding:0 .1em}
+  .gate-names .o,.cover-names .o{font-size:.5em; vertical-align:.36em; padding:0 .1em;
+    background:none; -webkit-text-fill-color:var(--marigold); color:var(--marigold)}
+  .arch-wrap{position:relative; margin:12px 0 14px; line-height:0}
+  .arch-wrap::before{content:""; position:absolute; inset:-9px; border-radius:999px 999px 18px 18px;
+    border:1px solid rgba(217,180,92,.65); pointer-events:none}
+  .gate-img{width:min(74vw,288px); max-height:27dvh; aspect-ratio:4/5; object-fit:cover; object-position:50% 14%;
+    border-radius:999px 999px 14px 14px; border:2px solid var(--gold2);
+    box-shadow:0 18px 38px rgba(0,0,0,.5), 0 0 0 5px rgba(217,180,92,.15)}
+  .gate-date{color:var(--gold-pale); font-family:"Noto Serif Bengali",serif; font-weight:700;
+    font-size:clamp(1.08rem,5vw,1.35rem)}
+  .gate-venue{color:rgba(255,239,194,.85); font-size:.97rem; margin-top:3px; line-height:1.65}
   .open-btn{
-    position:relative; margin-top:18px; min-height:56px; padding:12px 42px; cursor:pointer; line-height:1.6;
-    border-radius:999px; border:1.5px solid #ffe9a8;
-    font-family:"Noto Serif Bengali",serif; font-size:1.12rem; font-weight:700; color:#4a1408;
-    background:linear-gradient(180deg,#ffe9a8 0%,#f0c95e 45%,#d4a437 100%);
-    box-shadow:0 12px 28px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.8);
+    position:relative; overflow:hidden; margin-top:20px; min-height:58px; padding:13px 46px; cursor:pointer; line-height:1.6;
+    border-radius:999px; border:1.5px solid #ffeec0;
+    font-family:"Noto Serif Bengali",serif; font-size:1.15rem; font-weight:800; color:#4a1408;
+    background:linear-gradient(180deg,#fff0bc 0%,#f3d27a 42%,#d9a83e 78%,#c08f27 100%);
+    box-shadow:0 14px 30px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -2px 5px rgba(122,74,10,.45);
   }
-  .open-btn::after{content:""; position:absolute; inset:-7px; border-radius:999px;
-    border:1.5px solid rgba(240,217,160,.75); animation:pulse 1.9s ease-out infinite}
-  @keyframes pulse{0%{transform:scale(.97); opacity:.9}100%{transform:scale(1.09); opacity:0}}
+  .open-btn::before{content:""; position:absolute; top:0; bottom:0; width:46%; left:-60%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);
+    transform:skewX(-18deg); animation:sheen 3.4s ease-in-out infinite}
+  @keyframes sheen{0%,55%{left:-60%}90%,100%{left:125%}}
   .open-btn:active{transform:scale(.98)}
-  .gate-note{color:rgba(255,238,196,.75); font-size:.85rem; margin-top:14px}
+  .gate-note{color:rgba(255,239,194,.78); font-size:.87rem; margin-top:15px}
 
+  /* ---------- slides ---------- */
   .slides{position:relative; flex:1; min-height:0; z-index:2}
   .slide{
     position:absolute; inset:0; display:none; flex-direction:column; align-items:center; text-align:center;
     background:
-      radial-gradient(ellipse 95% 60% at 50% -6%, rgba(247,201,72,.30), transparent 58%),
-      linear-gradient(180deg,var(--cream) 0%,#fffdf6 60%,var(--cream2) 100%);
-    border:2px solid var(--gold2); border-radius:18px;
-    outline:1px solid rgba(184,134,43,.55); outline-offset:-9px;
-    box-shadow:0 20px 46px rgba(0,0,0,.45), inset 0 0 60px rgba(247,201,72,.16);
-    padding:clamp(18px,4.5vw,30px) clamp(18px,5.5vw,34px);
-    overflow-y:auto; scrollbar-width:none;
+      radial-gradient(ellipse 98% 58% at 50% -8%, rgba(245,163,11,.30), transparent 58%),
+      radial-gradient(ellipse 90% 46% at 50% 112%, rgba(23,87,58,.13), transparent 62%),
+      var(--paper),
+      linear-gradient(180deg,var(--cream) 0%,#fffdf6 58%,var(--cream2) 100%);
+    border:2px solid var(--gold2); border-radius:20px;
+    outline:1px solid rgba(184,134,43,.55); outline-offset:-10px;
+    box-shadow:0 22px 48px rgba(0,0,0,.48), inset 0 0 64px rgba(245,163,11,.15);
+    padding:max(clamp(20px,4.8vw,32px),54px) clamp(18px,5.5vw,36px) clamp(20px,4.8vw,32px);
+    overflow-y:auto; scrollbar-width:none; overflow-x:hidden;
   }
-  .slide::before{content:""; position:absolute; inset:0; border-radius:inherit;
-    background-image:var(--paper); pointer-events:none}
   .slide::-webkit-scrollbar{display:none}
-  .slide.active{display:flex; animation:slideIn .45s ease}
+  .slide.active{display:flex; animation:slideIn .55s cubic-bezier(.22,.8,.24,1)}
   .slide.active.from-left{animation-name:slideInLeft}
-  @keyframes slideIn{from{opacity:0; transform:translateX(26px) scale(.992)} to{opacity:1; transform:none}}
-  @keyframes slideInLeft{from{opacity:0; transform:translateX(-26px) scale(.992)} to{opacity:1; transform:none}}
+  @keyframes slideIn{from{opacity:0; transform:translateX(36px) scale(.99)} to{opacity:1; transform:none}}
+  @keyframes slideInLeft{from{opacity:0; transform:translateX(-36px) scale(.99)} to{opacity:1; transform:none}}
   .slide > *{flex-shrink:0; position:relative; z-index:1}
+  .slide > .medallion{position:absolute; z-index:0}
+  .slide.active > *:not(.spacer):not(.medallion):not(.corner):not(.toran){animation:rise .65s cubic-bezier(.22,.8,.24,1) both}
+  .slide.active > *:nth-child(3){animation-delay:.05s}
+  .slide.active > *:nth-child(4){animation-delay:.1s}
+  .slide.active > *:nth-child(5){animation-delay:.15s}
+  .slide.active > *:nth-child(6){animation-delay:.2s}
+  .slide.active > *:nth-child(7){animation-delay:.25s}
+  .slide.active > *:nth-child(8){animation-delay:.3s}
+  .slide.active > *:nth-child(9){animation-delay:.35s}
+  .slide.active > *:nth-child(10){animation-delay:.4s}
+  @keyframes rise{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
   .spacer{flex:1 1 auto; min-height:4px}
-  .slide .garland{position:absolute; top:8px; left:16px; right:132px; z-index:1}
+  .slide .toran{position:absolute; top:4px; left:10px; right:118px; z-index:1}
 
-  .corner{position:absolute; width:44px; height:44px; color:var(--gold); opacity:.85; pointer-events:none; z-index:1}
-  .corner.tl{top:12px;left:12px}.corner.tr{top:12px;right:12px;transform:scaleX(-1)}
-  .corner.bl{bottom:12px;left:12px;transform:scaleY(-1)}.corner.br{bottom:12px;right:12px;transform:scale(-1)}
+  .corner{position:absolute; width:46px; height:46px; color:var(--gold); opacity:.9; pointer-events:none; z-index:1}
+  .corner.tl{top:13px;left:13px}.corner.tr{top:13px;right:13px;transform:scaleX(-1)}
+  .corner.bl{bottom:13px;left:13px;transform:scaleY(-1)}.corner.br{bottom:13px;right:13px;transform:scale(-1)}
 
-  h1,h2{font-family:"Galada",cursive; font-weight:400; color:var(--maroon); line-height:1.35}
-  .kicker{font-family:"Noto Serif Bengali",serif; font-size:.82rem; letter-spacing:.14em; color:var(--gold); font-weight:700}
-  .divider{display:flex; align-items:center; gap:10px; width:min(78%,300px); margin:10px auto}
+  h1,h2{font-family:"Galada",cursive; font-weight:400; color:var(--maroon); line-height:1.38}
+  .kicker{font-family:"Noto Serif Bengali",serif; font-size:.86rem; color:var(--green); font-weight:700}
+  .divider{display:flex; align-items:center; gap:11px; width:min(80%,310px); margin:11px auto}
   .divider::before,.divider::after{content:""; flex:1; height:1px;
     background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
-  .divider span{color:var(--turmeric); font-size:.95rem; line-height:1}
+  .divider span{color:var(--marigold-deep); font-size:1rem; line-height:1}
   .divider.on-dark::before,.divider.on-dark::after{
-    background:linear-gradient(90deg,transparent,rgba(212,175,90,.85),transparent)}
+    background:linear-gradient(90deg,transparent,rgba(217,180,92,.9),transparent)}
 
-  .cover-top{font-family:"Galada",cursive; font-size:clamp(1.55rem,6.4vw,2.15rem); color:var(--maroon); margin-top:26px}
-  .cover-names{font-family:"Galada",cursive; font-size:clamp(2.35rem,10.5vw,3.5rem); line-height:1.3}
-  .cover-names .o{font-size:.52em; vertical-align:.32em; padding:0 .08em;
-    background:none; -webkit-text-fill-color:var(--turmeric); color:var(--turmeric)}
-  .cover-img{width:min(88%,360px); max-height:36dvh; object-fit:cover; object-position:50% 18%;
-    border-radius:120px 120px 14px 14px; border:2px solid var(--gold2);
-    box-shadow:0 12px 28px rgba(122,31,43,.28), 0 0 0 5px rgba(212,175,90,.18); margin:6px 0 4px}
-  .cover-date{font-family:"Noto Serif Bengali",serif; font-size:clamp(1.08rem,4.8vw,1.35rem); font-weight:700; color:var(--maroon)}
-  .cover-bangla{color:var(--muted); font-size:.98rem; margin-top:2px}
-  .cover-venue{font-size:.95rem; color:var(--ink); margin-top:8px; line-height:1.6}
-  .hint{font-size:.8rem; color:var(--muted); margin-top:10px; letter-spacing:.04em}
+  .cover-top{font-family:"Galada",cursive; font-size:clamp(1.6rem,6.6vw,2.25rem); color:var(--maroon); margin-top:16px}
+  .cover-names{font-family:"Galada",cursive; font-size:clamp(2.45rem,11vw,3.7rem); line-height:1.34; padding:0 .08em}
+  .cover-img{width:min(90%,368px); max-height:37dvh; aspect-ratio:4/5; object-fit:cover; object-position:50% 15%;
+    border-radius:999px 999px 14px 14px; border:2px solid var(--gold2);
+    box-shadow:0 14px 30px rgba(87,16,30,.30), 0 0 0 5px rgba(217,180,92,.20)}
+  .cover .arch-wrap{margin:8px 0 10px}
+  .cover .arch-wrap::before{border-color:rgba(184,134,43,.55)}
+  .cover-date{font-family:"Noto Serif Bengali",serif; font-size:clamp(1.1rem,5vw,1.4rem); font-weight:800; color:var(--maroon)}
+  .cover-bangla{color:var(--muted); font-size:1rem; margin-top:2px}
+  .cover-venue{font-size:.98rem; color:var(--ink); margin-top:9px; line-height:1.65}
+  .hint{font-size:.82rem; color:var(--muted); margin-top:11px}
 
-  .letter-title{font-size:clamp(1.3rem,5.6vw,1.7rem)}
-  .letter{font-size:clamp(.95rem,4.15vw,1.06rem); line-height:1.95; text-align:center; max-width:44ch}
-  .letter p{margin-bottom:.85em}
+  .letter-title{font-size:clamp(1.35rem,5.8vw,1.8rem)}
+  .letter{font-size:clamp(.97rem,4.25vw,1.09rem); line-height:2; text-align:center; max-width:45ch}
+  .letter p{margin-bottom:.9em}
   .letter .salut{font-family:"Noto Serif Bengali",serif; font-weight:600; color:var(--maroon)}
   .letter b{font-family:"Noto Serif Bengali",serif; color:var(--maroon); font-weight:700}
-  .sign{margin-top:2px; line-height:1.75}
-  .sign .name{font-family:"Galada",cursive; font-size:1.45rem; color:var(--maroon)}
+  .sign{margin-top:2px; line-height:1.8}
+  .sign .name{font-family:"Galada",cursive; font-size:1.55rem; color:var(--maroon)}
 
-  .sec-title{font-size:clamp(1.45rem,6vw,1.9rem)}
-  .pair{display:grid; grid-template-columns:1fr 1fr; gap:12px; width:100%; margin-top:6px}
-  .person{background:rgba(255,255,255,.55); border:1px solid rgba(212,175,90,.7); border-radius:14px; padding:14px 10px 12px}
-  .person .role{font-family:"Noto Serif Bengali",serif; font-size:.8rem; letter-spacing:.12em; color:var(--gold); font-weight:700}
-  .person .pname{font-family:"Galada",cursive; font-size:clamp(1.25rem,5.4vw,1.6rem); color:var(--maroon); line-height:1.45; margin:2px 0 6px}
-  .person p{font-size:.88rem; line-height:1.78}
+  .sec-title{font-size:clamp(1.5rem,6.2vw,2rem)}
+  .pair{display:grid; grid-template-columns:1fr 1fr; gap:13px; width:100%; margin-top:8px}
+  .person{position:relative; background:rgba(255,255,255,.58); border:1px solid rgba(217,180,92,.8);
+    border-radius:16px; padding:17px 8px 14px; box-shadow:0 8px 20px rgba(87,16,30,.10)}
+  .person::before{content:"❀"; position:absolute; top:-11px; left:50%; transform:translateX(-50%);
+    background:var(--cream); color:var(--marigold-deep); font-size:.95rem; line-height:1; padding:2px 7px; border-radius:99px}
+  .person .role{font-family:"Noto Serif Bengali",serif; font-size:.83rem; color:var(--green); font-weight:800}
+  .person .pname{font-family:"Galada",cursive; font-size:clamp(1.2rem,5.2vw,1.58rem); color:var(--maroon); line-height:1.5; margin:2px 0 7px}
+  .person p{font-size:.87rem; line-height:1.85}
   .person .lbl{color:var(--muted)}
-  .memo{width:100%; margin-top:16px; text-align:center}
-  .memo-rows{margin-top:8px; display:grid; gap:9px}
-  .memo-row{display:grid; grid-template-columns:104px 1fr; gap:10px; align-items:baseline; text-align:left;
-    background:rgba(255,255,255,.5); border:1px solid rgba(212,175,90,.55); border-radius:10px; padding:9px 13px}
-  .memo-row .k{font-family:"Noto Serif Bengali",serif; font-weight:700; color:var(--maroon); font-size:.92rem}
-  .memo-row .v{font-size:.96rem; line-height:1.65}
+  .memo{width:100%; margin-top:19px; text-align:center}
+  .memo-rows{margin-top:9px; display:grid; gap:9px}
+  .memo-row{display:grid; grid-template-columns:106px 1fr; gap:11px; align-items:baseline; text-align:left;
+    background:rgba(255,255,255,.52); border:1px solid rgba(217,180,92,.6); border-radius:12px; padding:10px 14px}
+  .memo-row .k{font-family:"Noto Serif Bengali",serif; font-weight:800; color:var(--green-deep); font-size:.94rem}
+  .memo-row .v{font-size:.98rem; line-height:1.7}
   .memo-row .v b{font-family:"Noto Serif Bengali",serif; color:var(--maroon2)}
 
-  .count{display:flex; gap:9px; justify-content:center; margin:8px 0 4px}
-  .count .box{min-width:66px; padding:10px 6px 8px; border-radius:13px;
+  .count{display:flex; gap:10px; justify-content:center; margin:10px 0 6px}
+  .count .box{min-width:68px; padding:12px 6px 10px; border-radius:14px;
     background:
-      linear-gradient(45deg, rgba(212,175,90,.14) 25%, transparent 25%, transparent 75%, rgba(212,175,90,.14) 75%),
+      radial-gradient(ellipse 120% 90% at 50% -20%, rgba(245,163,11,.38), transparent 60%),
+      var(--jaali),
       linear-gradient(180deg,#8c2737,var(--maroon2));
-    background-size:14px 14px,auto;
-    color:#ffeec4; box-shadow:0 8px 18px rgba(92,20,32,.32); border:1px solid var(--gold2)}
-  .count .num{font-family:"Cormorant Garamond",serif; font-size:1.85rem; font-weight:700; line-height:1; font-variant-numeric:tabular-nums}
-  .count .unit{font-family:"Noto Serif Bengali",serif; font-size:.74rem; letter-spacing:.06em; margin-top:4px; color:#f7d98a}
-  .venue-en{font-family:"Cormorant Garamond",serif; margin-top:14px}
-  .venue-en .vname{font-size:clamp(1.5rem,6.6vw,2rem); font-weight:700; letter-spacing:.05em; color:var(--maroon); line-height:1.25}
-  .venue-en .vaddr{font-size:1.12rem; font-style:italic; color:var(--muted); line-height:1.6; margin-top:4px}
-  .btn{display:inline-flex; align-items:center; gap:9px; min-height:48px; padding:12px 26px; margin-top:16px;
-    border-radius:999px; text-decoration:none; font-family:"Noto Serif Bengali",serif; font-size:1.02rem; font-weight:700;
-    color:#fff8e6; background:linear-gradient(180deg,#93303f,var(--maroon2));
-    border:1px solid var(--gold2); box-shadow:0 10px 22px rgba(92,20,32,.35)}
+    color:var(--gold-pale); box-shadow:0 10px 20px rgba(87,16,30,.34), inset 0 1px 0 rgba(255,239,194,.35);
+    border:1px solid var(--gold2)}
+  .count .num{font-family:"Cormorant Garamond",serif; font-size:1.95rem; font-weight:700; line-height:1; font-variant-numeric:tabular-nums}
+  .count .unit{font-family:"Noto Serif Bengali",serif; font-size:.76rem; margin-top:5px; color:#f7c95e}
+  .venue-en{font-family:"Cormorant Garamond",serif; margin-top:15px}
+  .venue-en .vname{font-size:clamp(1.55rem,6.8vw,2.1rem); font-weight:700; letter-spacing:.045em; color:var(--maroon); line-height:1.28}
+  .venue-en .vaddr{font-size:1.16rem; font-style:italic; font-weight:600; color:var(--muted); line-height:1.65; margin-top:4px}
+  .btn{display:inline-flex; align-items:center; gap:9px; min-height:50px; padding:13px 29px; margin-top:17px;
+    border-radius:999px; text-decoration:none; font-family:"Noto Serif Bengali",serif; font-size:1.04rem; font-weight:700;
+    color:#fff8e6; background:linear-gradient(180deg,#1e6b47,var(--green-deep));
+    border:1px solid var(--gold2); box-shadow:0 11px 24px rgba(13,61,40,.38), inset 0 1px 0 rgba(255,255,255,.28)}
   .btn:active{transform:scale(.98)}
-  .contact{margin-top:14px; font-size:.95rem; color:var(--muted)}
-  .contact a{color:var(--maroon); font-family:"Noto Serif Bengali",serif; font-weight:700; text-decoration:none}
-  .verse{margin-top:16px; font-size:1rem; line-height:1.9; color:var(--ink)}
-  .verse .who{font-family:"Galada",cursive; color:var(--maroon); font-size:1.3rem}
-  .final-names{font-family:"Galada",cursive; font-size:clamp(1.7rem,7.4vw,2.3rem); line-height:1.4; margin-top:6px}
+  .contact{margin-top:15px; font-size:.97rem; color:var(--muted)}
+  .contact a{color:var(--maroon); font-family:"Noto Serif Bengali",serif; font-weight:800; text-decoration:none}
+  .verse{margin-top:17px; font-size:1.02rem; line-height:1.95; color:var(--ink)}
+  .verse .who{font-family:"Galada",cursive; color:var(--green-deep); font-size:1.38rem}
+  .final-names{font-family:"Galada",cursive; font-size:clamp(1.8rem,7.8vw,2.45rem); line-height:1.45; margin-top:7px; padding:0 .08em}
 
   .nav{position:relative; z-index:3; display:flex; align-items:center; justify-content:space-between;
-    padding:10px 2px calc(10px + var(--bottom));}
-  .arrow{width:46px; height:46px; border-radius:50%; border:1px solid var(--gold2); cursor:pointer;
-    background:rgba(255,249,236,.94); color:var(--maroon); font-size:1.25rem; line-height:1;
-    display:flex; align-items:center; justify-content:center; box-shadow:0 6px 16px rgba(0,0,0,.35)}
-  .arrow:disabled{opacity:.35; box-shadow:none}
+    padding:11px 2px calc(11px + var(--bottom));}
+  .arrow{width:47px; height:47px; border-radius:50%; border:1px solid var(--gold2); cursor:pointer;
+    background:linear-gradient(180deg,#fffdf4,#fdf0d2); color:var(--maroon); font-size:1.3rem; line-height:1;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 7px 17px rgba(0,0,0,.38)}
+  .arrow:active{transform:scale(.95)}
+  .arrow:disabled{opacity:.32; box-shadow:none}
   .dots{display:flex; gap:2px}
   .dot{width:36px; height:36px; border:0; background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center}
-  .dot i{display:block; width:9px; height:9px; border-radius:50%; background:rgba(240,217,160,.55); transition:all .3s}
-  .dot.on i{width:26px; border-radius:99px; background:var(--gold3)}
-  .pageno{font-family:"Noto Serif Bengali",serif; font-size:.8rem; color:var(--gold3); min-width:34px; text-align:center}
+  .dot i{display:block; width:9px; height:9px; border-radius:50%; background:rgba(243,221,159,.5); transition:all .32s ease}
+  .dot.on i{width:27px; border-radius:99px; background:linear-gradient(90deg,var(--marigold),var(--gold3))}
+  .pageno{font-family:"Noto Serif Bengali",serif; font-size:.82rem; color:var(--gold3); min-width:36px; text-align:center}
 
-  .music{position:absolute; top:20px; right:20px; z-index:6; min-height:40px; padding:8px 14px 8px 12px;
+  .music{position:absolute; top:21px; right:21px; z-index:6; min-height:41px; padding:8px 15px 8px 13px;
     border-radius:999px; border:1px solid var(--gold2); cursor:pointer;
-    background:linear-gradient(180deg,#8c2737,var(--maroon2)); color:#ffeec4;
-    display:flex; align-items:center; gap:8px; box-shadow:0 8px 20px rgba(0,0,0,.4);
-    font-family:"Noto Serif Bengali",serif; font-size:.85rem; font-weight:700}
+    background:linear-gradient(180deg,#8c2737,var(--maroon2)); color:var(--gold-pale);
+    display:flex; align-items:center; gap:8px; box-shadow:0 9px 21px rgba(0,0,0,.42);
+    font-family:"Noto Serif Bengali",serif; font-size:.87rem; font-weight:700}
   .music .eq{display:flex; align-items:flex-end; gap:2.5px; height:15px}
-  .music .eq i{display:block; width:3.5px; height:5px; border-radius:2px; background:#f7d98a}
+  .music .eq i{display:block; width:3.5px; height:5px; border-radius:2px; background:#f7c95e}
   .music.playing .eq i{animation:eq .7s ease-in-out infinite alternate}
   .music.playing .eq i:nth-child(2){animation-duration:.5s; animation-delay:.12s}
   .music.playing .eq i:nth-child(3){animation-duration:.62s; animation-delay:.24s}
   .music.playing .eq i:nth-child(4){animation-duration:.45s; animation-delay:.06s}
   @keyframes eq{from{height:4px}to{height:15px}}
-  .music .note{font-size:1rem; line-height:1}
+  .music .note{font-size:1rem; line-height:1; color:#f7c95e}
   .music.playing .note{animation:spinNote 3.2s ease-in-out infinite}
   @keyframes spinNote{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
 
   @media (min-width:760px){
-    .stage{max-width:580px; padding-top:22px}
+    .stage{max-width:580px; padding-top:20px}
     .cover-img{max-height:42dvh}
-    .gate-img{max-height:30dvh}
+    .gate-img{max-height:31dvh}
   }
   @media (max-height:680px){
     .cover-img{max-height:29dvh}
-    .gate-img{max-height:19dvh}
-    .letter{line-height:1.8}
-    .person p{font-size:.82rem}
-    .memo-row{padding:7px 11px}
-    .cover-top{margin-top:22px}
+    .gate-img{max-height:20dvh}
+    .letter{line-height:1.82}
+    .person p{font-size:.84rem}
+    .memo-row{padding:8px 12px}
+    .cover-top{margin-top:10px}
+    .gate-names{font-size:clamp(2.3rem,11vw,3.2rem)}
   }
   @media (prefers-reduced-motion:reduce){
     .petal{display:none}
@@ -256,17 +291,23 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="gLeaf" cx="50%" cy="30%" r="80%"><stop offset="0%" stop-color="#2e7d4f"/><stop offset="100%" stop-color="#0d3d28"/></radialGradient><g id="mgO"><ellipse cx="0" cy="-8.4" rx="4.7" ry="6.6" fill="#e8760a" transform="rotate(0)"/><ellipse cx="0" cy="-8.4" rx="4.7" ry="6.6" fill="#e8760a" transform="rotate(36)"/><ellipse cx="0" cy="-8.4" rx="4.7" ry="6.6" fill="#e8760a" transform="rotate(72)"/><ellipse cx="0" cy="-8.4" rx="4.7" ry="6.6" fill="#e8760a" transform="rotate(108)"/><ellipse cx="0" cy="-8.4" rx="4.7" ry="6.6" fill="#e8760a" transform="rotate(144)"/><ellipse cx="0" cy="-8.4" rx="4.7" ry="6.6" fill="#e8760a" transform="rotate(180)"/><ellipse cx="0" cy="-8.4" rx="4.7" ry="6.6" fill="#e8760a" transform="rotate(216)"/><ellipse cx="0" cy="-8.4" rx="4.7" ry="6.6" fill="#e8760a" transform="rotate(252)"/><ellipse cx="0" cy="-8.4" rx="4.7" ry="6.6" fill="#e8760a" transform="rotate(288)"/><ellipse cx="0" cy="-8.4" rx="4.7" ry="6.6" fill="#e8760a" transform="rotate(324)"/><ellipse cx="0" cy="-5.2" rx="3.6" ry="5" fill="#f5a30b" transform="rotate(18)"/><ellipse cx="0" cy="-5.2" rx="3.6" ry="5" fill="#f5a30b" transform="rotate(54)"/><ellipse cx="0" cy="-5.2" rx="3.6" ry="5" fill="#f5a30b" transform="rotate(90)"/><ellipse cx="0" cy="-5.2" rx="3.6" ry="5" fill="#f5a30b" transform="rotate(126)"/><ellipse cx="0" cy="-5.2" rx="3.6" ry="5" fill="#f5a30b" transform="rotate(162)"/><ellipse cx="0" cy="-5.2" rx="3.6" ry="5" fill="#f5a30b" transform="rotate(198)"/><ellipse cx="0" cy="-5.2" rx="3.6" ry="5" fill="#f5a30b" transform="rotate(234)"/><ellipse cx="0" cy="-5.2" rx="3.6" ry="5" fill="#f5a30b" transform="rotate(270)"/><ellipse cx="0" cy="-5.2" rx="3.6" ry="5" fill="#f5a30b" transform="rotate(306)"/><ellipse cx="0" cy="-5.2" rx="3.6" ry="5" fill="#f5a30b" transform="rotate(342)"/><circle r="3.6" fill="#c2510a"/><circle cx="2.0" cy="0.0" r="1" fill="#f5a30b"/><circle cx="1.0" cy="1.7" r="1" fill="#f5a30b"/><circle cx="-1.0" cy="1.7" r="1" fill="#f5a30b"/><circle cx="-2.0" cy="0.0" r="1" fill="#f5a30b"/><circle cx="-1.0" cy="-1.7" r="1" fill="#f5a30b"/><circle cx="1.0" cy="-1.7" r="1" fill="#f5a30b"/></g><g id="mgY"><ellipse cx="0" cy="-8.4" rx="4.7" ry="6.6" fill="#f5a30b" transform="rotate(0)"/><ellipse cx="0" cy="-8.4" rx="4.7" ry="6.6" fill="#f5a30b" transform="rotate(36)"/><ellipse cx="0" cy="-8.4" rx="4.7" ry="6.6" fill="#f5a30b" transform="rotate(72)"/><ellipse cx="0" cy="-8.4" rx="4.7" ry="6.6" fill="#f5a30b" transform="rotate(108)"/><ellipse cx="0" cy="-8.4" rx="4.7" ry="6.6" fill="#f5a30b" transform="rotate(144)"/><ellipse cx="0" cy="-8.4" rx="4.7" ry="6.6" fill="#f5a30b" transform="rotate(180)"/><ellipse cx="0" cy="-8.4" rx="4.7" ry="6.6" fill="#f5a30b" transform="rotate(216)"/><ellipse cx="0" cy="-8.4" rx="4.7" ry="6.6" fill="#f5a30b" transform="rotate(252)"/><ellipse cx="0" cy="-8.4" rx="4.7" ry="6.6" fill="#f5a30b" transform="rotate(288)"/><ellipse cx="0" cy="-8.4" rx="4.7" ry="6.6" fill="#f5a30b" transform="rotate(324)"/><ellipse cx="0" cy="-5.2" rx="3.6" ry="5" fill="#ffc93e" transform="rotate(18)"/><ellipse cx="0" cy="-5.2" rx="3.6" ry="5" fill="#ffc93e" transform="rotate(54)"/><ellipse cx="0" cy="-5.2" rx="3.6" ry="5" fill="#ffc93e" transform="rotate(90)"/><ellipse cx="0" cy="-5.2" rx="3.6" ry="5" fill="#ffc93e" transform="rotate(126)"/><ellipse cx="0" cy="-5.2" rx="3.6" ry="5" fill="#ffc93e" transform="rotate(162)"/><ellipse cx="0" cy="-5.2" rx="3.6" ry="5" fill="#ffc93e" transform="rotate(198)"/><ellipse cx="0" cy="-5.2" rx="3.6" ry="5" fill="#ffc93e" transform="rotate(234)"/><ellipse cx="0" cy="-5.2" rx="3.6" ry="5" fill="#ffc93e" transform="rotate(270)"/><ellipse cx="0" cy="-5.2" rx="3.6" ry="5" fill="#ffc93e" transform="rotate(306)"/><ellipse cx="0" cy="-5.2" rx="3.6" ry="5" fill="#ffc93e" transform="rotate(342)"/><circle r="3.6" fill="#e8760a"/><circle cx="2.0" cy="0.0" r="1" fill="#ffc93e"/><circle cx="1.0" cy="1.7" r="1" fill="#ffc93e"/><circle cx="-1.0" cy="1.7" r="1" fill="#ffc93e"/><circle cx="-2.0" cy="0.0" r="1" fill="#ffc93e"/><circle cx="-1.0" cy="-1.7" r="1" fill="#ffc93e"/><circle cx="1.0" cy="-1.7" r="1" fill="#ffc93e"/></g><g id="leaf"><path d="M0 0 C7 6 8 16 0 27 C-8 16 -7 6 0 0 Z" fill="url(#gLeaf)"/><path d="M0 2 V24" stroke="#0d3d28" stroke-width="1" fill="none" opacity=".6"/></g><g id="alpona" fill="none" stroke="currentColor" stroke-width="1.1"><circle r="97"/><circle r="90" stroke-dasharray="2.5 4"/><path d="M0 -88 C7 -76 7 -64 0 -56 C-7 -64 -7 -76 0 -88 Z" transform="rotate(0.0)"/><path d="M0 -88 C7 -76 7 -64 0 -56 C-7 -64 -7 -76 0 -88 Z" transform="rotate(22.5)"/><path d="M0 -88 C7 -76 7 -64 0 -56 C-7 -64 -7 -76 0 -88 Z" transform="rotate(45.0)"/><path d="M0 -88 C7 -76 7 -64 0 -56 C-7 -64 -7 -76 0 -88 Z" transform="rotate(67.5)"/><path d="M0 -88 C7 -76 7 -64 0 -56 C-7 -64 -7 -76 0 -88 Z" transform="rotate(90.0)"/><path d="M0 -88 C7 -76 7 -64 0 -56 C-7 -64 -7 -76 0 -88 Z" transform="rotate(112.5)"/><path d="M0 -88 C7 -76 7 -64 0 -56 C-7 -64 -7 -76 0 -88 Z" transform="rotate(135.0)"/><path d="M0 -88 C7 -76 7 -64 0 -56 C-7 -64 -7 -76 0 -88 Z" transform="rotate(157.5)"/><path d="M0 -88 C7 -76 7 -64 0 -56 C-7 -64 -7 -76 0 -88 Z" transform="rotate(180.0)"/><path d="M0 -88 C7 -76 7 -64 0 -56 C-7 -64 -7 -76 0 -88 Z" transform="rotate(202.5)"/><path d="M0 -88 C7 -76 7 -64 0 -56 C-7 -64 -7 -76 0 -88 Z" transform="rotate(225.0)"/><path d="M0 -88 C7 -76 7 -64 0 -56 C-7 -64 -7 -76 0 -88 Z" transform="rotate(247.5)"/><path d="M0 -88 C7 -76 7 -64 0 -56 C-7 -64 -7 -76 0 -88 Z" transform="rotate(270.0)"/><path d="M0 -88 C7 -76 7 -64 0 -56 C-7 -64 -7 -76 0 -88 Z" transform="rotate(292.5)"/><path d="M0 -88 C7 -76 7 -64 0 -56 C-7 -64 -7 -76 0 -88 Z" transform="rotate(315.0)"/><path d="M0 -88 C7 -76 7 -64 0 -56 C-7 -64 -7 -76 0 -88 Z" transform="rotate(337.5)"/><circle r="52"/><circle r="47" stroke-dasharray="2 3.5"/><path d="M0 -45 C5.5 -37 5.5 -29 0 -23 C-5.5 -29 -5.5 -37 0 -45 Z" transform="rotate(22.5)"/><circle cx="0.0" cy="-34.0" r="2.2"/><path d="M0 -45 C5.5 -37 5.5 -29 0 -23 C-5.5 -29 -5.5 -37 0 -45 Z" transform="rotate(67.5)"/><circle cx="24.0" cy="-24.0" r="2.2"/><path d="M0 -45 C5.5 -37 5.5 -29 0 -23 C-5.5 -29 -5.5 -37 0 -45 Z" transform="rotate(112.5)"/><circle cx="34.0" cy="-0.0" r="2.2"/><path d="M0 -45 C5.5 -37 5.5 -29 0 -23 C-5.5 -29 -5.5 -37 0 -45 Z" transform="rotate(157.5)"/><circle cx="24.0" cy="24.0" r="2.2"/><path d="M0 -45 C5.5 -37 5.5 -29 0 -23 C-5.5 -29 -5.5 -37 0 -45 Z" transform="rotate(202.5)"/><circle cx="0.0" cy="34.0" r="2.2"/><path d="M0 -45 C5.5 -37 5.5 -29 0 -23 C-5.5 -29 -5.5 -37 0 -45 Z" transform="rotate(247.5)"/><circle cx="-24.0" cy="24.0" r="2.2"/><path d="M0 -45 C5.5 -37 5.5 -29 0 -23 C-5.5 -29 -5.5 -37 0 -45 Z" transform="rotate(292.5)"/><circle cx="-34.0" cy="0.0" r="2.2"/><path d="M0 -45 C5.5 -37 5.5 -29 0 -23 C-5.5 -29 -5.5 -37 0 -45 Z" transform="rotate(337.5)"/><circle cx="-24.0" cy="-24.0" r="2.2"/><path d="M0 12 C4.5 2 4.5 -8 0 -16 C-4.5 -8 -4.5 2 0 12 Z" transform="rotate(-44 0 12)"/><path d="M0 12 C4.5 2 4.5 -8 0 -16 C-4.5 -8 -4.5 2 0 12 Z" transform="rotate(-22 0 12)"/><path d="M0 12 C4.5 2 4.5 -8 0 -16 C-4.5 -8 -4.5 2 0 12 Z" transform="rotate(0 0 12)"/><path d="M0 12 C4.5 2 4.5 -8 0 -16 C-4.5 -8 -4.5 2 0 12 Z" transform="rotate(22 0 12)"/><path d="M0 12 C4.5 2 4.5 -8 0 -16 C-4.5 -8 -4.5 2 0 12 Z" transform="rotate(44 0 12)"/><path d="M-17 15 Q0 23 17 15"/></g></defs></svg>
+<div class="side-orn left" aria-hidden="true"><svg viewBox="-100 -100 200 200"><use href="#alpona"/></svg></div>
+<div class="side-orn right" aria-hidden="true"><svg viewBox="-100 -100 200 200"><use href="#alpona"/></svg></div>
 
 <div class="gate" id="gate" role="dialog" aria-label="নিমন্ত্রণপত্র খুলুন">
   <div class="gate-inner">
-    <div class="garland" aria-hidden="true"></div>
+    <div class="toran" aria-hidden="true"><svg viewBox="0 0 640 108" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><polyline points="0,8.0 16,16.0 32,23.1 48,29.4 64,34.9 80,39.5 96,43.3 112,46.2 128,48.3 144,49.6 160,50.0 176,49.6 192,48.3 208,46.2 224,43.3 240,39.5 256,34.9 272,29.4 288,23.1 304,16.0 320,8.0" fill="none" stroke="#17573a" stroke-width="2"/><polyline points="320,8.0 336,16.0 352,23.1 368,29.4 384,34.9 400,39.5 416,43.3 432,46.2 448,48.3 464,49.6 480,50.0 496,49.6 512,48.3 528,46.2 544,43.3 560,39.5 576,34.9 592,29.4 608,23.1 624,16.0 640,8.0" fill="none" stroke="#17573a" stroke-width="2"/><line x1="160" y1="50" x2="160" y2="84" stroke="#17573a" stroke-width="1.6"/><use href="#mgO" transform="translate(160 58) scale(.52)"/><use href="#mgY" transform="translate(160 69) scale(.52)"/><use href="#mgO" transform="translate(160 80) scale(.52)"/><use href="#leaf" transform="translate(160 82) scale(.8)"/><line x1="320" y1="8" x2="320" y2="52" stroke="#17573a" stroke-width="1.6"/><use href="#mgO" transform="translate(320 16) scale(.52)"/><use href="#mgY" transform="translate(320 27) scale(.52)"/><use href="#mgO" transform="translate(320 38) scale(.52)"/><use href="#leaf" transform="translate(320 50) scale(.8)"/><line x1="480" y1="50" x2="480" y2="84" stroke="#17573a" stroke-width="1.6"/><use href="#mgO" transform="translate(480 58) scale(.52)"/><use href="#mgY" transform="translate(480 69) scale(.52)"/><use href="#mgO" transform="translate(480 80) scale(.52)"/><use href="#leaf" transform="translate(480 82) scale(.8)"/><use href="#leaf" transform="translate(11 17) rotate(33) scale(.85)"/><use href="#leaf" transform="translate(11 17) rotate(-3) scale(.85)"/><use href="#mgO" transform="translate(0 8) scale(0.92)"/><use href="#leaf" transform="translate(32 27) rotate(42) scale(.85)"/><use href="#leaf" transform="translate(32 27) rotate(6) scale(.85)"/><use href="#mgY" transform="translate(21 18) scale(0.96)"/><use href="#leaf" transform="translate(53 35) rotate(39) scale(.85)"/><use href="#leaf" transform="translate(53 35) rotate(3) scale(.85)"/><use href="#mgO" transform="translate(43 27) scale(0.99)"/><use href="#leaf" transform="translate(75 42) rotate(35) scale(.85)"/><use href="#leaf" transform="translate(75 42) rotate(-1) scale(.85)"/><use href="#mgY" transform="translate(64 35) scale(1.03)"/><use href="#leaf" transform="translate(96 47) rotate(32) scale(.85)"/><use href="#leaf" transform="translate(96 47) rotate(-4) scale(.85)"/><use href="#mgO" transform="translate(85 41) scale(1.05)"/><use href="#leaf" transform="translate(117 51) rotate(28) scale(.85)"/><use href="#leaf" transform="translate(117 51) rotate(-8) scale(.85)"/><use href="#mgY" transform="translate(107 45) scale(1.08)"/><use href="#leaf" transform="translate(139 53) rotate(24) scale(.85)"/><use href="#leaf" transform="translate(139 53) rotate(-12) scale(.85)"/><use href="#mgO" transform="translate(128 48) scale(1.09)"/><use href="#leaf" transform="translate(160 54) rotate(20) scale(.85)"/><use href="#leaf" transform="translate(160 54) rotate(-16) scale(.85)"/><use href="#mgY" transform="translate(149 50) scale(1.10)"/><use href="#leaf" transform="translate(181 53) rotate(16) scale(.85)"/><use href="#leaf" transform="translate(181 53) rotate(-20) scale(.85)"/><use href="#mgO" transform="translate(171 50) scale(1.10)"/><use href="#leaf" transform="translate(203 51) rotate(12) scale(.85)"/><use href="#leaf" transform="translate(203 51) rotate(-24) scale(.85)"/><use href="#mgY" transform="translate(192 48) scale(1.09)"/><use href="#leaf" transform="translate(224 47) rotate(8) scale(.85)"/><use href="#leaf" transform="translate(224 47) rotate(-28) scale(.85)"/><use href="#mgO" transform="translate(213 45) scale(1.08)"/><use href="#leaf" transform="translate(245 42) rotate(4) scale(.85)"/><use href="#leaf" transform="translate(245 42) rotate(-32) scale(.85)"/><use href="#mgY" transform="translate(235 41) scale(1.05)"/><use href="#leaf" transform="translate(267 35) rotate(1) scale(.85)"/><use href="#leaf" transform="translate(267 35) rotate(-35) scale(.85)"/><use href="#mgO" transform="translate(256 35) scale(1.03)"/><use href="#leaf" transform="translate(288 27) rotate(-3) scale(.85)"/><use href="#leaf" transform="translate(288 27) rotate(-39) scale(.85)"/><use href="#mgY" transform="translate(277 27) scale(0.99)"/><use href="#leaf" transform="translate(309 17) rotate(-6) scale(.85)"/><use href="#leaf" transform="translate(309 17) rotate(-42) scale(.85)"/><use href="#mgO" transform="translate(299 18) scale(0.96)"/><use href="#mgY" transform="translate(320 8) scale(0.92)"/><use href="#leaf" transform="translate(331 17) rotate(33) scale(.85)"/><use href="#leaf" transform="translate(331 17) rotate(-3) scale(.85)"/><use href="#mgO" transform="translate(320 8) scale(0.92)"/><use href="#leaf" transform="translate(352 27) rotate(42) scale(.85)"/><use href="#leaf" transform="translate(352 27) rotate(6) scale(.85)"/><use href="#mgY" transform="translate(341 18) scale(0.96)"/><use href="#leaf" transform="translate(373 35) rotate(39) scale(.85)"/><use href="#leaf" transform="translate(373 35) rotate(3) scale(.85)"/><use href="#mgO" transform="translate(363 27) scale(0.99)"/><use href="#leaf" transform="translate(395 42) rotate(35) scale(.85)"/><use href="#leaf" transform="translate(395 42) rotate(-1) scale(.85)"/><use href="#mgY" transform="translate(384 35) scale(1.03)"/><use href="#leaf" transform="translate(416 47) rotate(32) scale(.85)"/><use href="#leaf" transform="translate(416 47) rotate(-4) scale(.85)"/><use href="#mgO" transform="translate(405 41) scale(1.05)"/><use href="#leaf" transform="translate(437 51) rotate(28) scale(.85)"/><use href="#leaf" transform="translate(437 51) rotate(-8) scale(.85)"/><use href="#mgY" transform="translate(427 45) scale(1.08)"/><use href="#leaf" transform="translate(459 53) rotate(24) scale(.85)"/><use href="#leaf" transform="translate(459 53) rotate(-12) scale(.85)"/><use href="#mgO" transform="translate(448 48) scale(1.09)"/><use href="#leaf" transform="translate(480 54) rotate(20) scale(.85)"/><use href="#leaf" transform="translate(480 54) rotate(-16) scale(.85)"/><use href="#mgY" transform="translate(469 50) scale(1.10)"/><use href="#leaf" transform="translate(501 53) rotate(16) scale(.85)"/><use href="#leaf" transform="translate(501 53) rotate(-20) scale(.85)"/><use href="#mgO" transform="translate(491 50) scale(1.10)"/><use href="#leaf" transform="translate(523 51) rotate(12) scale(.85)"/><use href="#leaf" transform="translate(523 51) rotate(-24) scale(.85)"/><use href="#mgY" transform="translate(512 48) scale(1.09)"/><use href="#leaf" transform="translate(544 47) rotate(8) scale(.85)"/><use href="#leaf" transform="translate(544 47) rotate(-28) scale(.85)"/><use href="#mgO" transform="translate(533 45) scale(1.08)"/><use href="#leaf" transform="translate(565 42) rotate(4) scale(.85)"/><use href="#leaf" transform="translate(565 42) rotate(-32) scale(.85)"/><use href="#mgY" transform="translate(555 41) scale(1.05)"/><use href="#leaf" transform="translate(587 35) rotate(1) scale(.85)"/><use href="#leaf" transform="translate(587 35) rotate(-35) scale(.85)"/><use href="#mgO" transform="translate(576 35) scale(1.03)"/><use href="#leaf" transform="translate(608 27) rotate(-3) scale(.85)"/><use href="#leaf" transform="translate(608 27) rotate(-39) scale(.85)"/><use href="#mgY" transform="translate(597 27) scale(0.99)"/><use href="#leaf" transform="translate(629 17) rotate(-6) scale(.85)"/><use href="#leaf" transform="translate(629 17) rotate(-42) scale(.85)"/><use href="#mgO" transform="translate(619 18) scale(0.96)"/><use href="#mgY" transform="translate(640 8) scale(0.92)"/></svg></div>
     <div class="gate-frame">
+      <div class="medallion on-dark" aria-hidden="true"><svg viewBox="-100 -100 200 200"><use href="#alpona"/></svg></div>
       <p class="gate-mantra">॥ শ্রীশ্রী প্রজাপতয়ে নমঃ ॥</p>
       <p class="gate-top">আমাদের মেয়ের বিয়ে</p>
       <div class="divider on-dark"><span>❀</span></div>
       <h1 class="gate-names foil">মৌসুমী<span class="o">ও</span>অভিজিৎ</h1>
-      <img class="gate-img" src="assets/song.mp3" width="900" height="1125" fetchpriority="high"
-           alt="লাল বেনারসীতে কনে ও ধুতি-পাঞ্জাবিতে বরের ঐতিহ্যবাহী বাঙালি বিয়ের ছবি">
+      <div class="arch-wrap">
+        <img class="gate-img" src="assets/song.mp3" width="900" height="1125" fetchpriority="high"
+             alt="লাল বেনারসীতে কনে ও ধুতি-পাঞ্জাবিতে বরের ঐতিহ্যবাহী বাঙালি বিয়ের ছবি">
+      </div>
       <p class="gate-date">১৮ই জানুয়ারী ২০২৭, সোমবার</p>
       <p class="gate-venue">সাহাস রিভারসাইড ব্যাঙ্কোয়েট হল, রিষড়া, হুগলী</p>
       <button class="open-btn" id="openBtn" type="button">নিমন্ত্রণপত্র খুলুন</button>
@@ -284,8 +325,9 @@
 
   <div class="slides" id="slides">
 
-    <section class="slide" aria-label="প্রচ্ছদ">
-      <div class="garland" aria-hidden="true"></div>
+    <section class="slide cover" aria-label="প্রচ্ছদ">
+      <div class="toran" aria-hidden="true"><svg viewBox="0 0 640 108" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><polyline points="0,8.0 16,16.0 32,23.1 48,29.4 64,34.9 80,39.5 96,43.3 112,46.2 128,48.3 144,49.6 160,50.0 176,49.6 192,48.3 208,46.2 224,43.3 240,39.5 256,34.9 272,29.4 288,23.1 304,16.0 320,8.0" fill="none" stroke="#17573a" stroke-width="2"/><polyline points="320,8.0 336,16.0 352,23.1 368,29.4 384,34.9 400,39.5 416,43.3 432,46.2 448,48.3 464,49.6 480,50.0 496,49.6 512,48.3 528,46.2 544,43.3 560,39.5 576,34.9 592,29.4 608,23.1 624,16.0 640,8.0" fill="none" stroke="#17573a" stroke-width="2"/><line x1="160" y1="50" x2="160" y2="84" stroke="#17573a" stroke-width="1.6"/><use href="#mgO" transform="translate(160 58) scale(.52)"/><use href="#mgY" transform="translate(160 69) scale(.52)"/><use href="#mgO" transform="translate(160 80) scale(.52)"/><use href="#leaf" transform="translate(160 82) scale(.8)"/><line x1="320" y1="8" x2="320" y2="52" stroke="#17573a" stroke-width="1.6"/><use href="#mgO" transform="translate(320 16) scale(.52)"/><use href="#mgY" transform="translate(320 27) scale(.52)"/><use href="#mgO" transform="translate(320 38) scale(.52)"/><use href="#leaf" transform="translate(320 50) scale(.8)"/><line x1="480" y1="50" x2="480" y2="84" stroke="#17573a" stroke-width="1.6"/><use href="#mgO" transform="translate(480 58) scale(.52)"/><use href="#mgY" transform="translate(480 69) scale(.52)"/><use href="#mgO" transform="translate(480 80) scale(.52)"/><use href="#leaf" transform="translate(480 82) scale(.8)"/><use href="#leaf" transform="translate(11 17) rotate(33) scale(.85)"/><use href="#leaf" transform="translate(11 17) rotate(-3) scale(.85)"/><use href="#mgO" transform="translate(0 8) scale(0.92)"/><use href="#leaf" transform="translate(32 27) rotate(42) scale(.85)"/><use href="#leaf" transform="translate(32 27) rotate(6) scale(.85)"/><use href="#mgY" transform="translate(21 18) scale(0.96)"/><use href="#leaf" transform="translate(53 35) rotate(39) scale(.85)"/><use href="#leaf" transform="translate(53 35) rotate(3) scale(.85)"/><use href="#mgO" transform="translate(43 27) scale(0.99)"/><use href="#leaf" transform="translate(75 42) rotate(35) scale(.85)"/><use href="#leaf" transform="translate(75 42) rotate(-1) scale(.85)"/><use href="#mgY" transform="translate(64 35) scale(1.03)"/><use href="#leaf" transform="translate(96 47) rotate(32) scale(.85)"/><use href="#leaf" transform="translate(96 47) rotate(-4) scale(.85)"/><use href="#mgO" transform="translate(85 41) scale(1.05)"/><use href="#leaf" transform="translate(117 51) rotate(28) scale(.85)"/><use href="#leaf" transform="translate(117 51) rotate(-8) scale(.85)"/><use href="#mgY" transform="translate(107 45) scale(1.08)"/><use href="#leaf" transform="translate(139 53) rotate(24) scale(.85)"/><use href="#leaf" transform="translate(139 53) rotate(-12) scale(.85)"/><use href="#mgO" transform="translate(128 48) scale(1.09)"/><use href="#leaf" transform="translate(160 54) rotate(20) scale(.85)"/><use href="#leaf" transform="translate(160 54) rotate(-16) scale(.85)"/><use href="#mgY" transform="translate(149 50) scale(1.10)"/><use href="#leaf" transform="translate(181 53) rotate(16) scale(.85)"/><use href="#leaf" transform="translate(181 53) rotate(-20) scale(.85)"/><use href="#mgO" transform="translate(171 50) scale(1.10)"/><use href="#leaf" transform="translate(203 51) rotate(12) scale(.85)"/><use href="#leaf" transform="translate(203 51) rotate(-24) scale(.85)"/><use href="#mgY" transform="translate(192 48) scale(1.09)"/><use href="#leaf" transform="translate(224 47) rotate(8) scale(.85)"/><use href="#leaf" transform="translate(224 47) rotate(-28) scale(.85)"/><use href="#mgO" transform="translate(213 45) scale(1.08)"/><use href="#leaf" transform="translate(245 42) rotate(4) scale(.85)"/><use href="#leaf" transform="translate(245 42) rotate(-32) scale(.85)"/><use href="#mgY" transform="translate(235 41) scale(1.05)"/><use href="#leaf" transform="translate(267 35) rotate(1) scale(.85)"/><use href="#leaf" transform="translate(267 35) rotate(-35) scale(.85)"/><use href="#mgO" transform="translate(256 35) scale(1.03)"/><use href="#leaf" transform="translate(288 27) rotate(-3) scale(.85)"/><use href="#leaf" transform="translate(288 27) rotate(-39) scale(.85)"/><use href="#mgY" transform="translate(277 27) scale(0.99)"/><use href="#leaf" transform="translate(309 17) rotate(-6) scale(.85)"/><use href="#leaf" transform="translate(309 17) rotate(-42) scale(.85)"/><use href="#mgO" transform="translate(299 18) scale(0.96)"/><use href="#mgY" transform="translate(320 8) scale(0.92)"/><use href="#leaf" transform="translate(331 17) rotate(33) scale(.85)"/><use href="#leaf" transform="translate(331 17) rotate(-3) scale(.85)"/><use href="#mgO" transform="translate(320 8) scale(0.92)"/><use href="#leaf" transform="translate(352 27) rotate(42) scale(.85)"/><use href="#leaf" transform="translate(352 27) rotate(6) scale(.85)"/><use href="#mgY" transform="translate(341 18) scale(0.96)"/><use href="#leaf" transform="translate(373 35) rotate(39) scale(.85)"/><use href="#leaf" transform="translate(373 35) rotate(3) scale(.85)"/><use href="#mgO" transform="translate(363 27) scale(0.99)"/><use href="#leaf" transform="translate(395 42) rotate(35) scale(.85)"/><use href="#leaf" transform="translate(395 42) rotate(-1) scale(.85)"/><use href="#mgY" transform="translate(384 35) scale(1.03)"/><use href="#leaf" transform="translate(416 47) rotate(32) scale(.85)"/><use href="#leaf" transform="translate(416 47) rotate(-4) scale(.85)"/><use href="#mgO" transform="translate(405 41) scale(1.05)"/><use href="#leaf" transform="translate(437 51) rotate(28) scale(.85)"/><use href="#leaf" transform="translate(437 51) rotate(-8) scale(.85)"/><use href="#mgY" transform="translate(427 45) scale(1.08)"/><use href="#leaf" transform="translate(459 53) rotate(24) scale(.85)"/><use href="#leaf" transform="translate(459 53) rotate(-12) scale(.85)"/><use href="#mgO" transform="translate(448 48) scale(1.09)"/><use href="#leaf" transform="translate(480 54) rotate(20) scale(.85)"/><use href="#leaf" transform="translate(480 54) rotate(-16) scale(.85)"/><use href="#mgY" transform="translate(469 50) scale(1.10)"/><use href="#leaf" transform="translate(501 53) rotate(16) scale(.85)"/><use href="#leaf" transform="translate(501 53) rotate(-20) scale(.85)"/><use href="#mgO" transform="translate(491 50) scale(1.10)"/><use href="#leaf" transform="translate(523 51) rotate(12) scale(.85)"/><use href="#leaf" transform="translate(523 51) rotate(-24) scale(.85)"/><use href="#mgY" transform="translate(512 48) scale(1.09)"/><use href="#leaf" transform="translate(544 47) rotate(8) scale(.85)"/><use href="#leaf" transform="translate(544 47) rotate(-28) scale(.85)"/><use href="#mgO" transform="translate(533 45) scale(1.08)"/><use href="#leaf" transform="translate(565 42) rotate(4) scale(.85)"/><use href="#leaf" transform="translate(565 42) rotate(-32) scale(.85)"/><use href="#mgY" transform="translate(555 41) scale(1.05)"/><use href="#leaf" transform="translate(587 35) rotate(1) scale(.85)"/><use href="#leaf" transform="translate(587 35) rotate(-35) scale(.85)"/><use href="#mgO" transform="translate(576 35) scale(1.03)"/><use href="#leaf" transform="translate(608 27) rotate(-3) scale(.85)"/><use href="#leaf" transform="translate(608 27) rotate(-39) scale(.85)"/><use href="#mgY" transform="translate(597 27) scale(0.99)"/><use href="#leaf" transform="translate(629 17) rotate(-6) scale(.85)"/><use href="#leaf" transform="translate(629 17) rotate(-42) scale(.85)"/><use href="#mgO" transform="translate(619 18) scale(0.96)"/><use href="#mgY" transform="translate(640 8) scale(0.92)"/></svg></div>
+      <div class="medallion" aria-hidden="true"><svg viewBox="-100 -100 200 200"><use href="#alpona"/></svg></div>
       <svg class="corner bl" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 44 V14 Q4 4 14 4 H44"/><path d="M11 44 V19 Q11 11 19 11 H44" opacity=".55"/><circle cx="17" cy="17" r="2.4" fill="currentColor" stroke="none"/></svg>
       <svg class="corner br" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 44 V14 Q4 4 14 4 H44"/><path d="M11 44 V19 Q11 11 19 11 H44" opacity=".55"/><circle cx="17" cy="17" r="2.4" fill="currentColor" stroke="none"/></svg>
 
@@ -293,8 +335,10 @@
       <p class="cover-top">আমাদের মেয়ের বিয়ে</p>
       <div class="divider"><span>❀</span></div>
       <h1 class="cover-names foil-deep">মৌসুমী<span class="o">ও</span>অভিজিৎ</h1>
-      <img class="cover-img" src="assets/couple.webp" width="900" height="1125"
-           alt="লাল বেনারসীতে কনে ও ধুতি-পাঞ্জাবিতে বরের ঐতিহ্যবাহী বাঙালি বিয়ের ছবি">
+      <div class="arch-wrap">
+        <img class="cover-img" src="assets/song.mp3" width="900" height="1125"
+             alt="লাল বেনারসীতে কনে ও ধুতি-পাঞ্জাবিতে বরের ঐতিহ্যবাহী বাঙালি বিয়ের ছবি">
+      </div>
       <p class="cover-date">১৮ই জানুয়ারী ২০২৭, সোমবার</p>
       <p class="cover-bangla">বাংলা ৩রা মাঘ ১৪৩৩</p>
       <p class="cover-venue">সাহাস রিভারসাইড ব্যাঙ্কোয়েট হল<br>রিষড়া, হুগলী</p>
@@ -303,6 +347,7 @@
     </section>
 
     <section class="slide" aria-label="নিমন্ত্রণপত্র">
+      <div class="medallion" aria-hidden="true"><svg viewBox="-100 -100 200 200"><use href="#alpona"/></svg></div>
       <svg class="corner tl" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 44 V14 Q4 4 14 4 H44"/><path d="M11 44 V19 Q11 11 19 11 H44" opacity=".55"/><circle cx="17" cy="17" r="2.4" fill="currentColor" stroke="none"/></svg>
       <svg class="corner tr" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 44 V14 Q4 4 14 4 H44"/><path d="M11 44 V19 Q11 11 19 11 H44" opacity=".55"/><circle cx="17" cy="17" r="2.4" fill="currentColor" stroke="none"/></svg>
       <svg class="corner bl" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 44 V14 Q4 4 14 4 H44"/><path d="M11 44 V19 Q11 11 19 11 H44" opacity=".55"/><circle cx="17" cy="17" r="2.4" fill="currentColor" stroke="none"/></svg>
@@ -325,6 +370,7 @@
     </section>
 
     <section class="slide" aria-label="পরিচিতি ও স্মারকলিপি">
+      <div class="medallion" aria-hidden="true"><svg viewBox="-100 -100 200 200"><use href="#alpona"/></svg></div>
       <div class="spacer"></div>
       <h2 class="sec-title">॥ পরিচিতি ॥</h2>
       <div class="pair">
@@ -357,6 +403,7 @@
     </section>
 
     <section class="slide" aria-label="বিবাহবাসর">
+      <div class="medallion" aria-hidden="true"><svg viewBox="-100 -100 200 200"><use href="#alpona"/></svg></div>
       <div class="spacer"></div>
       <p class="kicker">শুভদিনের অপেক্ষায়</p>
       <h2 class="sec-title">আর মাত্র</h2>
@@ -398,7 +445,7 @@
   </nav>
 </main>
 
-<audio id="song" src="assets/song.mp3" loop preload="none"></audio>
+<audio id="song" src="assets/song.mp3" loop preload="metadata"></audio>
 
 <script>
 (function(){
@@ -474,13 +521,13 @@
   tick(); setInterval(tick, 1000);
 
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    for (var i = 0; i < 10; i++){
+    for (var i = 0; i < 8; i++){
       var p = document.createElement('span');
       p.className = 'petal';
       p.style.left = (Math.random() * 100) + '%';
-      p.style.animationDuration = (10 + Math.random() * 8) + 's';
+      p.style.animationDuration = (11 + Math.random() * 8) + 's';
       p.style.animationDelay = (-Math.random() * 14) + 's';
-      var sz = 8 + Math.random() * 7;
+      var sz = 7 + Math.random() * 6;
       p.style.width = sz + 'px'; p.style.height = (sz * 1.35) + 'px';
       stage.appendChild(p);
     }
@@ -509,7 +556,7 @@
     opened = true;
     playSong();
     gate.classList.add('gone');
-    setTimeout(function(){ gate.style.display = 'none'; }, 700);
+    setTimeout(function(){ gate.style.display = 'none'; }, 650);
   }
   gate.addEventListener('click', openInvitation);
 
