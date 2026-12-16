@@ -141,8 +141,8 @@
   .page-inner>*{max-width:100%}
 
   /* letter — justified like the printed card, salutation left, sign right */
-  .letter{width:100%;text-align:justify;font-size:clamp(.96rem,calc(var(--u)*4.45),1.09rem);line-height:1.92}
-  .letter p{margin-bottom:.75em;text-wrap:pretty}
+  .letter{width:100%;text-align:justify;font-size:clamp(.96rem,calc(var(--u)*4.45),1.09rem);line-height:1.86}
+  .letter p{margin-bottom:.65em;text-wrap:pretty}
   .letter p:last-child{margin-bottom:0}
   .letter .salut{text-align:left;font-family:"Noto Serif Bengali",serif;font-weight:600;color:var(--maroon)}
   .letter b{font-family:"Noto Serif Bengali",serif;color:var(--maroon);font-weight:700}
@@ -231,7 +231,9 @@
     box-shadow:0 0 0 4px var(--cream),0 0 0 5.5px rgba(184,134,43,.6),0 8px 16px rgba(77,14,27,.3);
     color:var(--gold-pale);font-family:"Galada",cursive;font-size:1.18rem;line-height:1;padding-bottom:3px}
   .palki-art{width:min(256px,calc(var(--u)*68));margin-top:10px;flex-shrink:0}
-  .letter-art{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin-top:8px}
+  /* room below the palki (feet, tassels, ground shadow) is part of the
+     block height, so the whole graphic always sits inside the card */
+  .letter-art{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin-top:6px;padding-bottom:7px}
   .letter-art .palki-art{width:min(168px,calc(var(--u)*48));margin-top:0}
   .letter-art .bfly{position:static;width:30px;margin-bottom:26px}
   .divider .diya-art{width:42px;flex-shrink:0}
@@ -319,8 +321,8 @@
     .page-body{padding-top:10px;padding-bottom:14px}
     .letter{line-height:1.78}
     .sign{margin-top:9px}
-    .letter-art{margin-top:7px}
-    .letter-art .palki-art{width:min(178px,calc(var(--u)*48))}
+    .letter-art{margin-top:5px}
+    .letter-art .palki-art{width:min(156px,calc(var(--u)*44))}
     .letter-art .bfly{width:28px;margin-bottom:24px}
     .dark-photo{width:74px;height:74px}
     .count-title{margin-top:7px}
@@ -339,7 +341,7 @@
     .page-head{padding:10px 56px 14px}
     .page-body{padding-top:8px;padding-bottom:10px}
     .letter{line-height:1.68}
-    .letter-art .palki-art{width:min(148px,calc(var(--u)*42))}
+    .letter-art .palki-art{width:min(138px,calc(var(--u)*40))}
     .fig-wrap{height:min(214px,calc(var(--app-h)*.30))}
     .person .big{font-size:clamp(1.32rem,calc(var(--u)*6.2),1.7rem)}
     .pair .join{margin:4px 0}
@@ -467,7 +469,7 @@
     <circle cx="11" cy="12.75" r="2" fill="#6d1424"/>
   </symbol>
 
-  <symbol id="palki" viewBox="-122 -60 244 118">
+  <symbol id="palki" viewBox="-124 -62 248 124">
     <ellipse cx="0" cy="54" rx="106" ry="5" fill="#6d1424" opacity=".13"/>
     <rect x="-117" y="-9" width="234" height="5.5" rx="2.75" fill="#8a5a14"/>
     <circle cx="-117" cy="-6.25" r="4.5" fill="#d9b45c"/><circle cx="117" cy="-6.25" r="4.5" fill="#d9b45c"/>
@@ -579,7 +581,7 @@
         </div>
         <div class="letter-art" aria-hidden="true">
           <svg class="bfly" viewBox="-36 -28 72 56"><use href="#bfly" x="-36" y="-28" width="72" height="56"/></svg>
-          <div class="art palki-art"><svg viewBox="-122 -60 244 118"><use href="#palki" x="-122" y="-60" width="244" height="118"/></svg></div>
+          <div class="art palki-art"><svg viewBox="-124 -62 248 124"><use href="#palki" x="-124" y="-62" width="248" height="124"/></svg></div>
           <svg class="bfly flip b2" viewBox="-36 -28 72 56"><use href="#bfly" x="-36" y="-28" width="72" height="56"/></svg>
         </div>
         </div>
@@ -716,8 +718,9 @@
     for (var k = 0; k < inner.children.length; k++){
       needW = Math.max(needW, inner.children[k].offsetWidth);
     }
-    /* 2px safety margin so descenders never touch the card edge */
-    var scale = Math.min(1, (availH - 2) / needH, needW > 0 ? (availW - 2) / needW : 1);
+    /* safety margin so descenders and the bottom graphic (palki feet
+       and shadow) never touch or get clipped by the card edge */
+    var scale = Math.min(1, (availH - 12) / needH, needW > 0 ? (availW - 2) / needW : 1);
     if (scale < 0.995){
       inner.style.transformOrigin = 'center center';
       inner.style.transform = 'scale(' + scale.toFixed(4) + ')';
@@ -729,6 +732,7 @@
   /* in-app browsers resize the visible area as their chrome shows/hides */
   if (window.visualViewport) window.visualViewport.addEventListener('resize', fitCurrent);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCurrent);
+  window.addEventListener('load', fitCurrent);
 
   function go(i, instant){
     var target = Math.max(0, Math.min(slides.length - 1, i));
@@ -893,6 +897,9 @@
   function openInvitation(){
     if (opened) return;
     opened = true;
+    /* re-measure at the moment the pages become visible, in case the
+       in-app browser settled its visible height after first layout */
+    fitCurrent();
     playSong();
     gate.classList.add('gone');
     setTimeout(function(){ gate.style.display = 'none'; }, 380);
