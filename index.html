@@ -164,7 +164,10 @@
   .diya-flame{transform-box:fill-box;transform-origin:50% 100%;
     animation:flame 1.5s ease-in-out infinite alternate}
   @keyframes flame{from{transform:scaleY(.88) rotate(-2deg)}to{transform:scaleY(1.08) rotate(2deg)}}
-  .corner{position:absolute;width:66px;height:66px;pointer-events:none;opacity:.55;z-index:1}
+  .corner{position:absolute;width:66px;height:66px;pointer-events:none;opacity:.8;z-index:1}
+  /* keep every motif vivid against the cream card, never washed out */
+  .letter-art .art,.letter-art .bfly,.divider .diya-art{
+    filter:saturate(1.35) contrast(1.1) drop-shadow(0 4px 5px rgba(77,14,27,.28))}
   .corner.bl{left:5px;bottom:5px}
   .corner.br{right:5px;bottom:5px;transform:scaleX(-1)}
 
@@ -175,8 +178,31 @@
   .person{display:flex;align-items:center;width:100%;text-align:left;
     gap:clamp(10px,calc(var(--u)*3.5),20px)}
   .person.groom{flex-direction:row-reverse;text-align:right}
-  .person-fig{height:min(282px,calc(var(--app-h)*.325));width:auto;flex-shrink:0;
-    filter:drop-shadow(0 7px 9px rgba(77,14,27,.20))}
+  /* each figure stands in a deep-coloured arch so it stands out
+     instead of washing into the cream card — green behind the red
+     saree, maroon behind the pale panjabi-dhuti */
+  .fig-wrap{position:relative;flex-shrink:0;display:flex;align-items:flex-end;justify-content:center;
+    height:min(282px,calc(var(--app-h)*.325));width:clamp(96px,calc(var(--u)*27),118px);
+    padding:14px 10px 6px;border-radius:999px 999px 18px 18px;
+    border:1.5px solid var(--gold2);
+    background:
+      radial-gradient(ellipse 90% 42% at 50% 16%,rgba(255,239,194,.42),transparent 62%),
+      var(--jaali),linear-gradient(180deg,#7d1a2c 0%,var(--maroon2) 68%,#380a14 100%);
+    box-shadow:inset 0 0 0 4px rgba(46,7,16,.35),inset 0 0 0 5.5px rgba(217,180,92,.65),
+      0 16px 28px rgba(77,14,27,.32)}
+  .fig-wrap.bride-fig{
+    background:
+      radial-gradient(ellipse 90% 42% at 50% 16%,rgba(255,239,194,.42),transparent 62%),
+      var(--jaali),linear-gradient(180deg,#1c6b44 0%,var(--green-deep) 68%,#07271a 100%);
+    box-shadow:inset 0 0 0 4px rgba(7,39,26,.35),inset 0 0 0 5.5px rgba(217,180,92,.65),
+      0 16px 28px rgba(13,61,40,.34)}
+  .fig-wrap::before{content:"❀";position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+    font-size:21px;line-height:1;color:var(--marigold);z-index:2;
+    text-shadow:0 1px 0 #fff3c4,0 3px 6px rgba(77,14,27,.4)}
+  .fig-wrap::after{content:"";position:absolute;left:13%;right:13%;bottom:5px;height:11px;
+    border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.42),transparent 70%)}
+  .person-fig{position:relative;z-index:1;height:100%;width:auto;
+    filter:saturate(1.45) contrast(1.12) brightness(1.04) drop-shadow(0 5px 7px rgba(0,0,0,.42))}
   .ptext{flex:1;min-width:0}
   .person .honor{display:flex;align-items:center;gap:10px;
     font-family:"Noto Serif Bengali",serif;font-weight:600;
@@ -296,7 +322,7 @@
     .dark-photo{width:74px;height:74px}
     .count-title{margin-top:7px}
     .count .box{padding:9px 4px 8px}
-    .person-fig{height:min(238px,calc(var(--app-h)*.30))}
+    .fig-wrap{height:min(238px,calc(var(--app-h)*.30))}
     .person .big{font-size:clamp(1.44rem,calc(var(--u)*6.6),1.85rem)}
     .person .d{line-height:1.52}
     .pair .join{margin:5px 0 4px}
@@ -311,7 +337,7 @@
     .page-body{padding-top:8px;padding-bottom:10px}
     .letter{line-height:1.68}
     .letter-art .palki-art{width:min(148px,calc(var(--u)*42))}
-    .person-fig{height:min(208px,calc(var(--app-h)*.285))}
+    .fig-wrap{height:min(208px,calc(var(--app-h)*.285))}
     .person .big{font-size:clamp(1.32rem,calc(var(--u)*6.2),1.7rem)}
     .pair .join{margin:4px 0}
     .dark-photo{width:60px;height:60px}
@@ -565,7 +591,7 @@
 
         <div class="pair">
           <div class="person bride">
-          <img class="person-fig" src="assets/bride.png" width="237" height="833" decoding="async" alt="লাল বেনারসী শাড়ি ও সাদা মুকুট পরা কনের ছবি">
+          <span class="fig-wrap bride-fig"><img class="person-fig" src="assets/bride.png" width="237" height="833" decoding="async" alt="লাল বেনারসী শাড়ি ও সাদা মুকুট পরা কনের ছবি"></span>
             <div class="ptext">
               <span class="honor">কল্যাণীয়া</span>
               <span class="big">মৌসুমী</span>
@@ -578,7 +604,7 @@
           </div>
           <div class="join" aria-hidden="true"><i>ও</i></div>
           <div class="person groom">
-          <img class="person-fig" src="assets/groom.png" width="215" height="875" decoding="async" alt="সাদা টোপর, পাঞ্জাবি ও ধুতি পরা বরের ছবি">
+          <span class="fig-wrap groom-fig"><img class="person-fig" src="assets/groom.png" width="215" height="875" decoding="async" alt="সাদা টোপর, পাঞ্জাবি ও ধুতি পরা বরের ছবি"></span>
             <div class="ptext">
               <span class="honor">কল্যাণীয়</span>
               <span class="big">অভিজিৎ</span>
