@@ -9,8 +9,7 @@
 <meta name="description" content="মৌসুমী ও অভিজিৎ-এর শুভবিবাহ — ১৮ই জানুয়ারী ২০২৭, সোমবার। সাহাস রিভারসাইড ব্যাঙ্কোয়েট হল, রিষড়া, হুগলী।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="assets/couple.webp">
-<link href="https://fonts.googleapis.com/css2?family=Galada&family=Tiro+Bangla:ital@0;1&family=Noto+Serif+Bengali:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=Tiro+Bangla&family=Noto+Serif+Bengali:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   :root{
@@ -45,33 +44,24 @@
       color:var(--gold2); opacity:.13; pointer-events:none}
     .side-orn.left{left:-150px; transform:translateY(-50%)}
     .side-orn.right{right:-150px; transform:translateY(-50%)}
-    .side-orn svg{width:100%;height:100%;animation:slowspin 110s linear infinite}
-    .side-orn.right svg{animation-direction:reverse}
+    .side-orn svg{width:100%;height:100%}
   }
-  @keyframes slowspin{to{transform:rotate(360deg)}}
-
-  .petal{position:absolute; top:-22px; z-index:1; pointer-events:none;
-    background:radial-gradient(ellipse at 50% 28%, #ffd66e, #f59e0b 62%, #e8760a 100%);
-    border-radius:82% 3px 82% 3px; opacity:.55; animation:fall linear infinite;}
-  @keyframes fall{0%{transform:translate3d(0,0,0) rotate(0deg)}100%{transform:translate3d(-26px,106dvh,0) rotate(330deg)}}
-
   .toran{pointer-events:none; line-height:0}
   .toran svg{width:100%; height:auto; display:block; filter:drop-shadow(0 4px 5px rgba(20,2,6,.35))}
 
   .foil,.foil-deep{
     -webkit-background-clip:text; background-clip:text; color:transparent;
     -webkit-text-fill-color:transparent;
-    background-size:230% 100%; animation:foil 8s ease-in-out infinite;
+    background-size:100% 100%;
   }
   .foil{background-image:linear-gradient(100deg,#a9761f 0%,#e3c26e 24%,#fff3c4 42%,#f0d488 56%,#fff9de 70%,#d9b45c 86%,#a9761f 100%);
     filter:drop-shadow(0 2px 3px rgba(20,2,6,.45))}
   .foil-deep{background-image:linear-gradient(100deg,#57101e 0%,#8c2737 26%,#c9973f 47%,#a9761f 58%,#7a1f2b 76%,#4a0d1a 100%)}
-  @keyframes foil{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 
   .medallion{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
     width:min(118%,470px); aspect-ratio:1; color:var(--gold); opacity:.16;
     pointer-events:none; z-index:0}
-  .medallion svg{width:100%;height:100%;animation:slowspin 130s linear infinite}
+  .medallion svg{width:100%;height:100%}
   .medallion.on-dark{color:var(--gold3); opacity:.15}
 
   /* ---------- gate ---------- */
@@ -82,9 +72,9 @@
       radial-gradient(ellipse 95% 55% at 50% 114%, rgba(23,87,58,.38) 0%, transparent 62%),
       var(--jaali),
       linear-gradient(180deg,#57101e 0%,#430c18 48%,#2c0710 100%);
-    transition:opacity .6s ease, transform .6s ease;
+    transition:opacity .35s ease;
   }
-  .gate.gone{opacity:0; transform:scale(1.035); pointer-events:none}
+  .gate.gone{opacity:0; pointer-events:none}
   .gate-inner{
     width:min(540px,100%); height:calc(100dvh - var(--bottom));
     display:flex; flex-direction:column; align-items:center; text-align:center;
@@ -124,15 +114,10 @@
     background:linear-gradient(180deg,#fff0bc 0%,#f3d27a 42%,#d9a83e 78%,#c08f27 100%);
     box-shadow:0 14px 30px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -2px 5px rgba(122,74,10,.45);
   }
-  .open-btn::before{content:""; position:absolute; top:0; bottom:0; width:46%; left:-60%;
-    background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);
-    transform:skewX(-18deg); animation:sheen 3.4s ease-in-out infinite}
-  @keyframes sheen{0%,55%{left:-60%}90%,100%{left:125%}}
   .open-btn:active{transform:scale(.98)}
-  .gate-note{color:rgba(255,239,194,.78); font-size:.87rem; margin-top:15px}
 
   /* ---------- slides ---------- */
-  .slides{position:relative; flex:1; min-height:0; z-index:2}
+  .slides{position:relative; flex:1; min-height:0; z-index:2; touch-action:pan-y}
   .slide{
     position:absolute; inset:0; display:none; flex-direction:column; align-items:center; text-align:center;
     background:
@@ -144,25 +129,18 @@
     outline:1px solid rgba(184,134,43,.55); outline-offset:-10px;
     box-shadow:0 22px 48px rgba(0,0,0,.48), inset 0 0 64px rgba(245,163,11,.15);
     padding:max(clamp(20px,4.8vw,32px),54px) clamp(18px,5.5vw,36px) clamp(20px,4.8vw,32px);
-    overflow-y:auto; scrollbar-width:none; overflow-x:hidden;
+    overflow-y:auto; scrollbar-width:none; overflow-x:hidden; touch-action:pan-y; overscroll-behavior:contain;
   }
   .slide::-webkit-scrollbar{display:none}
-  .slide.active{display:flex; animation:slideIn .55s cubic-bezier(.22,.8,.24,1)}
+  .slide.active{display:flex; animation:slideIn .34s cubic-bezier(.22,.8,.24,1)}
   .slide.active.from-left{animation-name:slideInLeft}
-  @keyframes slideIn{from{opacity:0; transform:translateX(36px) scale(.99)} to{opacity:1; transform:none}}
-  @keyframes slideInLeft{from{opacity:0; transform:translateX(-36px) scale(.99)} to{opacity:1; transform:none}}
+  .slide.peek{display:flex}
+  .slide.dragging{animation:none; will-change:transform}
+  .slide.instant{animation:none}
+  @keyframes slideIn{from{opacity:0; transform:translate3d(28px,0,0)} to{opacity:1; transform:none}}
+  @keyframes slideInLeft{from{opacity:0; transform:translate3d(-28px,0,0)} to{opacity:1; transform:none}}
   .slide > *{flex-shrink:0; position:relative; z-index:1}
   .slide > .medallion{position:absolute; z-index:0}
-  .slide.active > *:not(.spacer):not(.medallion):not(.corner):not(.toran){animation:rise .65s cubic-bezier(.22,.8,.24,1) both}
-  .slide.active > *:nth-child(3){animation-delay:.05s}
-  .slide.active > *:nth-child(4){animation-delay:.1s}
-  .slide.active > *:nth-child(5){animation-delay:.15s}
-  .slide.active > *:nth-child(6){animation-delay:.2s}
-  .slide.active > *:nth-child(7){animation-delay:.25s}
-  .slide.active > *:nth-child(8){animation-delay:.3s}
-  .slide.active > *:nth-child(9){animation-delay:.35s}
-  .slide.active > *:nth-child(10){animation-delay:.4s}
-  @keyframes rise{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
   .spacer{flex:1 1 auto; min-height:4px}
   .slide .toran{position:absolute; top:4px; left:10px; right:118px; z-index:1}
 
@@ -250,7 +228,7 @@
   .arrow:disabled{opacity:.32; box-shadow:none}
   .dots{display:flex; gap:2px}
   .dot{width:36px; height:36px; border:0; background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center}
-  .dot i{display:block; width:9px; height:9px; border-radius:50%; background:rgba(243,221,159,.5); transition:all .32s ease}
+  .dot i{display:block; width:9px; height:9px; border-radius:50%; background:rgba(243,221,159,.5); transition:width .25s ease, background-color .25s ease}
   .dot.on i{width:27px; border-radius:99px; background:linear-gradient(90deg,var(--marigold),var(--gold3))}
   .pageno{font-family:"Noto Serif Bengali",serif; font-size:.82rem; color:var(--gold3); min-width:36px; text-align:center}
 
@@ -260,15 +238,13 @@
     display:flex; align-items:center; gap:8px; box-shadow:0 9px 21px rgba(0,0,0,.42);
     font-family:"Noto Serif Bengali",serif; font-size:.87rem; font-weight:700}
   .music .eq{display:flex; align-items:flex-end; gap:2.5px; height:15px}
-  .music .eq i{display:block; width:3.5px; height:5px; border-radius:2px; background:#f7c95e}
+  .music .eq i{display:block; width:3.5px; height:15px; border-radius:2px; background:#f7c95e; transform:scaleY(.3); transform-origin:bottom}
   .music.playing .eq i{animation:eq .7s ease-in-out infinite alternate}
   .music.playing .eq i:nth-child(2){animation-duration:.5s; animation-delay:.12s}
   .music.playing .eq i:nth-child(3){animation-duration:.62s; animation-delay:.24s}
   .music.playing .eq i:nth-child(4){animation-duration:.45s; animation-delay:.06s}
-  @keyframes eq{from{height:4px}to{height:15px}}
+  @keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
   .music .note{font-size:1rem; line-height:1; color:#f7c95e}
-  .music.playing .note{animation:spinNote 3.2s ease-in-out infinite}
-  @keyframes spinNote{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
 
   @media (min-width:760px){
     .stage{max-width:580px; padding-top:20px}
@@ -285,7 +261,6 @@
     .gate-names{font-size:clamp(2.3rem,11vw,3.2rem)}
   }
   @media (prefers-reduced-motion:reduce){
-    .petal{display:none}
     *{transition:none!important;animation:none!important}
   }
 </style>
@@ -305,13 +280,12 @@
       <div class="divider on-dark"><span>❀</span></div>
       <h1 class="gate-names foil">মৌসুমী<span class="o">ও</span>অভিজিৎ</h1>
       <div class="arch-wrap">
-        <img class="gate-img" src="assets/song.mp3" width="900" height="1125" fetchpriority="high"
+        <img class="gate-img" src="assets/couple.webp" width="720" height="900" fetchpriority="high" decoding="async"
              alt="লাল বেনারসীতে কনে ও ধুতি-পাঞ্জাবিতে বরের ঐতিহ্যবাহী বাঙালি বিয়ের ছবি">
       </div>
       <p class="gate-date">১৮ই জানুয়ারী ২০২৭, সোমবার</p>
       <p class="gate-venue">সাহাস রিভারসাইড ব্যাঙ্কোয়েট হল, রিষড়া, হুগলী</p>
       <button class="open-btn" id="openBtn" type="button">নিমন্ত্রণপত্র খুলুন</button>
-      <p class="gate-note">♪ খুললেই গান বাজবে</p>
     </div>
   </div>
 </div>
@@ -336,7 +310,7 @@
       <div class="divider"><span>❀</span></div>
       <h1 class="cover-names foil-deep">মৌসুমী<span class="o">ও</span>অভিজিৎ</h1>
       <div class="arch-wrap">
-        <img class="cover-img" src="assets/song.mp3" width="900" height="1125"
+        <img class="cover-img" src="assets/couple.webp" width="720" height="900" loading="lazy" fetchpriority="low" decoding="async"
              alt="লাল বেনারসীতে কনে ও ধুতি-পাঞ্জাবিতে বরের ঐতিহ্যবাহী বাঙালি বিয়ের ছবি">
       </div>
       <p class="cover-date">১৮ই জানুয়ারী ২০২৭, সোমবার</p>
@@ -445,7 +419,7 @@
   </nav>
 </main>
 
-<audio id="song" src="assets/song.mp3" loop preload="metadata"></audio>
+<audio id="song" src="assets/song.mp3" loop preload="none"></audio>
 
 <script>
 (function(){
@@ -467,13 +441,14 @@
   });
   var dots = Array.prototype.slice.call(dotsWrap.children);
 
-  function go(i){
+  function go(i, instant){
     var target = Math.max(0, Math.min(slides.length - 1, i));
     var fromLeft = target < cur;
     cur = target;
     slides.forEach(function(s, j){
       s.classList.toggle('active', j === cur);
       s.classList.toggle('from-left', j === cur && fromLeft);
+      s.classList.toggle('instant', j === cur && !!instant);
       if (j === cur) s.scrollTop = 0;
     });
     dots.forEach(function(d, j){ d.classList.toggle('on', j === cur); });
@@ -492,18 +467,86 @@
     if (e.key === 'ArrowLeft') go(cur - 1);
   });
 
-  var startX = null, startY = null;
   var stage = document.getElementById('stage');
+  var slidesEl = document.getElementById('slides');
+  var drag = null, snapping = false, suppressClickUntil = 0;
+  function dragTransform(dx){
+    var w = drag.w, curEl = slides[cur];
+    if (drag.neighbour === null){
+      curEl.style.transform = 'translate3d(' + (dx * 0.35) + 'px,0,0)';
+      return;
+    }
+    var clamped = Math.max(-w, Math.min(w, dx));
+    curEl.style.transform = 'translate3d(' + clamped + 'px,0,0)';
+    var base = drag.dir < 0 ? w : -w;
+    slides[drag.neighbour].style.transform = 'translate3d(' + (base + clamped) + 'px,0,0)';
+  }
+  function endDrag(commit){
+    var d = drag; drag = null;
+    if (!d || !d.active) return;
+    snapping = true;
+    if (Math.abs(d.dx) > 10) suppressClickUntil = Date.now() + 350;
+    var curEl = slides[cur];
+    var nbEl = d.neighbour === null ? null : slides[d.neighbour];
+    var els = nbEl ? [curEl, nbEl] : [curEl];
+    els.forEach(function(el){ el.style.transition = 'transform .26s cubic-bezier(.22,.8,.24,1)'; });
+    if (commit && nbEl){
+      curEl.style.transform = 'translate3d(' + (d.dir < 0 ? -d.w : d.w) + 'px,0,0)';
+      nbEl.style.transform = 'translate3d(0,0,0)';
+    } else {
+      curEl.style.transform = 'translate3d(0,0,0)';
+      if (nbEl) nbEl.style.transform = 'translate3d(' + (d.dir < 0 ? d.w : -d.w) + 'px,0,0)';
+    }
+    setTimeout(function(){
+      els.forEach(function(el){
+        el.style.transition = ''; el.style.transform = '';
+        el.classList.remove('dragging'); el.classList.remove('peek');
+      });
+      snapping = false;
+      if (commit && nbEl) go(d.neighbour, true);
+    }, 280);
+  }
   stage.addEventListener('touchstart', function(e){
-    startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+    if (!opened || snapping || e.touches.length !== 1) return;
+    drag = { x:e.touches[0].clientX, y:e.touches[0].clientY, dx:0, t:Date.now(),
+             active:false, vertical:false, neighbour:null, dir:0, w:slidesEl.clientWidth, raf:0 };
   }, {passive:true});
-  stage.addEventListener('touchend', function(e){
-    if (!opened || startX === null) return;
-    var dx = e.changedTouches[0].clientX - startX;
-    var dy = e.changedTouches[0].clientY - startY;
-    if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.4) go(cur + (dx < 0 ? 1 : -1));
-    startX = startY = null;
+  stage.addEventListener('touchmove', function(e){
+    if (!drag || drag.vertical) return;
+    var dx = e.touches[0].clientX - drag.x;
+    var dy = e.touches[0].clientY - drag.y;
+    if (!drag.active){
+      if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)){ drag.vertical = true; return; }
+      if (Math.abs(dx) < 8) return;
+      drag.active = true;
+      drag.dir = dx < 0 ? -1 : 1;
+      var n = cur + (dx < 0 ? 1 : -1);
+      drag.neighbour = (n >= 0 && n < slides.length) ? n : null;
+      slides[cur].classList.add('dragging');
+      if (drag.neighbour !== null){ slides[drag.neighbour].scrollTop = 0; slides[drag.neighbour].classList.add('peek', 'dragging'); }
+    }
+    drag.dx = dx;
+    if (!drag.raf){
+      drag.raf = requestAnimationFrame(function(){
+        if (drag){ drag.raf = 0; dragTransform(drag.dx); }
+      });
+    }
   }, {passive:true});
+  stage.addEventListener('touchend', function(){
+    if (!drag) return;
+    if (drag.raf) cancelAnimationFrame(drag.raf);
+    if (!drag.active){ drag = null; return; }
+    var flick = Math.abs(drag.dx) > 48 && (Date.now() - drag.t) < 300;
+    var commit = drag.neighbour !== null && (Math.abs(drag.dx) > drag.w * 0.22 || flick);
+    endDrag(commit);
+  }, {passive:true});
+  stage.addEventListener('touchcancel', function(){
+    if (drag && drag.raf) cancelAnimationFrame(drag.raf);
+    endDrag(false);
+  }, {passive:true});
+  stage.addEventListener('click', function(e){
+    if (Date.now() < suppressClickUntil){ e.preventDefault(); e.stopPropagation(); }
+  }, true);
   go(0);
 
   var target = new Date('2027-01-18T17:44:00+05:30').getTime();
@@ -511,6 +554,7 @@
              m:document.getElementById('cd-m'), s:document.getElementById('cd-s') };
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function tick(){
+    if (document.hidden) return;
     var diff = Math.max(0, target - Date.now());
     var s = Math.floor(diff / 1000);
     el.d.textContent = toBn(Math.floor(s / 86400));
@@ -519,19 +563,6 @@
     el.s.textContent = toBn(pad(s % 60));
   }
   tick(); setInterval(tick, 1000);
-
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    for (var i = 0; i < 8; i++){
-      var p = document.createElement('span');
-      p.className = 'petal';
-      p.style.left = (Math.random() * 100) + '%';
-      p.style.animationDuration = (11 + Math.random() * 8) + 's';
-      p.style.animationDelay = (-Math.random() * 14) + 's';
-      var sz = 7 + Math.random() * 6;
-      p.style.width = sz + 'px'; p.style.height = (sz * 1.35) + 'px';
-      stage.appendChild(p);
-    }
-  }
 
   var song = document.getElementById('song');
   var gate = document.getElementById('gate');
@@ -551,12 +582,21 @@
     var pr = song.play();
     if (pr && pr.catch) pr.catch(function(){ setPlayingUI(false); });
   }
+  var warmed = false;
+  function warmSong(){
+    if (warmed) return;
+    warmed = true;
+    song.preload = 'auto';
+    song.load();
+  }
+  gate.addEventListener('pointerdown', warmSong);
+  musicBtn.addEventListener('pointerdown', warmSong);
   function openInvitation(){
     if (opened) return;
     opened = true;
     playSong();
     gate.classList.add('gone');
-    setTimeout(function(){ gate.style.display = 'none'; }, 650);
+    setTimeout(function(){ gate.style.display = 'none'; }, 380);
   }
   gate.addEventListener('click', openInvitation);
 
