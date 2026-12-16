@@ -74,10 +74,10 @@
     background:linear-gradient(180deg,#2e0710 0%,#380a14 100%);
   }
   .gate-mantra{color:var(--gold3);font-size:clamp(.88rem,calc(var(--u)*4.2),1rem);line-height:1.6}
-  .gate-top{font-family:"Galada",cursive;font-size:clamp(1.45rem,calc(var(--u)*6.4),2rem);color:var(--gold-pale);
-    line-height:1.45;text-wrap:balance}
-  .gate-names{font-family:"Galada",cursive;font-size:clamp(2rem,calc(var(--u)*10.6),3.5rem);line-height:1.35;
-    padding:0 .08em;text-wrap:balance;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}
+  .gate-top{font-family:"Galada",cursive;font-size:clamp(1.4rem,calc(var(--u)*6.2),1.95rem);color:var(--gold-pale);
+    line-height:1.65;padding:.04em .15em;text-wrap:balance}
+  .gate-names{font-family:"Galada",cursive;font-size:clamp(1.8rem,calc(var(--u)*9.2),3.05rem);line-height:1.65;
+    padding:.05em .22em .1em;white-space:nowrap;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}
   .gate-names .o{font-size:.48em;vertical-align:.38em;padding:0 .12em;
     background:none;-webkit-text-fill-color:var(--marigold);color:var(--marigold)}
   .gate-date{color:var(--gold-pale);font-family:"Noto Serif Bengali",serif;font-weight:700;
@@ -124,9 +124,7 @@
      (the mantra) always fits on one line inside the reserved padding */
   .page-head h2{font-family:"Galada",cursive;font-weight:400;color:var(--gold-pale);
     font-size:clamp(1.12rem,calc(var(--u)*5.6),1.75rem);line-height:1.45;text-wrap:balance}
-  .page-head .mono{font-family:"Cormorant Garamond",serif;font-weight:700;letter-spacing:.14em;
-    color:var(--gold-pale);font-size:clamp(1.4rem,calc(var(--u)*6),2rem);line-height:1.3}
-  .page-head .mono span{color:var(--marigold);font-size:.72em;vertical-align:.12em;padding:0 .18em}
+  .page-head .head-orn{color:var(--marigold);font-size:1.25rem;line-height:1.3}
   .page-body{
     flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;
     display:flex;flex-direction:column;
@@ -151,22 +149,26 @@
   .sign .name{font-family:"Galada",cursive;font-size:clamp(1.3rem,calc(var(--u)*6),1.5rem);color:var(--maroon);line-height:1.45}
 
   /* porichiti + smaraklipi */
+  .figure-ring{width:108px;height:108px;border-radius:50%;padding:4px;margin:2px 0 12px;
+    background:conic-gradient(from 210deg,#8a5a14,#f3dd9f 22%,#b8862b 45%,#fff3c4 62%,#b8862b 82%,#8a5a14);
+    box-shadow:0 18px 30px rgba(77,14,27,.35),inset 0 2px 3px rgba(255,255,255,.8),inset 0 -3px 6px rgba(90,50,5,.55)}
+  .figure-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 12%;
+    border:2px solid var(--cream);box-shadow:inset 0 0 0 1px rgba(184,134,43,.6)}
   .pair{position:relative;display:grid;grid-template-columns:1fr 1fr;
-    grid-template-rows:auto auto auto auto 1fr;column-gap:clamp(36px,calc(var(--u)*10),44px);
-    width:100%;margin-top:4px}
+    grid-template-rows:auto auto auto 1fr;column-gap:clamp(36px,calc(var(--u)*10),44px);
+    width:100%;margin-top:2px}
   .pair::before{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:1px;
     background:linear-gradient(180deg,transparent,var(--gold2),transparent)}
-  .pair .join{position:absolute;left:50%;top:clamp(44px,calc(var(--u)*13),58px);
+  .pair .join{position:absolute;left:50%;top:clamp(24px,calc(var(--u)*6.5),30px);
     transform:translate(-50%,-50%);z-index:1;
     width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
     background:linear-gradient(180deg,#7d1a2c,var(--maroon2));border:1.5px solid var(--gold2);
     color:var(--gold-pale);font-family:"Galada",cursive;font-size:1.05rem;line-height:1;padding-bottom:3px}
   /* subgrid keeps role / name / details on shared rows, so the two
      columns line up with each other at every width */
-  .person{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:3px;padding:2px 2px;text-align:center}
-  .person .role{font-family:"Noto Serif Bengali",serif;font-size:.84rem;line-height:1.5;color:var(--green);font-weight:800}
-  .person .pname{font-family:"Galada",cursive;font-size:clamp(1rem,calc(var(--u)*4.7),1.4rem);
-    color:var(--maroon);line-height:1.5;margin:1px 0 7px;text-wrap:balance;
+  .person{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:3px;padding:2px 2px;text-align:center}
+  .person .pname{font-family:"Galada",cursive;font-size:clamp(.98rem,calc(var(--u)*4.5),1.32rem);
+    color:var(--maroon);line-height:1.65;padding:.04em .12em;margin:0 0 6px;text-wrap:balance;
     display:flex;align-items:center;justify-content:center}
   /* display:contents puts each detail row on the shared subgrid rows,
      so পিতা / মাতা / নিবাস start at the same height in both columns */
@@ -190,9 +192,9 @@
   .en{font-family:"Cormorant Garamond",serif}
   .en-parents{font-size:clamp(.92rem,calc(var(--u)*4.7),1.2rem);font-weight:700;font-style:italic;color:var(--maroon);line-height:1.45;text-wrap:balance}
   .en-request{font-size:clamp(.98rem,calc(var(--u)*4.7),1.16rem);font-style:italic;font-weight:600;line-height:1.6;margin-top:7px;max-width:34ch;text-wrap:balance}
-  .en-ceremony{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(1.7rem,calc(var(--u)*8.2),2.35rem);color:var(--maroon);line-height:1.4;margin-top:9px;padding:0 .15em;text-wrap:balance}
+  .en-ceremony{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(1.65rem,calc(var(--u)*7.9),2.25rem);color:var(--maroon);line-height:1.55;margin-top:7px;padding:.04em .25em;text-wrap:balance}
   .en-daughter{font-size:clamp(1rem,calc(var(--u)*4.7),1.1rem);font-style:italic;font-weight:600;line-height:1.55}
-  .en-name{font-family:"Great Vibes",cursive;font-size:clamp(2.2rem,calc(var(--u)*11.6),3.35rem);color:var(--maroon2);line-height:1.32;padding:0 .18em;text-wrap:balance}
+  .en-name{font-family:"Great Vibes",cursive;font-size:clamp(2.05rem,calc(var(--u)*10.8),3.1rem);color:var(--maroon2);line-height:1.55;padding:.04em .3em;text-wrap:balance}
   .en-with{font-size:clamp(1rem,calc(var(--u)*4.7),1.1rem);font-style:italic;font-weight:600;line-height:1.55}
   .en-son{font-size:clamp(.94rem,calc(var(--u)*4.5),1.1rem);font-style:italic;font-weight:600;line-height:1.55;margin-top:5px;max-width:38ch;text-wrap:balance}
   .en-held{font-size:clamp(1rem,calc(var(--u)*4.7),1.1rem);font-style:italic;font-weight:600;line-height:1.55;margin-top:11px}
@@ -232,10 +234,8 @@
     color:#4a1408;background:linear-gradient(180deg,#fff0bc,#f3d27a 45%,#d9a83e);
     border:1.5px solid #ffeec0;box-shadow:0 12px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.9)}
   .btn:active{transform:scale(.98)}
-  .verse{margin-top:16px;font-size:clamp(.95rem,calc(var(--u)*4.4),1.02rem);line-height:1.9;color:rgba(255,239,194,.94);text-wrap:balance}
-  .verse .who{font-family:"Galada",cursive;color:#f7c95e;font-size:1.35rem}
-  .final-names{font-family:"Galada",cursive;font-size:clamp(1.6rem,calc(var(--u)*7.8),2.25rem);
-    line-height:1.4;margin-top:6px;padding:0 .1em;text-wrap:balance;filter:drop-shadow(0 2px 5px rgba(0,0,0,.5))}
+  .final-names{font-family:"Galada",cursive;font-size:clamp(1.5rem,calc(var(--u)*7.2),2.1rem);
+    line-height:1.65;margin-top:18px;padding:.05em .22em .1em;white-space:nowrap;filter:drop-shadow(0 2px 5px rgba(0,0,0,.5))}
 
   /* nav + music */
   .nav{position:relative;z-index:3;display:grid;grid-template-columns:47px 1fr 47px;align-items:center;
@@ -284,10 +284,26 @@
     .dark-photo{width:74px;height:74px}
     .count-title{margin-top:7px}
     .count .box{padding:9px 4px 8px}
-    .verse{margin-top:11px;line-height:1.78}
+    .figure-ring{width:84px;height:84px;margin-bottom:8px}
     .gate-text{padding-top:10px}
     .open-btn{margin-top:13px;min-height:52px}
   }
+  /* 3D finger swipe hint: transform/opacity only, gone after first page change */
+  .finger-hint{position:absolute;right:20px;bottom:calc(84px + var(--bottom));z-index:7;
+    width:56px;height:64px;pointer-events:none;opacity:0;transition:opacity .4s ease;
+    filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
+  .finger-hint.show{opacity:1}
+  .finger-hint .hand{animation:fingerSwipe 1.7s ease-in-out infinite;transform-origin:50% 20%}
+  .finger-hint .ripple{position:absolute;left:50%;top:2px;width:34px;height:34px;margin-left:-17px;
+    border-radius:50%;border:2px solid rgba(247,201,94,.9);animation:fingerRipple 1.7s ease-out infinite}
+  .finger-hint .trail{position:absolute;top:15px;right:44px;display:flex;gap:5px}
+  .finger-hint .trail i{width:6px;height:6px;border-radius:50%;background:rgba(247,201,94,.85);
+    animation:fingerTrail 1.7s ease-in-out infinite}
+  .finger-hint .trail i:nth-child(2){animation-delay:.12s;opacity:.65}
+  .finger-hint .trail i:nth-child(3){animation-delay:.24s;opacity:.4}
+  @keyframes fingerSwipe{0%,100%{transform:translate3d(14px,0,0) rotate(5deg)}50%{transform:translate3d(-16px,-3px,0) rotate(-6deg)}}
+  @keyframes fingerRipple{0%{transform:scale(.35);opacity:.95}70%,100%{transform:scale(1.25);opacity:0}}
+  @keyframes fingerTrail{0%,100%{transform:translate3d(10px,0,0);opacity:.25}50%{transform:translate3d(-8px,0,0);opacity:1}}
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important}
   }
@@ -405,10 +421,11 @@
       <div class="page-head"><h2>॥ পরিচিতি ॥</h2></div>
       <div class="page-body">
         <div class="page-inner">
+        <div class="figure-ring"><img src="assets/couple.webp" width="720" height="900" loading="lazy" decoding="async"
+             alt="লাল বেনারসীতে কনে ও ধুতি-পাঞ্জাবিতে বরের ঐতিহ্যবাহী বাঙালি বিয়ের ছবি"></div>
         <div class="pair">
           <span class="join" aria-hidden="true">ও</span>
           <div class="person">
-            <div class="role">পাত্রী</div>
             <div class="pname">কল্যাণীয়া মৌসুমী</div>
             <div class="details">
               <div class="d"><span class="lbl">পিতা :</span> শ্রী গণেশ দেবনাথ</div>
@@ -417,7 +434,6 @@
             </div>
           </div>
           <div class="person">
-            <div class="role">পাত্র</div>
             <div class="pname">কল্যাণীয় অভিজিৎ</div>
             <div class="details">
               <div class="d"><span class="lbl">পিতা :</span> শ্রী সনৎ মন্ডল</div>
@@ -432,7 +448,6 @@
           <div class="memo-rows">
             <div class="memo-row"><span class="k">শুভবিবাহ</span><span class="v"><b>৩রা মাঘ, ১৪৩৩</b> (ইং ১৮ই জানুয়ারী, ২০২৭) সোমবার</span></div>
             <div class="memo-row"><span class="k">বিবাহলগ্ন</span><span class="v">সন্ধ্যা <b>৫টা ৪৪ মিনিট</b></span></div>
-            <div class="memo-row"><span class="k">বিবাহবাসর</span><span class="v"><b>সাহাস রিভারসাইড ব্যাঙ্কোয়েট হল</b><br>১০০ জি টি রোড, বাগখাল, রিষড়া, হুগলী - ৭১২২৪৮</span></div>
             <div class="memo-row"><span class="k">পথনির্দেশ</span><span class="v">রিষড়া স্টেশন নেমে পূর্ব পাড়ের অটো কিংবা টোটো ধরে জি.টি. রোড বাগখাল।</span></div>
           </div>
         </div>
@@ -442,7 +457,7 @@
 
     <!-- ================= ENGLISH ================= -->
     <section class="slide en" lang="en" aria-label="Wedding Ceremony">
-      <div class="page-head"><div class="mono">M<span>❀</span>A</div></div>
+      <div class="page-head"><div class="head-orn" aria-hidden="true">❀</div></div>
       <div class="page-body">
         <div class="page-inner">
         <p class="en-parents">Mr. Ganesh Debnath &amp; Mrs. Rekha Debnath</p>
@@ -490,12 +505,32 @@
           Maps Location
         </a>
 
-        <p class="verse">নবজীবনের পথে মিলনের তরী<br>বিধাতার আশীর্বাদ নিয়ে যাক ভরি<br>
-          <span class="who">শ্রীহরিঃশরণম্</span></p>
         <p class="final-names foil">মৌসুমী ও অভিজিৎ</p>
         </div>
       </div>
     </section>
+  </div>
+
+  <div class="finger-hint" id="fingerHint" aria-hidden="true">
+    <span class="ripple"></span>
+    <span class="trail"><i></i><i></i><i></i></span>
+    <svg class="hand" viewBox="0 0 64 72" width="56" height="64">
+      <defs>
+        <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffe3c2"/><stop offset=".55" stop-color="#f2b57e"/><stop offset="1" stop-color="#d98a4e"/>
+        </linearGradient>
+      </defs>
+      <g fill="url(#skin)" stroke="#8a4b2a" stroke-width="2" stroke-linejoin="round">
+        <path d="M27 34 V13 a5.5 5.5 0 0 1 11 0 V32"/>
+        <path d="M16 44 q-6-3-4.5-9 q1.2-5 6.5-4.5 L24 32 v12 Z"/>
+        <path d="M15 40 h34 a5 5 0 0 1 5 5 v7 q0 15-15 15 H30 q-15 0-15-15 Z"/>
+        <rect x="38" y="31" width="10" height="13" rx="5"/>
+        <rect x="27.5" y="33" width="10" height="12" rx="5"/>
+        <rect x="17" y="33" width="10" height="12" rx="5"/>
+      </g>
+      <ellipse cx="32.5" cy="13.5" rx="3" ry="4.2" fill="#fff1de" stroke="#c47a45" stroke-width="1.2"/>
+      <path d="M21 52 q11 5 22 0" fill="none" stroke="#b96f3c" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+    </svg>
   </div>
 
   <nav class="nav" aria-label="পাতা বদলান">
@@ -531,8 +566,11 @@
   });
   var dots = Array.prototype.slice.call(dotsWrap.children);
 
+  var fingerHint = document.getElementById('fingerHint');
+  function hideFinger(){ if (fingerHint) fingerHint.classList.remove('show'); }
   function go(i, instant){
     var target = Math.max(0, Math.min(slides.length - 1, i));
+    if (opened && target !== cur) hideFinger();
     var fromLeft = target < cur;
     cur = target;
     slides.forEach(function(s, j){
@@ -692,6 +730,10 @@
   function openInvitation(){
     if (opened) return;
     opened = true;
+    if (fingerHint){
+      fingerHint.classList.add('show');
+      setTimeout(hideFinger, 8000);
+    }
     playSong();
     gate.classList.add('gone');
     setTimeout(function(){ gate.style.display = 'none'; }, 380);
