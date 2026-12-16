@@ -178,35 +178,24 @@
   .person{display:flex;align-items:center;width:100%;text-align:left;
     gap:clamp(10px,calc(var(--u)*3.5),20px)}
   .person.groom{flex-direction:row-reverse;text-align:right}
-  /* each figure stands in a deep-coloured arch so it stands out
-     instead of washing into the cream card — green behind the red
-     saree, maroon behind the pale panjabi-dhuti */
+  /* the black-background graphics themselves, in a gold-rimmed arch:
+     pure black behind the white mukut/topor so both read clearly.
+     The arch is black too, so the picture's own black background
+     blends into it seamlessly at any size */
   .fig-wrap{position:relative;flex-shrink:0;display:flex;align-items:center;justify-content:center;
-    height:min(292px,calc(var(--app-h)*.345));width:clamp(98px,calc(var(--u)*26),112px);
-    padding:10px 7px 9px;border-radius:999px 999px 18px 18px;overflow:hidden;
+    height:min(300px,calc(var(--app-h)*.355));width:clamp(98px,calc(var(--u)*26),112px);
+    padding:7px 5px;border-radius:999px 999px 18px 18px;overflow:hidden;
     border:1.5px solid var(--gold2);
-    background:
-      radial-gradient(ellipse 90% 42% at 50% 16%,rgba(255,239,194,.42),transparent 62%),
-      var(--jaali),linear-gradient(180deg,#7d1a2c 0%,var(--maroon2) 68%,#380a14 100%);
-    box-shadow:inset 0 0 0 4px rgba(46,7,16,.35),inset 0 0 0 5.5px rgba(217,180,92,.65),
+    background:#000;
+    box-shadow:inset 0 0 0 4px #000,inset 0 0 0 5.5px rgba(217,180,92,.65),
       0 16px 28px rgba(77,14,27,.32)}
-  .fig-wrap.bride-fig{
-    background:
-      radial-gradient(ellipse 90% 42% at 50% 16%,rgba(255,239,194,.42),transparent 62%),
-      var(--jaali),linear-gradient(180deg,#1c6b44 0%,var(--green-deep) 68%,#07271a 100%);
-    box-shadow:inset 0 0 0 4px rgba(7,39,26,.35),inset 0 0 0 5.5px rgba(217,180,92,.65),
-      0 16px 28px rgba(13,61,40,.34)}
-  /* soft ground shadow behind the feet — nothing overlays the figure,
-     so the mukut/topor at the top and the feet at the bottom stay clear */
-  .fig-wrap::after{content:"";position:absolute;left:12%;right:12%;bottom:5px;height:22px;z-index:0;
-    border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.42),transparent 68%)}
   /* whole figure, mukut/topor to feet, never cropped: contain fits the
-     full body inside the arch at the largest size the arch allows */
+     full body inside the arch at the largest size the arch allows.
+     Both pictures are mirrored in the file so the bride (top-left)
+     looks right and the groom (bottom-right) looks left — at each
+     other across the page */
   .person-fig{position:relative;z-index:1;width:100%;height:100%;
-    object-fit:contain;object-position:50% 50%;
-    filter:saturate(1.14) contrast(1.06) brightness(1.02) drop-shadow(0 5px 7px rgba(0,0,0,.38))}
-  /* groom flipped so he looks left, toward the bride */
-  .groom-fig .person-fig{transform:scaleX(-1)}
+    object-fit:contain;object-position:50% 50%}
   .ptext{flex:1;min-width:0}
   .person .honor{display:flex;align-items:center;gap:10px;
     font-family:"Noto Serif Bengali",serif;font-weight:600;
@@ -233,8 +222,8 @@
   .palki-art{width:min(256px,calc(var(--u)*68));margin-top:10px;flex-shrink:0}
   /* room below the palki (feet, tassels, ground shadow) is part of the
      block height, so the whole graphic always sits inside the card */
-  .letter-art{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin-top:6px;padding-bottom:7px}
-  .letter-art .palki-art{width:min(168px,calc(var(--u)*48));margin-top:0}
+  .letter-art{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin-top:8px;padding-bottom:14px}
+  .letter-art .palki-art{width:min(156px,calc(var(--u)*45));margin-top:0}
   .letter-art .bfly{position:static;width:30px;margin-bottom:26px}
   .divider .diya-art{width:42px;flex-shrink:0}
 
@@ -321,8 +310,8 @@
     .page-body{padding-top:10px;padding-bottom:14px}
     .letter{line-height:1.78}
     .sign{margin-top:9px}
-    .letter-art{margin-top:5px}
-    .letter-art .palki-art{width:min(156px,calc(var(--u)*44))}
+    .letter-art{margin-top:5px;padding-bottom:12px}
+    .letter-art .palki-art{width:min(144px,calc(var(--u)*41))}
     .letter-art .bfly{width:28px;margin-bottom:24px}
     .dark-photo{width:74px;height:74px}
     .count-title{margin-top:7px}
@@ -341,7 +330,8 @@
     .page-head{padding:10px 56px 14px}
     .page-body{padding-top:8px;padding-bottom:10px}
     .letter{line-height:1.68}
-    .letter-art .palki-art{width:min(138px,calc(var(--u)*40))}
+    .letter-art{padding-bottom:10px}
+    .letter-art .palki-art{width:min(128px,calc(var(--u)*37))}
     .fig-wrap{height:min(214px,calc(var(--app-h)*.30))}
     .person .big{font-size:clamp(1.32rem,calc(var(--u)*6.2),1.7rem)}
     .pair .join{margin:4px 0}
@@ -596,7 +586,7 @@
 
         <div class="pair">
           <div class="person bride">
-          <span class="fig-wrap bride-fig"><img class="person-fig" src="assets/bride.png" width="273" height="869" decoding="async" alt="লাল বেনারসী শাড়ি ও সাদা মুকুট পরা কনের ছবি"></span>
+          <span class="fig-wrap bride-fig"><img class="person-fig" src="assets/bride.jpg" width="338" height="1162" decoding="async" alt="কালো পটভূমিতে লাল বেনারসী শাড়ি ও সাদা মুকুট পরা কনের ছবি"></span>
             <div class="ptext">
               <span class="honor">কল্যাণীয়া</span>
               <span class="big">মৌসুমী</span>
@@ -609,7 +599,7 @@
           </div>
           <div class="join" aria-hidden="true"><i>ও</i></div>
           <div class="person groom">
-          <span class="fig-wrap groom-fig"><img class="person-fig" src="assets/groom.png" width="251" height="911" decoding="async" alt="সাদা টোপর, পাঞ্জাবি ও ধুতি পরা বরের ছবি"></span>
+          <span class="fig-wrap groom-fig"><img class="person-fig" src="assets/groom.jpg" width="304" height="1194" decoding="async" alt="কালো পটভূমিতে সাদা টোপর, পাঞ্জাবি ও ধুতি পরা বরের ছবি"></span>
             <div class="ptext">
               <span class="honor">কল্যাণীয়</span>
               <span class="big">অভিজিৎ</span>
@@ -720,7 +710,7 @@
     }
     /* safety margin so descenders and the bottom graphic (palki feet
        and shadow) never touch or get clipped by the card edge */
-    var scale = Math.min(1, (availH - 12) / needH, needW > 0 ? (availW - 2) / needW : 1);
+    var scale = Math.min(1, (availH - 18) / needH, needW > 0 ? (availW - 2) / needW : 1);
     if (scale < 0.995){
       inner.style.transformOrigin = 'center center';
       inner.style.transform = 'scale(' + scale.toFixed(4) + ')';
