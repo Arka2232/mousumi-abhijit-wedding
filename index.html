@@ -178,24 +178,30 @@
   .person{display:flex;align-items:center;width:100%;text-align:left;
     gap:clamp(10px,calc(var(--u)*3.5),20px)}
   .person.groom{flex-direction:row-reverse;text-align:right}
-  /* the black-background graphics themselves, in a gold-rimmed arch:
-     pure black behind the white mukut/topor so both read clearly.
-     The arch is black too, so the picture's own black background
-     blends into it seamlessly at any size */
+  /* the graphics with their black background cut away (transparent
+     WebP), standing in a gold-rimmed arch on a warm peach ground —
+     deep enough that the white mukut/topor still read clearly,
+     light enough to belong to the cream card */
   .fig-wrap{position:relative;flex-shrink:0;display:flex;align-items:center;justify-content:center;
-    height:min(300px,calc(var(--app-h)*.355));width:clamp(98px,calc(var(--u)*26),112px);
-    padding:7px 5px;border-radius:999px 999px 18px 18px;overflow:hidden;
+    height:min(308px,calc(var(--app-h)*.365));width:clamp(104px,calc(var(--u)*28.5),122px);
+    padding:8px 6px;border-radius:999px 999px 18px 18px;overflow:hidden;
     border:1.5px solid var(--gold2);
-    background:#000;
-    box-shadow:inset 0 0 0 4px #000,inset 0 0 0 5.5px rgba(217,180,92,.65),
-      0 16px 28px rgba(77,14,27,.32)}
+    background:
+      radial-gradient(ellipse 120% 46% at 50% 6%,rgba(255,250,238,.95),transparent 62%),
+      var(--paper),
+      linear-gradient(180deg,#f9e3c3 0%,#f6d3ab 52%,#f0bf92 100%);
+    box-shadow:inset 0 0 0 4px rgba(255,250,240,.55),inset 0 0 0 5.5px rgba(184,134,43,.55),
+      0 16px 28px rgba(77,14,27,.28)}
+  /* soft ground shadow under the feet inside the arch */
+  .fig-wrap::after{content:"";position:absolute;left:14%;right:14%;bottom:9px;height:12px;
+    border-radius:50%;background:radial-gradient(ellipse at center,rgba(109,20,36,.34),transparent 68%)}
   /* whole figure, mukut/topor to feet, never cropped: contain fits the
      full body inside the arch at the largest size the arch allows.
-     Both pictures are mirrored in the file so the bride (top-left)
-     looks right and the groom (bottom-right) looks left — at each
-     other across the page */
+     The bride (top-left) looks right and the groom (bottom-right)
+     looks left — at each other across the page */
   .person-fig{position:relative;z-index:1;width:100%;height:100%;
-    object-fit:contain;object-position:50% 50%}
+    object-fit:contain;object-position:50% 50%;
+    filter:drop-shadow(0 3px 4px rgba(109,20,36,.30))}
   .ptext{flex:1;min-width:0}
   .person .honor{display:flex;align-items:center;gap:10px;
     font-family:"Noto Serif Bengali",serif;font-weight:600;
@@ -223,7 +229,7 @@
   /* room below the palki (feet, tassels, ground shadow) is part of the
      block height, so the whole graphic always sits inside the card */
   .letter-art{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin-top:8px;padding-bottom:14px}
-  .letter-art .palki-art{width:min(156px,calc(var(--u)*45));margin-top:0}
+  .letter-art .palki-art{width:min(192px,calc(var(--u)*54));margin-top:0}
   .letter-art .bfly{position:static;width:30px;margin-bottom:26px}
   .divider .diya-art{width:42px;flex-shrink:0}
 
@@ -311,7 +317,7 @@
     .letter{line-height:1.78}
     .sign{margin-top:9px}
     .letter-art{margin-top:5px;padding-bottom:12px}
-    .letter-art .palki-art{width:min(144px,calc(var(--u)*41))}
+    .letter-art .palki-art{width:min(172px,calc(var(--u)*49))}
     .letter-art .bfly{width:28px;margin-bottom:24px}
     .dark-photo{width:74px;height:74px}
     .count-title{margin-top:7px}
@@ -331,7 +337,7 @@
     .page-body{padding-top:8px;padding-bottom:10px}
     .letter{line-height:1.68}
     .letter-art{padding-bottom:10px}
-    .letter-art .palki-art{width:min(128px,calc(var(--u)*37))}
+    .letter-art .palki-art{width:min(150px,calc(var(--u)*43))}
     .fig-wrap{height:min(214px,calc(var(--app-h)*.30))}
     .person .big{font-size:clamp(1.32rem,calc(var(--u)*6.2),1.7rem)}
     .pair .join{margin:4px 0}
@@ -463,18 +469,28 @@
     <ellipse cx="0" cy="54" rx="106" ry="5" fill="#6d1424" opacity=".13"/>
     <rect x="-117" y="-9" width="234" height="5.5" rx="2.75" fill="#8a5a14"/>
     <circle cx="-117" cy="-6.25" r="4.5" fill="#d9b45c"/><circle cx="117" cy="-6.25" r="4.5" fill="#d9b45c"/>
-    <g id="bearer">
+    <!-- defs only: a plain <g> here would also render at the centre,
+         leaving a third pair of legs dangling under the palki -->
+    <defs><g id="bearer">
+      <!-- legs first, under the dhoti: two proper walking legs,
+           knees bent, bare calves, feet flat on the ground line -->
+      <path d="M-6.5 40 L-1.5 40 L-4.5 52 L-9 52 Z" fill="#c98a5a"/>
+      <path d="M2.5 40 L8 40 L10.5 52 L5.5 52 Z" fill="#d69a68"/>
+      <path d="M-9.5 54.6 Q-10 51.8 -6 51.9 L-0.5 53.1 Q2 54.2 -0.5 54.8 L-7.5 54.8 Q-9.5 54.8 -9.5 54.6 Z" fill="#a86a3e"/>
+      <path d="M5 54.6 Q4.5 51.8 8.5 51.9 L14 53.1 Q16.5 54.2 14 54.8 L7 54.8 Q5 54.8 5 54.6 Z" fill="#a86a3e"/>
       <path d="M4 14 L19 -5" stroke="#c98a5a" stroke-width="5.5" stroke-linecap="round" fill="none"/>
       <path d="M-5 15 L-13 27" stroke="#c98a5a" stroke-width="5" stroke-linecap="round" fill="none"/>
       <path d="M-8 10 H8 L10 32 H-10 Z" fill="#17573a"/>
       <path d="M-8 12 L9 30" stroke="#f5a30b" stroke-width="4"/>
-      <path d="M-9 32 L-16 52 H-6 L0 38 L8 52 H18 L10 32 Z" fill="#fff6df" stroke="#d9b45c" stroke-width="1.4"/>
-      <ellipse cx="-13" cy="53.5" rx="6" ry="2.4" fill="#8a4b2a"/>
-      <ellipse cx="15" cy="53.5" rx="6" ry="2.4" fill="#8a4b2a"/>
+      <!-- dhoti wrapped to just above the knees, two leg openings -->
+      <path d="M-10 31 H10 L11.5 43.5 Q7 46.5 2.5 43.8 L0.5 38.5 L-2 43.8 Q-7 46.5 -11.5 43.5 Z"
+            fill="#fff6df" stroke="#d9b45c" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M-11 41.5 Q-6.5 44 -2.4 41.6 M2.9 41.6 Q7.2 44 11.1 41.5"
+            fill="none" stroke="#d9b45c" stroke-width="1.6"/>
       <circle cx="0" cy="1" r="8.5" fill="#c98a5a"/>
       <path d="M-8.5 0 A8.5 8.5 0 0 1 8.5 0 L8.5 -2.5 A8.5 8.5 0 0 0 -8.5 -2.5 Z" fill="#2e1a12"/>
       <path d="M-9 -3 Q0 -11 9 -3 L9 -6 Q0 -13 -9 -6 Z" fill="#e8760a"/>
-    </g>
+    </g></defs>
     <use href="#bearer" transform="translate(-93 0)"/>
     <use href="#bearer" transform="translate(93 0) scale(-1 1)"/>
     <circle cx="0" cy="-55" r="4.2" fill="#d9b45c" stroke="#b8862b"/>
@@ -499,14 +515,15 @@
       <circle cx="-33" cy="19" r="2.6"/><circle cx="33" cy="19" r="2.6"/>
     </g>
     <rect x="-51" y="29" width="102" height="7" rx="3.5" fill="#d9b45c" stroke="#b8862b"/>
-    <g stroke="#b8862b" stroke-width="1.6">
-      <line x1="-38" y1="36" x2="-38" y2="43"/><line x1="-19" y1="36" x2="-19" y2="45"/>
-      <line x1="0" y1="36" x2="0" y2="46"/><line x1="19" y1="36" x2="19" y2="45"/>
-      <line x1="38" y1="36" x2="38" y2="43"/>
+    <!-- small bells tucked right under the base, well clear of the ground -->
+    <g stroke="#b8862b" stroke-width="1.4">
+      <line x1="-38" y1="36" x2="-38" y2="39"/><line x1="-19" y1="36" x2="-19" y2="39.5"/>
+      <line x1="0" y1="36" x2="0" y2="40"/><line x1="19" y1="36" x2="19" y2="39.5"/>
+      <line x1="38" y1="36" x2="38" y2="39"/>
     </g>
     <g fill="#e8760a">
-      <circle cx="-38" cy="45" r="3"/><circle cx="-19" cy="47" r="3"/><circle cx="0" cy="48" r="3.2"/>
-      <circle cx="19" cy="47" r="3"/><circle cx="38" cy="45" r="3"/>
+      <circle cx="-38" cy="41" r="2.4"/><circle cx="-19" cy="41.5" r="2.4"/><circle cx="0" cy="42" r="2.6"/>
+      <circle cx="19" cy="41.5" r="2.4"/><circle cx="38" cy="41" r="2.4"/>
     </g>
   </symbol>
 
@@ -586,7 +603,7 @@
 
         <div class="pair">
           <div class="person bride">
-          <span class="fig-wrap bride-fig"><img class="person-fig" src="assets/bride.jpg" width="338" height="1162" decoding="async" alt="কালো পটভূমিতে লাল বেনারসী শাড়ি ও সাদা মুকুট পরা কনের ছবি"></span>
+          <span class="fig-wrap bride-fig"><img class="person-fig" src="assets/bride.webp" width="332" height="1148" decoding="async" alt="লাল বেনারসী শাড়ি ও সাদা মুকুট পরা কনের ছবি"></span>
             <div class="ptext">
               <span class="honor">কল্যাণীয়া</span>
               <span class="big">মৌসুমী</span>
@@ -599,7 +616,7 @@
           </div>
           <div class="join" aria-hidden="true"><i>ও</i></div>
           <div class="person groom">
-          <span class="fig-wrap groom-fig"><img class="person-fig" src="assets/groom.jpg" width="304" height="1194" decoding="async" alt="কালো পটভূমিতে সাদা টোপর, পাঞ্জাবি ও ধুতি পরা বরের ছবি"></span>
+          <span class="fig-wrap groom-fig"><img class="person-fig" src="assets/groom.webp" width="288" height="1179" decoding="async" alt="সাদা টোপর, পাঞ্জাবি ও ধুতি পরা বরের ছবি"></span>
             <div class="ptext">
               <span class="honor">কল্যাণীয়</span>
               <span class="big">অভিজিৎ</span>
