@@ -126,13 +126,16 @@
     font-size:clamp(1.12rem,calc(var(--u)*5.6),1.75rem);line-height:1.45;text-wrap:balance}
   .page-body{
     flex:1;min-height:0;overflow:hidden;overscroll-behavior:none;
-    display:flex;flex-direction:column;
-    padding:14px clamp(18px,calc(var(--u)*6),34px) 20px;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:12px clamp(18px,calc(var(--u)*6),34px) 16px;
   }
   /* content block centres itself in the card; the fit script scales
-     it down on short screens so it never needs scrolling */
+     it down on short screens so it never needs scrolling. Centring
+     comes from justify-content (not auto margins) so an over-tall
+     block overflows equally top and bottom and scaling about its
+     centre lands it exactly inside the card on any device. */
   .page-inner{
-    width:100%;margin-block:auto;flex-shrink:0;
+    width:100%;flex-shrink:0;transform-origin:center center;
     display:flex;flex-direction:column;align-items:center;
   }
   .page-inner>*{max-width:100%}
@@ -166,8 +169,10 @@
   .corner.br{right:5px;bottom:5px;transform:scaleX(-1)}
 
   /* porichiti only — no smaraklipi / venue / directions on this page */
-  .figure-wrap{position:relative;width:min(150px,calc(var(--u)*41));aspect-ratio:280/332;
-    margin:0 auto 4px;flex-shrink:0}
+  /* sized by screen height too, so it grows on tall phones and
+     shrinks on short ones; the fit script is the final guarantee */
+  .figure-wrap{position:relative;width:min(146px,calc(var(--u)*40),calc(var(--app-h)*.19));
+    aspect-ratio:280/332;margin:0 auto 2px;flex-shrink:0}
   .figure-wrap .arch-photo{position:absolute;left:50%;top:11.5%;width:70%;height:75%;
     transform:translateX(-50%);object-fit:cover;object-position:50% 8%;
     border-radius:999px 999px 16px 16px;border:2.5px solid var(--gold2);
@@ -181,25 +186,25 @@
   .pair{display:flex;flex-direction:column;align-items:center;width:100%;margin-top:2px}
   .person{text-align:center;width:100%}
   .person .pname{display:flex;flex-direction:column;align-items:center;gap:0}
-  .person .pname .crown{height:25px;width:32px;margin-bottom:1px}
-  .person .pname .crown.topor-crown{width:23px}
+  .person .pname .crown{height:20px;width:26px;margin-bottom:0}
+  .person .pname .crown.topor-crown{width:19px}
   .person .honor{display:flex;align-items:center;gap:10px;
     font-family:"Noto Serif Bengali",serif;font-weight:600;
-    font-size:.86rem;color:var(--gold);line-height:1.6}
+    font-size:.82rem;color:var(--gold);line-height:1.5}
   .person .honor::before,.person .honor::after{content:"";width:26px;height:1px;
     background:linear-gradient(90deg,transparent,var(--gold2))}
   .person .honor::after{background:linear-gradient(90deg,var(--gold2),transparent)}
   .person .big{font-family:"Galada",cursive;color:var(--maroon);
-    font-size:clamp(1.55rem,calc(var(--u)*7),2rem);line-height:1.45;padding:.02em .2em}
-  .person .details{margin-top:2px}
-  .person .d{font-size:clamp(.95rem,calc(var(--u)*4.35),1.05rem);line-height:1.62;text-wrap:balance}
+    font-size:clamp(1.42rem,calc(var(--u)*6.6),1.85rem);line-height:1.38;padding:.02em .2em}
+  .person .details{margin-top:1px}
+  .person .d{font-size:clamp(.92rem,calc(var(--u)*4.2),1.02rem);line-height:1.55;text-wrap:balance}
   .person .lbl{font-family:"Noto Serif Bengali",serif;font-weight:700;color:var(--green-deep)}
-  .pair .join{display:flex;align-items:center;gap:12px;width:min(78%,300px);margin:9px 0 8px}
+  .pair .join{display:flex;align-items:center;gap:12px;width:min(78%,300px);margin:6px 0 5px}
   .pair .join::before,.pair .join::after{content:"";flex:1;height:1px;
     background:linear-gradient(90deg,transparent,var(--gold2))}
   .pair .join::after{background:linear-gradient(90deg,var(--gold2),transparent)}
   .pair .join i{font-style:normal;flex-shrink:0;
-    width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
     background:radial-gradient(circle at 35% 30%,#9c2438,var(--maroon2) 72%);
     border:1.5px solid var(--gold2);
     box-shadow:0 0 0 4px var(--cream),0 0 0 5.5px rgba(184,134,43,.6),0 8px 16px rgba(77,14,27,.3);
@@ -325,13 +330,12 @@
     .dark-photo{width:74px;height:74px}
     .count-title{margin-top:7px}
     .count .box{padding:9px 4px 8px}
-    .figure-wrap{width:min(138px,calc(var(--u)*38))}
-    .person .pname .crown{height:24px;width:30px}
-    .person .pname .crown.topor-crown{width:22px}
-    .person .big{font-size:clamp(1.45rem,calc(var(--u)*6.8),1.9rem)}
-    .person .d{line-height:1.6}
-    .pair .join{margin:9px 0 8px}
-    .pair .join i{width:34px;height:34px}
+    .person .pname .crown{height:19px;width:25px}
+    .person .pname .crown.topor-crown{width:18px}
+    .person .big{font-size:clamp(1.36rem,calc(var(--u)*6.4),1.75rem)}
+    .person .d{line-height:1.52}
+    .pair .join{margin:5px 0 4px}
+    .pair .join i{width:31px;height:31px}
     .palki-art{width:min(198px,calc(var(--u)*56));margin-top:7px}
     .en-with-row .tabla{width:46px}
     .gate-text{padding-top:10px}
@@ -344,9 +348,8 @@
     .page-body{padding-top:8px;padding-bottom:10px}
     .letter{line-height:1.68}
     .letter-art .palki-art{width:min(148px,calc(var(--u)*42))}
-    .figure-wrap{width:min(112px,calc(var(--u)*32))}
-    .person .big{font-size:clamp(1.3rem,calc(var(--u)*6.2),1.7rem)}
-    .pair .join{margin:6px 0}
+    .person .big{font-size:clamp(1.26rem,calc(var(--u)*6),1.6rem)}
+    .pair .join{margin:4px 0}
     .dark-photo{width:60px;height:60px}
     .count-title{margin-top:5px}
     .count{margin:7px 0 6px}
@@ -802,7 +805,8 @@
     for (var k = 0; k < inner.children.length; k++){
       needW = Math.max(needW, inner.children[k].offsetWidth);
     }
-    var scale = Math.min(1, availH / needH, needW > 0 ? availW / needW : 1);
+    /* 2px safety margin so descenders never touch the card edge */
+    var scale = Math.min(1, (availH - 2) / needH, needW > 0 ? (availW - 2) / needW : 1);
     if (scale < 0.995){
       inner.style.transformOrigin = 'center center';
       inner.style.transform = 'scale(' + scale.toFixed(4) + ')';
@@ -811,6 +815,8 @@
   function fitCurrent(){ fitSlide(slides[cur]); }
   window.addEventListener('resize', fitCurrent);
   window.addEventListener('orientationchange', function(){ setTimeout(fitCurrent, 60); });
+  /* in-app browsers resize the visible area as their chrome shows/hides */
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', fitCurrent);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCurrent);
 
   function go(i, instant){
